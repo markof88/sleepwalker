@@ -49,16 +49,19 @@ spec:
               annotations:
                 gotemplating.fn.crossplane.io/composition-resource-name: cluster
             spec:
-              forProvider:
-                location: {{ $zone }}
-                # provider v3.2.0 wraps Terraform google v7.46.1: the default pool must be
-                # created with 1 node and then removed (no initialNodeCount 0 shortcut).
-                removeDefaultNodePool: true
+              # provider v3.2.0 wraps Terraform google v7.46.1: the default pool must be
+              # created with 1 node and then removed (no initialNodeCount 0 shortcut).
+              # Its settings live in initProvider (used at create only). In forProvider they
+              # caused a "requires replacing" diff after the pool was gone (10.12.2026).
+              initProvider:
                 initialNodeCount: 1
                 nodeConfig:
                   machineType: e2-medium
                   serviceAccount: workload-nodes@{{ $project }}.iam.gserviceaccount.com
                   oauthScopes: ["https://www.googleapis.com/auth/cloud-platform"]
+              forProvider:
+                location: {{ $zone }}
+                removeDefaultNodePool: true
                 deletionProtection: false
                 network: projects/{{ $project }}/global/networks/sleepwalker
                 subnetworkRef:
