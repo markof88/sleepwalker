@@ -1,0 +1,53 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: workloadclusters.platform.sleepwalker.dev
+spec:
+  group: platform.sleepwalker.dev
+  names:
+    kind: WorkloadCluster
+    plural: workloadclusters
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [zone, network]
+              properties:
+                zone:
+                  type: string
+                  description: GKE zone, for example europe-west3-a.
+                machineType:
+                  type: string
+                  default: e2-standard-4
+                nodeCount:
+                  type: integer
+                  default: 1
+                  minimum: 1
+                  maximum: 3
+                network:
+                  type: object
+                  required: [nodes, pods, services]
+                  properties:
+                    nodes:
+                      type: string
+                    pods:
+                      type: string
+                    services:
+                      type: string
+                labels:
+                  type: object
+                  description: Extra labels for the SveltosCluster (add-on selection).
+                  additionalProperties:
+                    type: string
+            status:
+              type: object
+              properties:
+                endpoint:
+                  type: string

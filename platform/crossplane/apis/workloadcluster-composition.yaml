@@ -1,0 +1,154 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: workloadcluster-gke
+spec:
+  compositeTypeRef:
+    apiVersion: platform.sleepwalker.dev/v1alpha1
+    kind: WorkloadCluster
+  mode: Pipeline
+  pipeline:
+    - step: render
+      functionRef:
+        name: function-go-templating
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource }}
+            {{- $name := $xr.metadata.name }}
+            {{- $ns := $xr.metadata.namespace }}
+            {{- $project := "agent-stack-lab-qhkld" }}
+            {{- $region := "europe-west3" }}
+            {{- $zone := $xr.spec.zone }}
+            ---
+            apiVersion: compute.gcp.m.upbound.io/v1beta1
+            kind: Subnetwork
+            metadata:
+              name: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: subnet
+            spec:
+              forProvider:
+                region: {{ $region }}
+                network: projects/{{ $project }}/global/networks/sleepwalker
+                ipCidrRange: {{ $xr.spec.network.nodes }}
+                privateIpGoogleAccess: true
+                secondaryIpRange:
+                  - rangeName: {{ $name }}-pods
+                    ipCidrRange: {{ $xr.spec.network.pods }}
+                  - rangeName: {{ $name }}-services
+                    ipCidrRange: {{ $xr.spec.network.services }}
+            ---
+            apiVersion: container.gcp.m.upbound.io/v1beta1
+            kind: Cluster
+            metadata:
+              name: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: cluster
+            spec:
+              forProvider:
+                location: {{ $zone }}
+                # provider v3.2.0 wraps Terraform google v7.46.1: the default pool must be
+                # created with 1 node and then removed (no initialNodeCount 0 shortcut).
+                removeDefaultNodePool: true
+                initialNodeCount: 1
+                nodeConfig:
+                  machineType: e2-medium
+                  serviceAccount: workload-nodes@{{ $project }}.iam.gserviceaccount.com
+                  oauthScopes: ["https://www.googleapis.com/auth/cloud-platform"]
+                deletionProtection: false
+                network: projects/{{ $project }}/global/networks/sleepwalker
+                subnetworkRef:
+                  name: {{ $name }}
+                networkingMode: VPC_NATIVE
+                ipAllocationPolicy:
+                  clusterSecondaryRangeName: {{ $name }}-pods
+                  servicesSecondaryRangeName: {{ $name }}-services
+                datapathProvider: ADVANCED_DATAPATH
+                releaseChannel:
+                  channel: RAPID
+                controlPlaneEndpointsConfig:
+                  dnsEndpointConfig:
+                    allowExternalTraffic: true
+                  ipEndpointsConfig:
+                    enabled: false
+                privateClusterConfig:
+                  enablePrivateNodes: true
+                workloadIdentityConfig:
+                  workloadPool: {{ $project }}.svc.id.goog
+                loggingConfig:
+                  enableComponents: ["SYSTEM_COMPONENTS"]
+                monitoringConfig:
+                  enableComponents: ["SYSTEM_COMPONENTS"]
+            ---
+            apiVersion: container.gcp.m.upbound.io/v1beta1
+            kind: NodePool
+            metadata:
+              name: {{ $name }}-system
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: nodepool
+            spec:
+              forProvider:
+                location: {{ $zone }}
+                clusterRef:
+                  name: {{ $name }}
+                nodeCount: {{ $xr.spec.nodeCount }}
+                nodeConfig:
+                  machineType: {{ $xr.spec.machineType }}
+                  diskType: pd-balanced
+                  diskSizeGb: 50
+                  imageType: COS_CONTAINERD
+                  serviceAccount: workload-nodes@{{ $project }}.iam.gserviceaccount.com
+                  oauthScopes: ["https://www.googleapis.com/auth/cloud-platform"]
+                  workloadMetadataConfig:
+                    mode: GKE_METADATA
+                  shieldedInstanceConfig:
+                    enableSecureBoot: true
+                    enableIntegrityMonitoring: true
+                networkConfig:
+                  enablePrivateNodes: true
+                management:
+                  autoRepair: true
+                  autoUpgrade: true
+            {{- $cluster := index (.observed.resources | default dict) "cluster" }}
+            {{- $endpoint := "" }}
+            {{- if $cluster }}
+            {{- $endpoint = ((((($cluster.resource.status | default dict).atProvider | default dict).controlPlaneEndpointsConfig | default dict).dnsEndpointConfig | default dict).endpoint | default "") }}
+            {{- end }}
+            {{- if $endpoint }}
+            ---
+            # Sveltos logs in with GKE Workload Identity. The DNS endpoint has a public
+            # certificate, so no caSecretRef: "If not set, the system certificate pool is used."
+            apiVersion: lib.projectsveltos.io/v1beta1
+            kind: SveltosCluster
+            metadata:
+              name: {{ $name }}
+              labels:
+                type: workload
+                cluster: {{ $name }}
+                {{- range $k, $v := ($xr.spec.labels | default dict) }}
+                {{ $k }}: {{ $v | quote }}
+                {{- end }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: sveltoscluster
+                gotemplating.fn.crossplane.io/ready: "True"
+            spec:
+              workloadIdentity:
+                provider: GCP
+                endpoint: https://{{ $endpoint }}
+                gcp:
+                  projectID: {{ $project }}
+                  clusterName: {{ $name }}
+                  location: {{ $zone }}
+            ---
+            apiVersion: platform.sleepwalker.dev/v1alpha1
+            kind: WorkloadCluster
+            status:
+              endpoint: {{ $endpoint }}
+            {{- end }}
+    - step: ready
+      functionRef:
+        name: function-auto-ready

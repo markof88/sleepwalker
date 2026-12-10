@@ -1,0 +1,12 @@
+# Crossplane v2 composes any Kubernetes kind, but needs RBAC for it
+# (docs: composition/compositions.md, aggregate-to-crossplane).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sveltos:aggregate-to-crossplane
+  labels:
+    rbac.crossplane.io/aggregate-to-crossplane: "true"
+rules:
+  - apiGroups: ["lib.projectsveltos.io"]
+    resources: ["sveltosclusters"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
