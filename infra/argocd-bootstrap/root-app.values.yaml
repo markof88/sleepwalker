@@ -1,0 +1,16 @@
+# Values for the argocd-apps chart at bootstrap only. Must match root.yaml.
+applications:
+  root:
+    namespace: argocd
+    project: default
+    source:
+      repoURL: https://github.com/markof88/sleepwalker.git
+      targetRevision: main
+      path: platform/apps
+    destination:
+      server: https://kubernetes.default.svc
+      namespace: argocd
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true

@@ -56,12 +56,26 @@ resource "helm_release" "argocd" {
   repository       = "https://argoproj.github.io/argo-helm"
   chart            = "argo-cd"
   version          = "10.20.7"
-  values = [
-    file("${path.module}/../../platform/argocd/values.yaml"),
-    file("${path.module}/root-app.yaml"),
-  ]
-  wait    = true
-  timeout = 600
+  values           = [file("${path.module}/../../platform/argocd/values.yaml")]
+  wait             = true
+  timeout          = 600
+
+  lifecycle {
+    ignore_changes = all
+  }
+}
+
+# The root Application needs the CRDs from the release above, so it comes in a second
+# release. After the first sync platform/apps/root.yaml manages it from git.
+resource "helm_release" "root" {
+  name       = "argocd-root"
+  namespace  = "argocd"
+  repository = "https://argoproj.github.io/argo-helm"
+  chart      = "argocd-apps"
+  version    = "2.0.9"
+  values     = [file("${path.module}/root-app.values.yaml")]
+
+  depends_on = [helm_release.argocd]
 
   lifecycle {
     ignore_changes = all

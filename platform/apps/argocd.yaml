@@ -14,7 +14,6 @@ spec:
         releaseName: argocd
         valueFiles:
           - $values/platform/argocd/values.yaml
-          - $values/infra/argocd-bootstrap/root-app.yaml
     - repoURL: https://github.com/markof88/sleepwalker.git
       targetRevision: main
       ref: values

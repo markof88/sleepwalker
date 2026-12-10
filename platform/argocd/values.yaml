@@ -33,4 +33,3 @@ controller:
 redis-ha:
   enabled: false
 
-extraObjects: []
