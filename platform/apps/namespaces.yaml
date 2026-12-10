@@ -1,0 +1,32 @@
+# Team namespace requests (TeamNamespace). One file per request in platform/namespaces.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: namespaces
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "45"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/markof88/sleepwalker.git
+    targetRevision: main
+    path: platform/namespaces
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: clusters
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      # "No clusters requested" is a valid state. Without this, Argo CD refuses to
+      # prune the last cluster (safety default, docs: user-guide/auto_sync.md).
+      allowEmpty: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 30s
+        maxDuration: 5m

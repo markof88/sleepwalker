@@ -18,8 +18,12 @@ spec:
           properties:
             spec:
               type: object
-              required: [zone, network]
+              required: [zone, network, environment]
               properties:
+                environment:
+                  type: string
+                  enum: [dev, prod]
+                  description: Read by the request policies (never taken from a request).
                 zone:
                   type: string
                   description: GKE zone, for example europe-west3-a.

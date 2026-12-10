@@ -1,0 +1,25 @@
+# Classifier for merge rule C (PLAN.md, agent standard point 7). Pass = standard request, CI may
+# auto-merge. Fail = a human must approve. Audit only: it never blocks on its own.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: namespace-request-standard
+spec:
+  validationActions: [Audit]
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["platform.sleepwalker.dev"]
+        apiVersions: ["v1alpha1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["teamnamespaces"]
+  variables:
+    - name: cluster
+      expression: "resource.get('platform.sleepwalker.dev/v1alpha1', 'workloadclusters', object.metadata.namespace, object.spec.cluster)"
+  validations:
+    - expression: "object.spec.size == 'S'"
+      message: "only size S is standard; bigger quota needs a human"
+    - expression: "has(variables.cluster.spec) && variables.cluster.spec.environment == 'dev'"
+      message: "only dev clusters are standard; prod or unknown needs a human"

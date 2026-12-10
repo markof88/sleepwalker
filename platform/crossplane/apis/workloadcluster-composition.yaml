@@ -139,6 +139,7 @@ spec:
               labels:
                 type: workload
                 cluster: {{ $name }}
+                environment: {{ $xr.spec.environment }}
                 {{- range $k, $v := ($xr.spec.labels | default dict) }}
                 {{ $k }}: {{ $v | quote }}
                 {{- end }}

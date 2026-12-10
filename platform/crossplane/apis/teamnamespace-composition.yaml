@@ -1,0 +1,146 @@
+# Renders the namespace bundle into a ConfigMap and a namespaced Sveltos Profile that delivers it.
+# A Profile "can only match clusters and reference resources within its own namespace" (Sveltos docs,
+# addons/profile.md). The hub is registered in namespace mgmt, so a request here can never reach it.
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: teamnamespace-sveltos
+spec:
+  compositeTypeRef:
+    apiVersion: platform.sleepwalker.dev/v1alpha1
+    kind: TeamNamespace
+  mode: Pipeline
+  pipeline:
+    - step: render
+      functionRef:
+        name: function-go-templating
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource }}
+            {{- $name := $xr.metadata.name }}
+            {{- $ns := $xr.metadata.namespace }}
+            {{- /* Quota classes: our own design values, not from a source. */}}
+            {{- $sizes := dict
+                  "S" (dict "reqCpu" "2" "reqMem" "4Gi"  "limCpu" "4"  "limMem" "8Gi"  "pods" "20")
+                  "M" (dict "reqCpu" "4" "reqMem" "8Gi"  "limCpu" "8"  "limMem" "16Gi" "pods" "50")
+                  "L" (dict "reqCpu" "8" "reqMem" "16Gi" "limCpu" "16" "limMem" "32Gi" "pods" "100") }}
+            {{- $q := index $sizes $xr.spec.size }}
+            ---
+            apiVersion: v1
+            kind: ConfigMap
+            metadata:
+              name: tn-{{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: bundle
+                gotemplating.fn.crossplane.io/ready: "True"
+            data:
+              namespace.yaml: |
+                apiVersion: v1
+                kind: Namespace
+                metadata:
+                  name: {{ $name | quote }}
+                  labels:
+                    platform.sleepwalker.dev/team: {{ $xr.spec.team | quote }}
+                    pod-security.kubernetes.io/enforce: restricted
+                    pod-security.kubernetes.io/enforce-version: latest
+              quota.yaml: |
+                apiVersion: v1
+                kind: ResourceQuota
+                metadata:
+                  name: team-quota
+                  namespace: {{ $name | quote }}
+                spec:
+                  hard:
+                    requests.cpu: {{ $q.reqCpu | quote }}
+                    requests.memory: {{ $q.reqMem | quote }}
+                    limits.cpu: {{ $q.limCpu | quote }}
+                    limits.memory: {{ $q.limMem | quote }}
+                    pods: {{ $q.pods | quote }}
+              limitrange.yaml: |
+                apiVersion: v1
+                kind: LimitRange
+                metadata:
+                  name: team-defaults
+                  namespace: {{ $name | quote }}
+                spec:
+                  limits:
+                    - type: Container
+                      defaultRequest:
+                        cpu: 100m
+                        memory: 128Mi
+                      default:
+                        cpu: 500m
+                        memory: 512Mi
+              rbac.yaml: |
+                apiVersion: rbac.authorization.k8s.io/v1
+                kind: RoleBinding
+                metadata:
+                  name: team-edit
+                  namespace: {{ $name | quote }}
+                roleRef:
+                  apiGroup: rbac.authorization.k8s.io
+                  kind: ClusterRole
+                  name: edit
+                subjects:
+                {{- range $xr.spec.access.groups }}
+                  - apiGroup: rbac.authorization.k8s.io
+                    kind: Group
+                    name: {{ . | quote }}
+                {{- end }}
+              networkpolicy.yaml: |
+                apiVersion: networking.k8s.io/v1
+                kind: NetworkPolicy
+                metadata:
+                  name: default-deny
+                  namespace: {{ $name | quote }}
+                spec:
+                  podSelector: {}
+                  policyTypes: [Ingress, Egress]
+                ---
+                # DNS only. Selector and port must be checked on GKE Dataplane V2 at the rebuild.
+                apiVersion: networking.k8s.io/v1
+                kind: NetworkPolicy
+                metadata:
+                  name: allow-dns
+                  namespace: {{ $name | quote }}
+                spec:
+                  podSelector: {}
+                  policyTypes: [Egress]
+                  egress:
+                    - to:
+                        - namespaceSelector:
+                            matchLabels:
+                              kubernetes.io/metadata.name: kube-system
+                          podSelector:
+                            matchLabels:
+                              k8s-app: kube-dns
+                      ports:
+                        - protocol: UDP
+                          port: 53
+                        - protocol: TCP
+                          port: 53
+            ---
+            apiVersion: config.projectsveltos.io/v1beta1
+            kind: Profile
+            metadata:
+              name: tn-{{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: profile
+                gotemplating.fn.crossplane.io/ready: "True"
+            spec:
+              clusterSelector:
+                matchLabels:
+                  type: workload
+                  cluster: {{ $xr.spec.cluster | quote }}
+              syncMode: ContinuousWithDriftDetection
+              policyRefs:
+                - kind: ConfigMap
+                  name: tn-{{ $name }}
+                  namespace: {{ $ns }}
+    - step: ready
+      functionRef:
+        name: function-auto-ready

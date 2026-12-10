@@ -1,0 +1,29 @@
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: TeamNamespace
+metadata: {name: payments-dev, namespace: clusters}
+spec: {team: payments, cluster: agents-sandbox, size: S, access: {groups: [payments-devs]}}
+---
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: TeamNamespace
+metadata: {name: payments-big, namespace: clusters}
+spec: {team: payments, cluster: agents-sandbox, size: L, access: {groups: [payments-devs]}}
+---
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: TeamNamespace
+metadata: {name: payments-live, namespace: clusters}
+spec: {team: payments, cluster: agents-prod, size: S, access: {groups: [payments-devs]}}
+---
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: TeamNamespace
+metadata: {name: payments-ghost, namespace: clusters}
+spec: {team: payments, cluster: does-not-exist, size: S, access: {groups: [payments-devs]}}
+---
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: TeamNamespace
+metadata: {name: billing-tools, namespace: clusters}
+spec: {team: payments, cluster: agents-sandbox, size: S, access: {groups: [payments-devs]}}
+---
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: TeamNamespace
+metadata: {name: kube-system, namespace: clusters}
+spec: {team: kube, cluster: agents-sandbox, size: S, access: {groups: [kube-devs]}}

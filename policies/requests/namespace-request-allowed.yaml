@@ -1,0 +1,29 @@
+# Hard rules for TeamNamespace requests. A failure blocks the PR (CI) and the object (admission).
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: namespace-request-allowed
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["platform.sleepwalker.dev"]
+        apiVersions: ["v1alpha1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["teamnamespaces"]
+  variables:
+    # The target cluster is looked up, never taken from the request (resource.get, Kyverno CEL).
+    - name: cluster
+      expression: "resource.get('platform.sleepwalker.dev/v1alpha1', 'workloadclusters', object.metadata.namespace, object.spec.cluster)"
+  validations:
+    - expression: "has(variables.cluster.spec) && has(variables.cluster.spec.environment)"
+      message: "spec.cluster must name an existing WorkloadCluster in this namespace"
+    - expression: "object.metadata.name.startsWith(object.spec.team + '-') && size(object.metadata.name) <= 63"
+      message: "the namespace name must start with '<team>-' and be at most 63 characters"
+    - expression: "object.spec.size in ['S', 'M', 'L']"
+      message: "spec.size must be S, M or L"
+    - expression: "!(object.metadata.name in ['default', 'kube-system', 'kube-public', 'kube-node-lease'])"
+      message: "reserved namespace name"

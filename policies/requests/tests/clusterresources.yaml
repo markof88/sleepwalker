@@ -1,0 +1,28 @@
+# Stand-ins for the live WorkloadCluster objects the policies look up.
+apiVersion: cli.kyverno.io/v1alpha1
+kind: ClusterResource
+metadata:
+  name: clusterresources
+spec:
+  crds:
+    - crds/teamnamespaces.yaml
+    - crds/workloadclusters.yaml
+  resources:
+    - apiVersion: platform.sleepwalker.dev/v1alpha1
+      kind: WorkloadCluster
+      metadata:
+        name: agents-sandbox
+        namespace: clusters
+      spec:
+        environment: dev
+        zone: europe-west3-a
+        network: {nodes: 10.20.0.0/24, pods: 10.21.0.0/17, services: 10.22.0.0/22}
+    - apiVersion: platform.sleepwalker.dev/v1alpha1
+      kind: WorkloadCluster
+      metadata:
+        name: agents-prod
+        namespace: clusters
+      spec:
+        environment: prod
+        zone: europe-west3-b
+        network: {nodes: 10.30.0.0/24, pods: 10.31.0.0/17, services: 10.32.0.0/22}

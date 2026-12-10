@@ -1,0 +1,22 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: namespace-requests
+policies:
+  - ../namespace-request-allowed.yaml
+  - ../namespace-request-standard.yaml
+resources:
+  - requests.yaml
+clusterResources:
+  - clusterresources.yaml
+results:
+  # allowed: hard rules
+  - {isValidatingPolicy: true, kind: TeamNamespace, policy: namespace-request-allowed, result: pass,
+     resources: [payments-dev, payments-big, payments-live]}
+  - {isValidatingPolicy: true, kind: TeamNamespace, policy: namespace-request-allowed, result: fail,
+     resources: [payments-ghost, billing-tools, kube-system]}
+  # standard: merge rule C
+  - {isValidatingPolicy: true, kind: TeamNamespace, policy: namespace-request-standard, result: pass,
+     resources: [payments-dev, billing-tools, kube-system]}
+  - {isValidatingPolicy: true, kind: TeamNamespace, policy: namespace-request-standard, result: fail,
+     resources: [payments-big, payments-live, payments-ghost]}
