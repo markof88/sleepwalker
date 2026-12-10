@@ -19,19 +19,17 @@ import urllib.request
 from typing import Annotated, Literal
 
 import jwt  # PyJWT
-from pydantic import Field
+from pydantic import ConfigDict, Field
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.mcpserver.tools import Tool
 
 REPO = "markof88/sleepwalker"          # fixed: the agent cannot choose a repo
 API = "https://api.github.com"
 NS_DIR = "platform/namespaces"
 CLUSTER_DIR = "platform/clusters"
 DNS = r"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
-
-mcp = MCPServer("sleepwalker-platform")
-
 
 # ---------- GitHub access as the App (short-lived installation token per call) ----------
 def _req(method: str, path: str, token: str, body: dict | None = None, auth: str = "token") -> dict | list:
@@ -105,13 +103,11 @@ def render(name: str, team: str, cluster: str, size: str, groups: list[str]) -> 
 
 
 # ---------- tools ----------
-@mcp.tool()
 def list_clusters() -> dict[str, str]:
     """List workload clusters a namespace can be requested on, with their environment (dev or prod)."""
     return _clusters(_token())
 
 
-@mcp.tool()
 def request_namespace(
     team: Annotated[str, Field(pattern=DNS, max_length=30, description="Team name, lowercase, e.g. payments.")],
     suffix: Annotated[str, Field(pattern=DNS, max_length=20, description="Short purpose, e.g. dev or batch. Namespace becomes <team>-<suffix>.")],
@@ -149,7 +145,6 @@ def request_namespace(
     return {"pr": pr["html_url"], "namespace": name, "cluster_environment": clusters[cluster]}
 
 
-@mcp.tool()
 def request_status(pr_number: Annotated[int, Field(ge=1)]) -> dict[str, object]:
     """Status of a request PR: merged, waiting for a human, blocked by policy, or checks still running."""
     token = _token()
@@ -169,6 +164,26 @@ def request_status(pr_number: Annotated[int, Field(ge=1)]) -> dict[str, object]:
     else:
         state = pr.get("mergeable_state") or "unknown"
     return {"state": state, "checks": checks, "url": pr["html_url"]}
+
+
+# ---------- server: strict tools ----------
+
+def _strict(fn) -> Tool:
+    """Build the tool, then forbid unknown arguments.
+
+    The SDK's argument model ignores extra keys. A typo or an injected field must fail loudly,
+    so the model is replaced by a subclass with extra="forbid" and the advertised schema is
+    rebuilt from it (it then says additionalProperties: false).
+    """
+    tool = Tool.from_function(fn)
+    base = tool.fn_metadata.arg_model
+    strict = type(base.__name__, (base,), {"model_config": ConfigDict(extra="forbid"), "__module__": base.__module__})
+    tool.fn_metadata.arg_model = strict
+    tool.parameters = strict.model_json_schema(by_alias=True)
+    return tool
+
+
+mcp = MCPServer("sleepwalker-platform", tools=[_strict(f) for f in (list_clusters, request_namespace, request_status)])
 
 
 if __name__ == "__main__":
