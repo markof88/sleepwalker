@@ -19,6 +19,9 @@ spec:
     automated:
       prune: true
       selfHeal: true
+      # "No clusters requested" is a valid state. Without this, Argo CD refuses to
+      # prune the last cluster (safety default, docs: user-guide/auto_sync.md).
+      allowEmpty: true
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
