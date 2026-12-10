@@ -53,6 +53,10 @@ spec:
               # created with 1 node and then removed (no initialNodeCount 0 shortcut).
               # Its settings live in initProvider (used at create only). In forProvider they
               # caused a "requires replacing" diff after the pool was gone (10.12.2026).
+              # No LateInitialize: Crossplane docs recommend this with initProvider. With it,
+              # ~30 GCP defaults were copied into forProvider and the provider then tried to
+              # update the deleted "default-pool" (known since 2024: provider-upjet-gcp #75).
+              managementPolicies: ["Observe", "Create", "Update", "Delete"]
               initProvider:
                 initialNodeCount: 1
                 nodeConfig:
