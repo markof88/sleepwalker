@@ -1,0 +1,36 @@
+# Argo CD on the mgmt cluster. Used by the bootstrap and by platform/apps/argocd.yaml.
+global:
+  image:
+    # chart 10.20.7 ships v3.6.4; v3.6.5 was never published
+    tag: v3.6.6
+
+configs:
+  params:
+    # UI and API only through kubectl port-forward, no ingress
+    server.insecure: false
+  cm:
+    # Argo CD v3 default, written down on purpose
+    application.resourceTrackingMethod: annotation
+    admin.enabled: "true"
+
+dex:
+  enabled: false
+notifications:
+  enabled: false
+
+# Spread over the three zones; the repo server and API server run twice.
+server:
+  replicas: 2
+  service:
+    type: ClusterIP
+repoServer:
+  replicas: 2
+applicationSet:
+  replicas: 2
+controller:
+  replicas: 1
+# Single Redis: it is a cache, Argo CD rebuilds it. redis-ha would need 6 more Pods.
+redis-ha:
+  enabled: false
+
+extraObjects: []
