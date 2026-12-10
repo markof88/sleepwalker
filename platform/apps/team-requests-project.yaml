@@ -1,0 +1,19 @@
+# Namespace requests may only create TeamNamespace objects in namespace clusters, nothing else.
+# Second wall behind the merge-gate shape check (Argo CD AppProject, operator-manual/project.yaml).
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-requests
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "44"
+spec:
+  description: Team namespace requests from platform/namespaces
+  sourceRepos: [https://github.com/markof88/sleepwalker.git]
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: clusters
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: platform.sleepwalker.dev
+      kind: TeamNamespace

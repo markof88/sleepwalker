@@ -7,7 +7,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "45"
 spec:
-  project: default
+  project: team-requests
   source:
     repoURL: https://github.com/markof88/sleepwalker.git
     targetRevision: main
@@ -23,7 +23,6 @@ spec:
       # prune the last cluster (safety default, docs: user-guide/auto_sync.md).
       allowEmpty: true
     syncOptions:
-      - CreateNamespace=true
       - ServerSideApply=true
     retry:
       limit: 10

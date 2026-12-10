@@ -1,0 +1,5 @@
+# Everything needs the owner's review, except namespace requests. Those are decided by the
+# merge-gate check (ci/merge-gate.sh): standard requests merge alone, others need a human.
+# An empty owner list means "no code owner" (GitHub docs, about-code-owners).
+*                     @markof88
+/platform/namespaces/
