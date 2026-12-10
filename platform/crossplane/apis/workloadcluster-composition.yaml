@@ -86,6 +86,9 @@ spec:
                   enablePrivateNodes: true
                 workloadIdentityConfig:
                   workloadPool: {{ $project }}.svc.id.goog
+                # GKE hardening guide: restrict anonymous access (health endpoints only).
+                anonymousAuthenticationConfig:
+                  mode: LIMITED
                 loggingConfig:
                   enableComponents: ["SYSTEM_COMPONENTS"]
                 monitoringConfig:

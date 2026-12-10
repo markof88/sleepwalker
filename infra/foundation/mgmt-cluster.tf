@@ -57,6 +57,12 @@ resource "google_container_cluster" "mgmt" {
     workload_pool = "${var.project_id}.svc.id.goog"
   }
 
+  # GKE hardening guide: restrict anonymous access. LIMITED keeps only the health
+  # endpoints open to unauthenticated requests.
+  anonymous_authentication_config {
+    mode = "LIMITED"
+  }
+
   logging_config {
     enable_components = ["SYSTEM_COMPONENTS"]
   }
