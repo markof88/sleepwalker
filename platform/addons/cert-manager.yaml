@@ -1,0 +1,23 @@
+apiVersion: config.projectsveltos.io/v1beta1
+kind: ClusterProfile
+metadata:
+  name: cert-manager
+spec:
+  # Never the hub: mgmt carries type=mgmt.
+  clusterSelector:
+    matchLabels:
+      type: workload
+  # Sveltos resets manual changes on the workload cluster (like Argo CD selfHeal).
+  syncMode: ContinuousWithDriftDetection
+  helmCharts:
+    # OCI is the source of truth for cert-manager charts (cert-manager docs, installation/helm).
+    - repositoryURL: oci://quay.io/jetstack/charts
+      repositoryName: jetstack
+      chartName: cert-manager
+      chartVersion: v1.21.3
+      releaseName: cert-manager
+      releaseNamespace: cert-manager
+      helmChartAction: Install
+      values: |
+        crds:
+          enabled: true
