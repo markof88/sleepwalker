@@ -1,0 +1,11 @@
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: TeamNamespace
+metadata:
+  name: payments-dev
+  namespace: clusters
+spec:
+  team: payments
+  cluster: agents-sandbox
+  size: S
+  access:
+    groups: ["payments-devs", "payments-oncall"]
