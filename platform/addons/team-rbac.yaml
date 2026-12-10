@@ -1,0 +1,76 @@
+# Team role for every workload cluster: the write rules of the built-in "edit" role (Kubernetes v1.37.1,
+# system:aggregate-to-edit) WITHOUT networkpolicies, so a team cannot delete or override the platform's
+# default-deny (NetworkPolicies are additive: one allow-all policy would undo it). Read access comes from
+# the built-in "view" role, bound next to this one in each team namespace.
+# Dropped on purpose: networkpolicies (networking.k8s.io, extensions) and the removed extensions group.
+# Re-check against upstream on each Kubernetes minor upgrade.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: team-rbac
+  namespace: projectsveltos
+data:
+  team-edit.yaml: |
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRole
+    metadata:
+      name: sleepwalker:team-edit
+    rules:
+      - apiGroups: [""]
+        resources: [pods/attach, pods/exec, pods/portforward, pods/proxy, secrets, services/proxy]
+        verbs: [get, list, watch]
+      - apiGroups: [""]
+        resources: [serviceaccounts]
+        verbs: [impersonate]
+      - apiGroups: [""]
+        resources: [pods, pods/attach, pods/exec, pods/portforward, pods/proxy]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [""]
+        resources: [pods/eviction]
+        verbs: [create]
+      - apiGroups: [""]
+        resources: [configmaps, persistentvolumeclaims, replicationcontrollers, replicationcontrollers/scale,
+                    secrets, serviceaccounts, services, services/proxy]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [""]
+        resources: [serviceaccounts/token]
+        verbs: [create]
+      - apiGroups: ["", events.k8s.io]
+        resources: [events]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [apps]
+        resources: [daemonsets, deployments, deployments/rollback, deployments/scale, replicasets,
+                    replicasets/scale, statefulsets, statefulsets/scale]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [autoscaling]
+        resources: [horizontalpodautoscalers]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [batch]
+        resources: [cronjobs, jobs]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [policy]
+        resources: [poddisruptionbudgets]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [networking.k8s.io]
+        resources: [ingresses]
+        verbs: [create, delete, deletecollection, patch, update]
+      - apiGroups: [coordination.k8s.io]
+        resources: [leases]
+        verbs: [create, delete, deletecollection, get, list, patch, update, watch]
+      - apiGroups: [resource.k8s.io]
+        resources: [resourceclaims, resourceclaimtemplates]
+        verbs: [create, delete, deletecollection, patch, update]
+---
+apiVersion: config.projectsveltos.io/v1beta1
+kind: ClusterProfile
+metadata:
+  name: team-rbac
+spec:
+  clusterSelector:
+    matchLabels:
+      type: workload
+  syncMode: ContinuousWithDriftDetection
+  policyRefs:
+    - kind: ConfigMap
+      name: team-rbac
+      namespace: projectsveltos

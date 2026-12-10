@@ -76,20 +76,26 @@ spec:
                         cpu: 500m
                         memory: 512Mi
               rbac.yaml: |
+                # Read: built-in "view". Write: sleepwalker:team-edit (platform/addons/team-rbac.yaml),
+                # which is "edit" without networkpolicies, so the team cannot undo default-deny.
+                # New binding names on purpose: roleRef is immutable, the old team-edit binding used "edit".
+                {{- range $binding := list (list "team-view" "view") (list "team-write" "sleepwalker:team-edit") }}
+                ---
                 apiVersion: rbac.authorization.k8s.io/v1
                 kind: RoleBinding
                 metadata:
-                  name: team-edit
+                  name: {{ index $binding 0 }}
                   namespace: {{ $name | quote }}
                 roleRef:
                   apiGroup: rbac.authorization.k8s.io
                   kind: ClusterRole
-                  name: edit
+                  name: {{ index $binding 1 | quote }}
                 subjects:
                 {{- range $xr.spec.access.groups }}
                   - apiGroup: rbac.authorization.k8s.io
                     kind: Group
                     name: {{ . | quote }}
+                {{- end }}
                 {{- end }}
               networkpolicy.yaml: |
                 apiVersion: networking.k8s.io/v1
