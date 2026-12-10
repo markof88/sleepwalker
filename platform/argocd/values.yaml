@@ -1,5 +1,11 @@
 # Argo CD on the mgmt cluster. Used by the bootstrap and by platform/apps/argocd.yaml.
 global:
+  # Replicas of one component go to different zones. Without this both replicas
+  # landed in zones a and b (seen 10.12.2026).
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: DoNotSchedule
   image:
     # chart 10.20.7 ships v3.6.4; v3.6.5 was never published
     tag: v3.6.6
