@@ -17,6 +17,14 @@ spec:
         global:
           serviceAccountAnnotations:
             iam.gke.io/gcp-service-account: sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+        # Sveltos registers its own cluster as SveltosCluster mgmt/mgmt (docs:
+        # register/register-cluster.md). Label it, so ClusterProfiles that select
+        # type=workload can never land on the hub. Second arg is the chart default.
+        registerMgmtClusterJob:
+          registerMgmtCluster:
+            args:
+              - --labels=type=mgmt
+              - --service-account-token=false
   destination:
     server: https://kubernetes.default.svc
     namespace: projectsveltos
