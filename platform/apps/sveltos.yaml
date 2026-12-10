@@ -1,0 +1,29 @@
+# Sveltos runs on mgmt only (hub). It installs add-ons into workload clusters by label.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sveltos
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+spec:
+  project: default
+  source:
+    repoURL: https://projectsveltos.github.io/helm-charts
+    chart: projectsveltos
+    targetRevision: 1.18.3 # Sveltos v1.18.0
+    helm:
+      valuesObject:
+        global:
+          serviceAccountAnnotations:
+            iam.gke.io/gcp-service-account: sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: projectsveltos
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
