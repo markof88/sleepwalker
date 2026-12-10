@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "sleepwalker-platform": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run", "--locked", "--quiet",
+        "--directory", "${CLAUDE_PROJECT_DIR:-.}/tools/intent-mcp",
+        "python", "server.py"
+      ],
+      "env": {
+        "SLEEPWALKER_APP_CLIENT_ID": "${SLEEPWALKER_APP_CLIENT_ID}",
+        "SLEEPWALKER_APP_KEY": "${SLEEPWALKER_APP_KEY}"
+      }
+    }
+  }
+}

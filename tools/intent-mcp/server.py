@@ -56,10 +56,21 @@ def _req(method: str, path: str, token: str, body: dict | None = None, auth: str
     raise AssertionError("unreachable")
 
 
+def _setting(name: str) -> str:
+    # Claude Code passes "${VAR}" through unexpanded when VAR is unset, so treat that as missing too.
+    v = os.environ.get(name, "")
+    if not v or v.startswith("${"):
+        raise ToolError(f"{name} is not set; source the lab env before starting Claude Code")
+    return v
+
+
 def _token() -> str:
-    cid = os.environ["SLEEPWALKER_APP_CLIENT_ID"]
-    with open(os.path.expanduser(os.environ["SLEEPWALKER_APP_KEY"])) as f:
-        key = f.read()
+    cid = _setting("SLEEPWALKER_APP_CLIENT_ID")
+    try:
+        with open(os.path.expanduser(_setting("SLEEPWALKER_APP_KEY"))) as f:
+            key = f.read()
+    except OSError as e:
+        raise ToolError(f"cannot read the App key file: {e.strerror}") from None
     now = int(time.time())
     app_jwt = jwt.encode({"iat": now - 60, "exp": now + 540, "iss": cid}, key, algorithm="RS256")
     inst = _req("GET", f"/repos/{REPO}/installation", app_jwt, auth="Bearer")
