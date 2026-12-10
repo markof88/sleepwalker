@@ -1,0 +1,12 @@
+# Cluster-wide config for the namespaced (gcp.m.upbound.io) resources. The CRD exists
+# only after provider-family-gcp is installed, so Argo CD retries until then.
+apiVersion: gcp.m.upbound.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: default
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  projectID: agent-stack-lab-qhkld
+  credentials:
+    source: InjectedIdentity

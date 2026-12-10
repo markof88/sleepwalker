@@ -1,0 +1,23 @@
+# One Kubernetes ServiceAccount per provider, annotated for GKE Workload Identity.
+# The names match the IAM bindings in infra/foundation/crossplane-iam.tf.
+apiVersion: pkg.crossplane.io/v1beta1
+kind: DeploymentRuntimeConfig
+metadata:
+  name: provider-gcp-container
+spec:
+  serviceAccountTemplate:
+    metadata:
+      name: provider-gcp-container
+      annotations:
+        iam.gke.io/gcp-service-account: crossplane@agent-stack-lab-qhkld.iam.gserviceaccount.com
+---
+apiVersion: pkg.crossplane.io/v1beta1
+kind: DeploymentRuntimeConfig
+metadata:
+  name: provider-gcp-compute
+spec:
+  serviceAccountTemplate:
+    metadata:
+      name: provider-gcp-compute
+      annotations:
+        iam.gke.io/gcp-service-account: crossplane@agent-stack-lab-qhkld.iam.gserviceaccount.com
