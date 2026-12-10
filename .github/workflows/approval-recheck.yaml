@@ -1,0 +1,26 @@
+# A required check only counts from the pull_request run. A run started by a review does not clear the
+# earlier failure (proven on PR #6, 10.12.2026). So on approval, re-run the failed jobs of that run;
+# merge-gate then sees the approval. Only this job may re-run workflows.
+name: approval-recheck
+on:
+  pull_request_review:
+    types: [submitted]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  recheck:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-run failed jobs of the PR run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          id=$(gh api "repos/$REPO/actions/workflows/requests.yaml/runs?event=pull_request&head_sha=$HEAD_SHA" \
+                 --jq '.workflow_runs[0].id // empty')
+          [ -n "$id" ] || { echo "no requests run for $HEAD_SHA"; exit 0; }
+          c=$(gh api "repos/$REPO/actions/runs/$id" --jq .conclusion)
+          if [ "$c" = failure ]; then gh api -X POST "repos/$REPO/actions/runs/$id/rerun-failed-jobs"; echo "re-ran $id"; else echo "run $id is $c, nothing to do"; fi
