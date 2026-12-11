@@ -16,7 +16,7 @@ spec:
     # Main runtime tests. Same machine type for every runtime we compare.
     - name: microvm-n4
       machineType: n4-standard-4
-      minNodes: 0
+      minNodes: 2
       maxNodes: 8
       nestedVirtualization: true
       sandboxClass: microvm

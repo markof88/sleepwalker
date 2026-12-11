@@ -193,11 +193,14 @@ spec:
               annotations:
                 gotemplating.fn.crossplane.io/composition-resource-name: workers-{{ $wp.name }}
             spec:
+              # initialNodeCount is force-new in Terraform google v7.46.1: create-time only, so a later
+              # minNodes change does not recreate the pool.
+              initProvider:
+                initialNodeCount: {{ $wp.minNodes | default 0 }}
               forProvider:
                 location: {{ $zone }}
                 clusterRef:
                   name: {{ $name }}
-                initialNodeCount: {{ $wp.minNodes | default 0 }}
                 autoscaling:
                   minNodeCount: {{ $wp.minNodes | default 0 }}
                   maxNodeCount: {{ $wp.maxNodes }}

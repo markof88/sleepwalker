@@ -168,6 +168,8 @@ spec:
                       minNodes:
                         type: integer
                         default: 0
+                        description: >-
+                          Keep at least 1 for Substrate microVM pools: the autoscaler cannot scale them up from 0, because workers request ate.dev/kvm, which only exists once atelet runs on a node (seen 11.12.2026: "Insufficient ate.dev/kvm"). 0 means the pool is off.
                         minimum: 0
                         maximum: 12
                       maxNodes:
