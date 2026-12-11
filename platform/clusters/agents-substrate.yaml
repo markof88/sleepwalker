@@ -1,0 +1,32 @@
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: WorkloadCluster
+metadata:
+  name: agents-substrate
+  namespace: clusters
+spec:
+  zone: europe-west3-a
+  machineType: e2-standard-4
+  nodeCount: 1
+  substrate: true
+  network:
+    nodes: 10.30.0.0/24
+    pods: 10.31.0.0/17
+    services: 10.32.0.0/22
+  workerPools:
+    # Main runtime tests. Same machine type for every runtime we compare.
+    - name: microvm-n4
+      machineType: n4-standard-4
+      minNodes: 0
+      maxNodes: 8
+      nestedVirtualization: true
+      sandboxClass: microvm
+    # Small control: do N4's shared hosts change wake times?
+    - name: microvm-c4
+      machineType: c4-standard-4
+      minNodes: 0
+      maxNodes: 3
+      nestedVirtualization: true
+      sandboxClass: microvm
+  labels:
+    runtime: substrate
+  environment: dev
