@@ -23,7 +23,7 @@ spec:
     # Small control: do N4's shared hosts change wake times?
     - name: microvm-c4
       machineType: c4-standard-4
-      minNodes: 0
+      minNodes: 2
       maxNodes: 3
       nestedVirtualization: true
       sandboxClass: microvm
