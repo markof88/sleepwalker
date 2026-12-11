@@ -93,6 +93,24 @@ spec:
                   enableComponents: ["SYSTEM_COMPONENTS"]
                 monitoringConfig:
                   enableComponents: ["SYSTEM_COMPONENTS"]
+                {{- if $xr.spec.substrate }}
+                # Substrate (ai-on-gke/substrate-gke setup-gcp, 10.12.2026): pod certificates as beta APIs,
+                # and no automatic node upgrades, because a drained worker crashes awake actors (#174).
+                # Release-channel clusters cannot set autoUpgrade=false, so they get this exclusion.
+                enableK8SBetaApis:
+                  enabledApis:
+                    - certificates.k8s.io/v1beta1/podcertificaterequests
+                    - certificates.k8s.io/v1beta1/clustertrustbundles
+                maintenancePolicy:
+                  dailyMaintenanceWindow:
+                    startTime: "03:00"
+                  maintenanceExclusion:
+                    - exclusionName: substrate-no-node-upgrades
+                      startTime: {{ $xr.metadata.creationTimestamp | default "2026-12-11T00:00:00Z" | quote }}
+                      exclusionOptions:
+                        scope: NO_MINOR_OR_NODE_UPGRADES
+                        endTimeBehavior: UNTIL_END_OF_SUPPORT
+                {{- end }}
             ---
             apiVersion: container.gcp.m.upbound.io/v1beta1
             kind: NodePool
@@ -123,6 +141,106 @@ spec:
                 management:
                   autoRepair: true
                   autoUpgrade: true
+            {{- if $xr.spec.substrate }}
+            {{- range $pool := list "ate-system-infra" "ate-postgres" }}
+            ---
+            # Substrate system pools: --cordon-system-infra-components keeps ate-api-server, atenet and
+            # postgres here, off the workers. One node each, like setup-gcp.
+            apiVersion: container.gcp.m.upbound.io/v1beta1
+            kind: NodePool
+            metadata:
+              name: {{ $name }}-{{ $pool }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: nodepool-{{ $pool }}
+            spec:
+              forProvider:
+                location: {{ $zone }}
+                clusterRef:
+                  name: {{ $name }}
+                nodeCount: 1
+                nodeConfig:
+                  machineType: e2-standard-4
+                  diskType: pd-balanced
+                  diskSizeGb: 50
+                  imageType: COS_CONTAINERD
+                  labels:
+                    ate.dev/workloadType: {{ $pool }}
+                  taint:
+                    - key: ate.dev/workloadType
+                      value: {{ $pool }}
+                      effect: NO_SCHEDULE
+                  serviceAccount: workload-nodes@{{ $project }}.iam.gserviceaccount.com
+                  oauthScopes: ["https://www.googleapis.com/auth/cloud-platform"]
+                  workloadMetadataConfig:
+                    mode: GKE_METADATA
+                  shieldedInstanceConfig:
+                    enableSecureBoot: true
+                    enableIntegrityMonitoring: true
+                networkConfig:
+                  enablePrivateNodes: true
+                management:
+                  autoRepair: true
+                  autoUpgrade: true
+            {{- end }}
+            {{- end }}
+            {{- range $wp := ($xr.spec.workerPools | default list) }}
+            ---
+            # Worker pool. N4 and C4 take only Hyperdisk; N2 takes Persistent Disk.
+            apiVersion: container.gcp.m.upbound.io/v1beta1
+            kind: NodePool
+            metadata:
+              name: {{ $name }}-{{ $wp.name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: workers-{{ $wp.name }}
+            spec:
+              forProvider:
+                location: {{ $zone }}
+                clusterRef:
+                  name: {{ $name }}
+                initialNodeCount: {{ $wp.minNodes | default 0 }}
+                autoscaling:
+                  minNodeCount: {{ $wp.minNodes | default 0 }}
+                  maxNodeCount: {{ $wp.maxNodes }}
+                nodeConfig:
+                  machineType: {{ $wp.machineType }}
+                  diskType: {{ if hasPrefix "n2-" $wp.machineType }}pd-balanced{{ else }}hyperdisk-balanced{{ end }}
+                  diskSizeGb: 50
+                  imageType: COS_CONTAINERD
+                  {{- if $wp.nestedVirtualization }}
+                  # threadsPerCore is required by Terraform google v7.46.1 when this block is set.
+                  advancedMachineFeatures:
+                    enableNestedVirtualization: true
+                    threadsPerCore: 2
+                  {{- end }}
+                  {{- if $wp.sandboxClass }}
+                  taint:
+                    - key: ate.dev/sandboxClass
+                      value: {{ $wp.sandboxClass }}
+                      effect: NO_SCHEDULE
+                  {{- end }}
+                  {{- if $xr.spec.substrate }}
+                  # High actor density per node (setup-gcp requiredNodeSysctls).
+                  linuxNodeConfig:
+                    sysctls:
+                      net.ipv4.neigh.default.gc_thresh1: "4096"
+                      net.ipv4.neigh.default.gc_thresh2: "16384"
+                      net.ipv4.neigh.default.gc_thresh3: "32768"
+                      fs.inotify.max_user_instances: "65536"
+                      fs.inotify.max_user_watches: "1048576"
+                  {{- end }}
+                  serviceAccount: workload-nodes@{{ $project }}.iam.gserviceaccount.com
+                  oauthScopes: ["https://www.googleapis.com/auth/cloud-platform"]
+                  workloadMetadataConfig:
+                    mode: GKE_METADATA
+                  shieldedInstanceConfig:
+                    enableSecureBoot: true
+                    enableIntegrityMonitoring: true
+                networkConfig:
+                  enablePrivateNodes: true
+                management:
+                  autoRepair: true
+                  autoUpgrade: true
+            {{- end }}
             {{- $cluster := index (.observed.resources | default dict) "cluster" }}
             {{- $endpoint := "" }}
             {{- if $cluster }}

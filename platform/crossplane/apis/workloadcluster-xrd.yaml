@@ -45,6 +45,42 @@ spec:
                       type: string
                     services:
                       type: string
+                substrate:
+                  type: boolean
+                  default: false
+                  description: >-
+                    Adds what Agent Substrate needs on GKE, taken from ai-on-gke/substrate-gke setup-gcp
+                    (10.12.2026): beta APIs, no automatic node upgrades, tainted system pools, worker sysctls.
+                workerPools:
+                  type: array
+                  maxItems: 3
+                  description: Autoscaled worker pools next to the system pool.
+                  items:
+                    type: object
+                    required: [name, machineType, maxNodes]
+                    properties:
+                      name:
+                        type: string
+                        pattern: '^[a-z][a-z0-9-]{0,19}$'
+                      machineType:
+                        type: string
+                        enum: [n4-standard-4, c4-standard-4, n2-standard-4]
+                      minNodes:
+                        type: integer
+                        default: 0
+                        minimum: 0
+                        maximum: 12
+                      maxNodes:
+                        type: integer
+                        minimum: 1
+                        maximum: 12
+                      nestedVirtualization:
+                        type: boolean
+                        default: false
+                      sandboxClass:
+                        type: string
+                        pattern: '^[a-z][a-z0-9-]{0,30}$'
+                        description: Taints the pool ate.dev/sandboxClass=<value>:NoSchedule (Substrate convention).
                 labels:
                   type: object
                   description: Extra labels for the SveltosCluster (add-on selection).
