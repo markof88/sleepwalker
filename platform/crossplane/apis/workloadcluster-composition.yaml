@@ -207,6 +207,9 @@ spec:
                 location: {{ $zone }}
                 clusterRef:
                   name: {{ $name }}
+                {{- if $wp.maxPodsPerNode }}
+                maxPodsPerNode: {{ $wp.maxPodsPerNode }}
+                {{- end }}
                 autoscaling:
                   minNodeCount: {{ $wp.minNodes | default 0 }}
                   maxNodeCount: {{ $wp.maxNodes }}

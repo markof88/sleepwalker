@@ -10,4 +10,4 @@ spec:
   network: {nodes: 10.20.0.0/24, pods: 10.21.0.0/17, services: 10.22.0.0/22}
   labels: {runtime: agent-sandbox}
   workerPools:
-    - {name: gvisor-n4hm, machineType: n4-highmem-4, minNodes: 2, maxNodes: 7, gkeSandbox: gvisor}
+    - {name: gvisor-n4hm, machineType: n4-highmem-4, minNodes: 2, maxNodes: 7, maxPodsPerNode: 256, gkeSandbox: gvisor}

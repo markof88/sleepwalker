@@ -88,6 +88,13 @@ spec:
                       nestedVirtualization:
                         type: boolean
                         default: false
+                      maxPodsPerNode:
+                        type: integer
+                        minimum: 8
+                        maximum: 256
+                        description: >-
+                          Pods per node (GKE default 110). agent-sandbox runs one Pod per awake agent, so dense pools
+                          need more; the pods range must have room (/17 at 256 per node = 64 nodes).
                       gkeSandbox:
                         type: string
                         enum: [gvisor]

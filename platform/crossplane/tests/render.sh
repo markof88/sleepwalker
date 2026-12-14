@@ -19,7 +19,7 @@ done
 "$XP" composition render ../tests/workloadcluster-sandbox-xr.yaml workloadcluster-composition.yaml functions.yaml \
   --observed-resources=../tests/workloadcluster-observed.yaml > "$t/sbx.yaml"
 grep -q "^  name: agents-sandbox-gvisor-n4hm$" "$t/sbx.yaml" || { echo "missing gVisor NodePool in agent-sandbox render"; exit 1; }
-for s in "type: GVISOR" "podSnapshotConfig:" "machineType: n4-highmem-4" "workloadPool:"; do
+for s in "type: GVISOR" "maxPodsPerNode: 256" "podSnapshotConfig:" "machineType: n4-highmem-4" "workloadPool:"; do
   grep -q "$s" "$t/sbx.yaml" || { echo "missing '$s' in agent-sandbox render"; exit 1; }
 done
 if grep -q -E "GVISOR|podSnapshotConfig" "$t/sub.yaml"; then echo "agent-sandbox settings leaked into Substrate render"; exit 1; fi
