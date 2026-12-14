@@ -51,6 +51,13 @@ spec:
                   description: >-
                     Adds what Agent Substrate needs on GKE, taken from ai-on-gke/substrate-gke setup-gcp
                     (10.12.2026): beta APIs, no automatic node upgrades, tainted system pools, worker sysctls.
+                podSnapshots:
+                  type: boolean
+                  default: false
+                  description: >-
+                    GKE Pod snapshots add-on (podsnapshot.gke.io, addonsConfig.podSnapshotConfig). Saves memory and
+                    rootfs of GKE Sandbox (gVisor) Pods to Cloud Storage. Needs GKE 1.35.3-gke.1234000 or later and a
+                    gkeSandbox pool; no E2 for whole-pod snapshots (GKE docs pod-snapshots, read 14.12.2026).
                 workerPools:
                   type: array
                   maxItems: 3
@@ -81,6 +88,12 @@ spec:
                       nestedVirtualization:
                         type: boolean
                         default: false
+                      gkeSandbox:
+                        type: string
+                        enum: [gvisor]
+                        description: >-
+                          Runs the pool's Pods in GKE Sandbox (nodeConfig.sandboxConfig.type GVISOR, COS_CONTAINERD).
+                          For agent-sandbox. Not for Substrate, which brings its own gVisor (standard Linux nodes).
                       sandboxClass:
                         type: string
                         pattern: '^[a-z][a-z0-9-]{0,30}$'

@@ -16,6 +16,14 @@ done
 for s in "enableNestedVirtualization: true" "ate.dev/sandboxClass" "NO_MINOR_OR_NODE_UPGRADES" "podcertificaterequests" "hyperdisk-balanced"; do
   grep -q "$s" "$t/sub.yaml" || { echo "missing '$s' in Substrate render"; exit 1; }
 done
+"$XP" composition render ../tests/workloadcluster-sandbox-xr.yaml workloadcluster-composition.yaml functions.yaml \
+  --observed-resources=../tests/workloadcluster-observed.yaml > "$t/sbx.yaml"
+grep -q "^  name: agents-sandbox-gvisor-n4hm$" "$t/sbx.yaml" || { echo "missing gVisor NodePool in agent-sandbox render"; exit 1; }
+for s in "type: GVISOR" "podSnapshotConfig:" "machineType: n4-highmem-4" "workloadPool:"; do
+  grep -q "$s" "$t/sbx.yaml" || { echo "missing '$s' in agent-sandbox render"; exit 1; }
+done
+if grep -q -E "GVISOR|podSnapshotConfig" "$t/sub.yaml"; then echo "agent-sandbox settings leaked into Substrate render"; exit 1; fi
+if grep -q -E "GVISOR|podSnapshotConfig" "$t/wc.yaml"; then echo "agent-sandbox settings leaked into a plain cluster"; exit 1; fi
 if grep -q -E "ate.dev|NO_MINOR_OR_NODE_UPGRADES" "$t/wc.yaml"; then echo "Substrate settings leaked into a non-Substrate cluster"; exit 1; fi
 for k in ConfigMap Profile; do grep -q "^kind: $k$" "$t/tn.yaml" || { echo "missing $k in TeamNamespace render"; exit 1; }; done
 for k in Subnetwork Cluster NodePool SveltosCluster; do grep -q "^kind: $k$" "$t/wc.yaml" || { echo "missing $k in WorkloadCluster render"; exit 1; }; done

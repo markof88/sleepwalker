@@ -1,0 +1,13 @@
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: WorkloadCluster
+metadata: {name: agents-sandbox, namespace: clusters, creationTimestamp: "2026-12-14T09:00:00Z"}
+spec:
+  zone: europe-west3-a
+  environment: dev
+  machineType: e2-standard-4
+  nodeCount: 1
+  podSnapshots: true
+  network: {nodes: 10.20.0.0/24, pods: 10.21.0.0/17, services: 10.22.0.0/22}
+  labels: {runtime: agent-sandbox}
+  workerPools:
+    - {name: gvisor-n4hm, machineType: n4-highmem-4, minNodes: 2, maxNodes: 7, gkeSandbox: gvisor}

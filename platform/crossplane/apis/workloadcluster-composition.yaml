@@ -93,6 +93,12 @@ spec:
                   enableComponents: ["SYSTEM_COMPONENTS"]
                 monitoringConfig:
                   enableComponents: ["SYSTEM_COMPONENTS"]
+                {{- if $xr.spec.podSnapshots }}
+                # GKE Pod snapshots (podsnapshot.gke.io): memory + rootfs of gVisor Pods to Cloud Storage.
+                addonsConfig:
+                  podSnapshotConfig:
+                    enabled: true
+                {{- end }}
                 {{- if $xr.spec.substrate }}
                 # Substrate (ai-on-gke/substrate-gke setup-gcp, 10.12.2026): pod certificates as beta APIs,
                 # and no automatic node upgrades, because a drained worker crashes awake actors (#174).
@@ -214,6 +220,11 @@ spec:
                   advancedMachineFeatures:
                     enableNestedVirtualization: true
                     threadsPerCore: 2
+                  {{- end }}
+                  {{- if $wp.gkeSandbox }}
+                  # GKE Sandbox: GKE adds the taint sandbox.gke.io/runtime=gvisor and the gvisor RuntimeClass.
+                  sandboxConfig:
+                    type: GVISOR
                   {{- end }}
                   {{- if $wp.sandboxClass }}
                   taint:
