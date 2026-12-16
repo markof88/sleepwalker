@@ -19,6 +19,8 @@ spec:
       machineType: n4-highmem-4
       minNodes: 6
       maxNodes: 6
+      # 50 GB hit DiskPressure at 100k on 16.12.2026 (worker pods evicted).
+      diskSizeGb: 200
       sandboxClass: gvisor
   labels:
     runtime: substrate

@@ -85,6 +85,14 @@ spec:
                         type: integer
                         minimum: 1
                         maximum: 12
+                      diskSizeGb:
+                        type: integer
+                        default: 50
+                        minimum: 50
+                        maximum: 500
+                        description: >-
+                          Boot disk per node. Substrate keeps local snapshot files under /var/lib/ate on the
+                          boot disk; 50 GB filled to 92 % at 100k sleeping agents on 6 nodes (16.12.2026).
                       nestedVirtualization:
                         type: boolean
                         default: false

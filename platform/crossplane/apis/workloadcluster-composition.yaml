@@ -216,7 +216,7 @@ spec:
                 nodeConfig:
                   machineType: {{ $wp.machineType }}
                   diskType: {{ if hasPrefix "n2-" $wp.machineType }}pd-balanced{{ else }}hyperdisk-balanced{{ end }}
-                  diskSizeGb: 50
+                  diskSizeGb: {{ $wp.diskSizeGb | default 50 }}
                   imageType: COS_CONTAINERD
                   {{- if $wp.nestedVirtualization }}
                   # threadsPerCore is required by Terraform google v7.46.1 when this block is set.
