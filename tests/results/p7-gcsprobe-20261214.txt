@@ -1,0 +1,5 @@
+node gke-agents-substrate-agents-substrate-cc4a2fc4-7s5c
+1 stream: 1074 MB in 25.7 s = 42 MB/s
+8 streams: 1074 MB in 4.8 s = 223 MB/s
+1 stream: 1074 MB in 33.0 s = 33 MB/s
+8 streams: 1074 MB in 4.7 s = 228 MB/s

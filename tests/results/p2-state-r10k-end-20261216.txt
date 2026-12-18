@@ -1,0 +1,24 @@
+== r10k-end 09:39:22
+SET
+actors|10000
+db_bytes|26457791
+actors_table_bytes|14123008
+outbox_rows|2140
+/dev/sdb             527295578112 153837568 527124963328   0% /var/lib/postgresql/data
+-- bucket (gcloud storage du, can be slow at 1M)
+33481985538  gs://asl-qhkld-snap/snapshots/
+du took 1612 s
+-- top
+ate-api-server-5d98c77b49-kcfcm            28m   113Mi   
+ate-api-server-5d98c77b49-ljclr            28m   81Mi    
+ate-controller-57cddc9c5d-xn58l            2m    18Mi    
+postgres-0                                 50m   120Mi   
+gke-agents-substrate-agents-substrate-6caffd72-71x8   425m   10%   2179Mi   15%   
+gke-agents-substrate-agents-substrate-8ce3e04f-4b9x   116m   2%    1583Mi   5%    
+gke-agents-substrate-agents-substrate-8ce3e04f-fq9z   126m   3%    1592Mi   5%    
+gke-agents-substrate-agents-substrate-8ce3e04f-fr7k   121m   3%    1564Mi   5%    
+gke-agents-substrate-agents-substrate-8ce3e04f-sh6b   122m   3%    1577Mi   5%    
+gke-agents-substrate-agents-substrate-8ce3e04f-t72j   90m    2%    1650Mi   5%    
+gke-agents-substrate-agents-substrate-8ce3e04f-tqq2   102m   2%    1590Mi   5%    
+gke-agents-substrate-agents-substrate-b32b6f92-ktpg   347m   8%    1649Mi   12%   
+gke-agents-substrate-agents-substrate-e7a32784-lxc9   286m   7%    1301Mi   9%    

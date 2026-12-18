@@ -1,0 +1,24 @@
+== r10k-sample 10:09:47
+SET
+actors|10000
+db_bytes|26687167
+actors_table_bytes|14131200
+outbox_rows|2200
+/dev/sdb             527295578112 154107904 527124692992   0% /var/lib/postgresql/data
+-- bucket sample (full du took 44 min at 10k, 16.12): 20 random actors x actor count
+sample n=20 bytes/actor=3347542 objects/actor=8.0 actors=10000 est_total_bytes=33475420000 est_objects=80000
+sample took 18 s
+-- top
+ate-api-server-5d98c77b49-kcfcm            124m   131Mi   
+ate-api-server-5d98c77b49-ljclr            49m    108Mi   
+ate-controller-57cddc9c5d-xn58l            2m     18Mi    
+postgres-0                                 113m   121Mi   
+gke-agents-substrate-agents-substrate-6caffd72-71x8   519m   13%   2182Mi   15%   
+gke-agents-substrate-agents-substrate-8ce3e04f-4b9x   259m   6%    2025Mi   6%    
+gke-agents-substrate-agents-substrate-8ce3e04f-fq9z   355m   9%    2013Mi   6%    
+gke-agents-substrate-agents-substrate-8ce3e04f-fr7k   196m   5%    1793Mi   6%    
+gke-agents-substrate-agents-substrate-8ce3e04f-sh6b   404m   10%   1888Mi   6%    
+gke-agents-substrate-agents-substrate-8ce3e04f-t72j   197m   5%    2020Mi   6%    
+gke-agents-substrate-agents-substrate-8ce3e04f-tqq2   314m   8%    2002Mi   6%    
+gke-agents-substrate-agents-substrate-b32b6f92-ktpg   417m   10%   1700Mi   12%   
+gke-agents-substrate-agents-substrate-e7a32784-lxc9   336m   8%    1303Mi   9%    

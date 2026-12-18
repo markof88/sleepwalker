@@ -1,0 +1,29 @@
+# Check 2b: one microVM worker pool on the C3 node with nested virtualization.
+# Same shape as Substrate v1.0.1 demos/counter/counter-microvm.yaml.tmpl, with the release worker image.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ate-check-microvm
+---
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: check-microvm
+  namespace: ate-check-microvm
+  labels:
+    workload: check-microvm
+spec:
+  replicas: 2
+  sandboxClasses:
+  - name: microvm
+    configRef:
+      name: microvm
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-microvm:v1.0.1
+  template:
+    resources:
+      limits:
+        cpu: "1"
+        memory: 1Gi
+      requests:
+        cpu: 250m
+        memory: 1Gi

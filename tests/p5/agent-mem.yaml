@@ -1,0 +1,15 @@
+# P5 run (b): identical to Agent coder in agent.yaml, new name so the ActorTemplate is built by the MEMORY controller.
+apiVersion: api.kagent.dev/v1alpha3
+kind: Agent
+metadata:
+  name: coder-mem
+  namespace: kagent
+spec:
+  template:
+    inline:
+      modelConfig:
+        name: sonnet
+      systemPrompt: >-
+        You are a careful coding agent. Work only in /data/workspace. Keep tool calls few and answers short.
+  harnessRef:
+    name: kagent-default

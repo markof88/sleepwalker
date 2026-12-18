@@ -1,0 +1,8 @@
+team-a worker ready: 1
+team-a     probe-trusted                        0s
+team-a     probe-trusted   667ce401-9bda-4ef8-8fb4-6841250b5b3c           18s
+team-a     probe-a3   1       1         0s
+team-a     probe-a3   team-a/probe-trusted   ACTOR_STATE_RUNNING   team-a/team-a-bd6cfd75b-gxtnl   10.31.3.19   3         2s
+team-a (TLS check ON, trust bundle) -> example.com (allowed): REACHED 200 b'<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content="width=dev'
+team-a (TLS check ON, trust bundle) -> www.google.com (not allowed): BLOCKED URLError: <urlopen error [Errno -2] Name does not resolve>
+team-a (TLS check ON, trust bundle) -> metadata server: BLOCKED URLError: <urlopen error [Errno 113] Host is unreachable>

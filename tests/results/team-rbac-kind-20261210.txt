@@ -1,0 +1,141 @@
+== can-i list diff: built-in edit (ref-edit) vs view+team-edit (payments-dev)
+18c18
+< configmaps                                      []                  []               [create delete deletecollection patch update get list watch]
+---
+> configmaps                                      []                  []               [get list watch create delete deletecollection patch update]
+20c20
+< cronjobs.batch                                  []                  []               [create delete deletecollection patch update get list watch]
+---
+> cronjobs.batch                                  []                  []               [get list watch create delete deletecollection patch update]
+22c22
+< daemonsets.apps                                 []                  []               [create delete deletecollection patch update get list watch]
+---
+> daemonsets.apps                                 []                  []               [get list watch create delete deletecollection patch update]
+24c24
+< daemonsets.extensions                           []                  []               [create delete deletecollection patch update get list watch]
+---
+> daemonsets.extensions                           []                  []               [get list watch]
+26c26
+< deployments.apps                                []                  []               [create delete deletecollection patch update get list watch]
+---
+> deployments.apps                                []                  []               [get list watch create delete deletecollection patch update]
+28c28
+< deployments.apps/scale                          []                  []               [create delete deletecollection patch update get list watch]
+---
+> deployments.apps/scale                          []                  []               [get list watch create delete deletecollection patch update]
+30,32c30,31
+< deployments.extensions                          []                  []               [create delete deletecollection patch update get list watch]
+< deployments.extensions/rollback                 []                  []               [create delete deletecollection patch update]
+< deployments.extensions/scale                    []                  []               [create delete deletecollection patch update get list watch]
+---
+> deployments.extensions                          []                  []               [get list watch]
+> deployments.extensions/scale                    []                  []               [get list watch]
+36,38c35,37
+< events                                          []                  []               [create delete deletecollection patch update get list watch]
+< events.events.k8s.io                            []                  []               [create delete deletecollection patch update get list watch]
+< horizontalpodautoscalers.autoscaling            []                  []               [create delete deletecollection patch update get list watch]
+---
+> events                                          []                  []               [get list watch create delete deletecollection patch update]
+> events.events.k8s.io                            []                  []               [get list watch create delete deletecollection patch update]
+> horizontalpodautoscalers.autoscaling            []                  []               [get list watch create delete deletecollection patch update]
+40c39
+< ingresses.extensions                            []                  []               [create delete deletecollection patch update get list watch]
+---
+> ingresses.extensions                            []                  []               [get list watch]
+42c41
+< ingresses.networking.k8s.io                     []                  []               [create delete deletecollection patch update get list watch]
+---
+> ingresses.networking.k8s.io                     []                  []               [get list watch create delete deletecollection patch update]
+44c43
+< jobs.batch                                      []                  []               [create delete deletecollection patch update get list watch]
+---
+> jobs.batch                                      []                  []               [get list watch create delete deletecollection patch update]
+50,52c49,51
+< networkpolicies.extensions                      []                  []               [create delete deletecollection patch update get list watch]
+< networkpolicies.networking.k8s.io               []                  []               [create delete deletecollection patch update get list watch]
+< persistentvolumeclaims                          []                  []               [create delete deletecollection patch update get list watch]
+---
+> networkpolicies.extensions                      []                  []               [get list watch]
+> networkpolicies.networking.k8s.io               []                  []               [get list watch]
+> persistentvolumeclaims                          []                  []               [get list watch create delete deletecollection patch update]
+54c53
+< poddisruptionbudgets.policy                     []                  []               [create delete deletecollection patch update get list watch]
+---
+> poddisruptionbudgets.policy                     []                  []               [get list watch create delete deletecollection patch update]
+56c55
+< pods                                            []                  []               [create delete deletecollection patch update get list watch]
+---
+> pods                                            []                  []               [get list watch create delete deletecollection patch update]
+64,65c63,64
+< replicasets.apps                                []                  []               [create delete deletecollection patch update get list watch]
+< replicasets.apps/scale                          []                  []               [create delete deletecollection patch update get list watch]
+---
+> replicasets.apps                                []                  []               [get list watch create delete deletecollection patch update]
+> replicasets.apps/scale                          []                  []               [get list watch create delete deletecollection patch update]
+67,68c66,67
+< replicasets.extensions                          []                  []               [create delete deletecollection patch update get list watch]
+< replicasets.extensions/scale                    []                  []               [create delete deletecollection patch update get list watch]
+---
+> replicasets.extensions                          []                  []               [get list watch]
+> replicasets.extensions/scale                    []                  []               [get list watch]
+70,72c69,71
+< replicationcontrollers                          []                  []               [create delete deletecollection patch update get list watch]
+< replicationcontrollers.extensions/scale         []                  []               [create delete deletecollection patch update get list watch]
+< replicationcontrollers/scale                    []                  []               [create delete deletecollection patch update get list watch]
+---
+> replicationcontrollers                          []                  []               [get list watch create delete deletecollection patch update]
+> replicationcontrollers.extensions/scale         []                  []               [get list watch]
+> replicationcontrollers/scale                    []                  []               [get list watch create delete deletecollection patch update]
+74c73
+< resourceclaims.resource.k8s.io                  []                  []               [create delete deletecollection patch update get list watch]
+---
+> resourceclaims.resource.k8s.io                  []                  []               [get list watch create delete deletecollection patch update]
+76c75
+< resourceclaimtemplates.resource.k8s.io          []                  []               [create delete deletecollection patch update get list watch]
+---
+> resourceclaimtemplates.resource.k8s.io          []                  []               [get list watch create delete deletecollection patch update]
+84c83
+< serviceaccounts                                 []                  []               [impersonate create delete deletecollection patch update get list watch]
+---
+> serviceaccounts                                 []                  []               [get list watch impersonate create delete deletecollection patch update]
+86c85
+< services                                        []                  []               [create delete deletecollection patch update get list watch]
+---
+> services                                        []                  []               [get list watch create delete deletecollection patch update]
+89,90c88,89
+< statefulsets.apps                               []                  []               [create delete deletecollection patch update get list watch]
+< statefulsets.apps/scale                         []                  []               [create delete deletecollection patch update get list watch]
+---
+> statefulsets.apps                               []                  []               [get list watch create delete deletecollection patch update]
+> statefulsets.apps/scale                         []                  []               [get list watch create delete deletecollection patch update]
+== real requests as payments-devs in payments-dev
+networkpolicies create: no
+networkpolicies update: no
+networkpolicies patch: no
+networkpolicies delete: no
+networkpolicies deletecollection: no
+get networkpolicies: yes
+delete default-deny:
+Error from server (Forbidden): networkpolicies.networking.k8s.io "default-deny" is forbidden: User "u" cannot delete resource "networkpolicies" in API group "ne
+create allow-all egress:
+Error from server (Forbidden): error when creating "STDIN": networkpolicies.networking.k8s.io is forbidden: User "u" cannot create resource "networkpolicies" in
+create deployment (server dry-run):
+deployment.apps/web created (server dry run)
+create secret (server dry-run):
+secret/s created (server dry run)
+update resourcequotas: no
+update limitranges: no
+update rolebindings: no
+create deployments in default: no
+== normalized diff (verbs sorted): < built-in edit, > view + sleepwalker:team-edit
+== normalized diff: built-in edit vs view + sleepwalker:team-edit (only lost/gained verbs)
+daemonsets.extensions: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+deployments.extensions: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+deployments.extensions/rollback: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+deployments.extensions/scale: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+ingresses.extensions: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+networkpolicies.extensions: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+networkpolicies.networking.k8s.io: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+replicasets.extensions: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+replicasets.extensions/scale: lost ['create', 'delete', 'deletecollection', 'patch', 'update']
+replicationcontrollers.extensions/scale: lost ['create', 'delete', 'deletecollection', 'patch', 'update']

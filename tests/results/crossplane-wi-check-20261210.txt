@@ -1,0 +1,26 @@
+error: error validating "STDIN": error validating data: failed to download openapi: Get "https://gke-26faad5d153849b898bef738eaacc8f2f428-998550972772.europe-west3.gke.goog/openapi/v2?timeout=32s": net/http: request canceled (Client.Timeout exceeded while awaiting headers); if you choose to ignore these errors, turn validation off with --validate=false
+Error from server (NotFound): networks.compute.gcp.m.upbound.io "sleepwalker-observe" not found
+Error from server (NotFound): networks.compute.gcp.m.upbound.io "sleepwalker-observe" not found
+== provider pod SA and GSA annotation
+provider-gcp-compute
+crossplane@agent-stack-lab-qhkld.iam.gserviceaccount.com
+== secrets with gcp keys in crossplane-system: 6
+crossplane-contrib-provider-family-gcp-tls-client Opaque
+crossplane-contrib-provider-family-gcp-tls-server Opaque
+crossplane-root-ca Opaque
+crossplane-tls-client Opaque
+crossplane-tls-server Opaque
+provider-gcp-compute-tls-client Opaque
+provider-gcp-compute-tls-server Opaque
+provider-gcp-container-tls-client Opaque
+provider-gcp-container-tls-server Opaque
+== CRDs in cluster:      276
+network.compute.gcp.m.upbound.io/sleepwalker-observe created
+network.compute.gcp.m.upbound.io/sleepwalker-observe condition met
+Synced=True ReconcileSuccess 
+Ready=True Available 
+LastAsyncOperation=True Success 
+autoCreateSubnetworks=false selfLink=https://www.googleapis.com/compute/v1/projects/agent-stack-lab-qhkld/global/networks/sleepwalker
+network.compute.gcp.m.upbound.io "sleepwalker-observe" deleted from xp-check namespace
+namespace "xp-check" deleted
+sleepwalker

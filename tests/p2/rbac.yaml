@@ -1,0 +1,35 @@
+# P2 driver identity (p2driver, same ateclient path as kubectl-ate). Namespace label lets it reach ate-api-server (ate-system NetworkPolicy ate-api-server).
+# The principal system:serviceaccount:p2:driver must be in ateapi.authz.bootstrapOwners at install time.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: p2
+  labels:
+    ate.dev/api-access: "true"
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: driver
+  namespace: p2
+# Token needed: kubectl-ate uses in-cluster config to read ClusterTrustBundles (its only RBAC right).
+automountServiceAccountToken: true
+---
+# kubectl-ate reads the serving CA of ate-api-server from ClusterTrustBundles (internal/ateclient serverTLSConfig).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: p2-driver-trustbundles
+rules:
+- apiGroups: [certificates.k8s.io]
+  resources: [clustertrustbundles]
+  verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: p2-driver-trustbundles
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: p2-driver-trustbundles}
+subjects:
+- {kind: ServiceAccount, name: driver, namespace: p2}

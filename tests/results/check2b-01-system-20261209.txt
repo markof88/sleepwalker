@@ -1,0 +1,22 @@
+NAME                                      READY  STATUS   NODE
+ate-api-server-55f8cc9689-5m4v8           2/2    Running  gke-check-01-ate-system-7cea6ab6-dk0m
+ate-api-server-55f8cc9689-rjd7n           2/2    Running  gke-check-01-default-pool-94a1d259-5c00
+ate-controller-664cb9d8b-r77s2            1/1    Running  gke-check-01-ate-system-7cea6ab6-dk0m
+ate-idp-server-89b74f6b8-hw8qh            1/1    Running  gke-check-01-default-pool-94a1d259-5c00
+ate-idp-server-89b74f6b8-ks6l6            1/1    Running  gke-check-01-ate-system-7cea6ab6-dk0m
+atelet-75qg6                              2/2    Running  gke-check-01-default-pool-94a1d259-5c00
+atelet-77kk9                              2/2    Running  gke-check-01-kvm-731d1b29-q8n9
+atelet-drm2m                              2/2    Running  gke-check-01-ate-system-7cea6ab6-dk0m
+atenet-egress-5bfc69d94b-kf6cl            3/3    Running  gke-check-01-ate-system-7cea6ab6-dk0m
+atenet-router-6fb965c785-9ctsp            2/2    Running  gke-check-01-ate-system-7cea6ab6-dk0m
+k8s-credential-provider-7d6d688657-qbrtv  1/1    Running  gke-check-01-ate-system-7cea6ab6-dk0m
+postgres-0                                2/2    Running  110s
+== ate.dev/kvm capacity per node
+NODE                                      KVM_CAP   KVM_ALLOC
+gke-check-01-ate-system-7cea6ab6-dk0m     <none>    <none>
+gke-check-01-default-pool-94a1d259-5c00   <none>    <none>
+gke-check-01-kvm-731d1b29-q8n9            4096      4096
+== SandboxConfigs
+NAME             CLASS     DEFAULT   AGE
+gvisor-default   gvisor    v7        13m
+microvm          microvm   v2        32s

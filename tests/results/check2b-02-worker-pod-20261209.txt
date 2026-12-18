@@ -1,0 +1,11 @@
+worker: pod/check-microvm-f744d9575-242nm
+pod hostPID/hostNetwork/hostIPC: None None None
+pod securityContext: {"runAsGroup": 0, "runAsUser": 0}
+container: worker image: ghcr.io/agent-substrate/substrate/ateworker-microvm:v1.0.1
+  securityContext: {"allowPrivilegeEscalation": false, "appArmorProfile": {"type": "Unconfined"}, "capabilities": {"add": ["NET_ADMIN", "SYS_ADMIN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER", "CHOWN", "MKNOD", "SETFCAP", "FSETID", "SETPCAP"], "drop": ["ALL"]}, "privileged": false, "runAsGroup": 0, "runAsUser": 0, "seccompProfile": {"type": "Unconfined"}}
+  resources: {"limits": {"ate.dev/kvm": "1", "cpu": "1", "memory": "1Gi"}, "requests": {"ate.dev/kvm": "1", "cpu": "250m", "memory": "1Gi"}}
+  volumeMounts: [('worker-capacity', '/run/worker-capacity'), ('ate-base', '/var/lib/ate'), ('atunnel-identity', '/run/podidentity.podcert.ate.dev'), ('atunnel-egress-trust', '/run/servicedns.podcert.ate.dev'), ('dev-net-tun', '/dev/net/tun'), ('kube-api-access-ng9vn', '/var/run/secrets/kubernetes.io/serviceaccount')]
+hostPath volumes: [('ate-base', '/var/lib/ate'), ('dev-net-tun', '/dev/net/tun')]
+tolerations: ['ate.dev/sandboxClass', 'node.kubernetes.io/not-ready', 'node.kubernetes.io/unreachable', 'ate.dev/kvm']
+== inside the worker container
+error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec "67c4ce2d4720ed17ff8f9cf5a1d472c12da13f60f48a3cab4e279676dfb03c19": OCI runtime exec failed: exec failed: unable to start container process: exec: "sh": executable file not found in $PATH

@@ -1,0 +1,21 @@
+Deleted [https://www.googleapis.com/compute/v1/projects/agent-stack-lab-qhkld/zones/europe-west3-a/disks/pvc-bdd05e7a-9d34-4bae-9a6f-54214084158f].
+........
+.......
+deleted service account [ate-snapshot-transfer@agent-stack-lab-qhkld.iam.gserviceaccount.com]
+Updated [https://www.googleapis.com/compute/v1/projects/agent-stack-lab-qhkld/regions/europe-west3/routers/nat-router].
+Deleted [https://www.googleapis.com/compute/v1/projects/agent-stack-lab-qhkld/regions/europe-west3/routers/nat-router].
+== left over
+clusters:        0
+disks:        0
+instances:        0
+addresses:        0
+routers:        0
+buckets:        0
+service accounts: 998550972772-compute@developer.gserviceaccount.com 
+snapshots/images:        0/       0
+forwarding rules:        0
+
+== Cost seen 10.12.2026 09:19 (Billing > Reports, Dienste - diesen Monat, screenshot)
+Trial credit: 272.37 EUR left of 273.17 EUR -> 0.80 EUR used so far.
+1.-10.12.2026: 0.00 EUR net, incl. -0.99 EUR Einsparungen (credit/free tier).
+Billing data can lag up to a day; check again later before using a final number.

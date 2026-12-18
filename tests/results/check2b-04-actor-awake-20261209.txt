@@ -1,0 +1,20 @@
+== create actor
+ATESPACE            NAME      TEMPLATE                          STATE                   WORKER POD   WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_SUSPENDED   <none>                    1         0s
+== resume
+ATESPACE            NAME      TEMPLATE                          STATE                 WORKER POD                                        WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_RUNNING   ate-check-microvm/check-microvm-f744d9575-jvbq8   10.0.1.9     3         1s
+
+real	0m1.640s
+user	0m0.071s
+sys	0m0.053s
+ATESPACE            NAME      TEMPLATE                          STATE                 WORKER POD                                        WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_RUNNING   ate-check-microvm/check-microvm-f744d9575-jvbq8   10.0.1.9     3         2s
+== call 1
+count=1 kernel=6.18.56 sys_vendor=n/a product=n/a boot_id=a1bffdb7-d9cc-4bd7-8f76-771d78819b1f
+
+== call 2
+count=2 kernel=6.18.56 sys_vendor=n/a product=n/a boot_id=a1bffdb7-d9cc-4bd7-8f76-771d78819b1f
+
+== node kernel for compare
+6.18.53+

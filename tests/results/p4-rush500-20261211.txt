@@ -1,0 +1,16 @@
+== rush 500 (concurrency 100) 12:35:49
+job drv-rush500-wake-123549 started 12:35:50: wake p4 p4r 1 500 100
+job drv-rush500-wake-123549 done 12:36:15 succeeded/failed=1/
+p4-rush500-wake-20261211.csv: n=500 ok=500 failed=0 p50=2.81s p95=3.82s p99=3.99s max=4.30s retries=0
+ 500 ACTOR_STATE_RUNNING
+ 500 ACTOR_STATE_SUSPENDED
+81/1000 20250/50000 10773Mi/27192Mi
+81/1000 20250/50000 10773Mi/27192Mi
+87/1000 21750/50000 11571Mi/27192Mi
+84/1000 21000/50000 11172Mi/27192Mi
+84/1000 21000/50000 11172Mi/27192Mi
+83/1000 20750/50000 11039Mi/27192Mi
+   7 Ready
+job drv-rush500-suspend-123618 started 12:36:19: suspend p4 p4r 1 500 100
+job drv-rush500-suspend-123618 done 12:37:11 succeeded/failed=1/
+p4-rush500-suspend-20261211.csv: n=500 ok=500 failed=0 p50=8.22s p95=10.88s p99=11.62s max=11.97s retries=0

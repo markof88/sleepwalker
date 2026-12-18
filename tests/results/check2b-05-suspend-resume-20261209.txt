@@ -1,0 +1,21 @@
+== suspend
+ATESPACE            NAME      TEMPLATE                          STATE                   WORKER POD   WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_SUSPENDED   <none>                    5         19s
+
+real	0m0.785s
+user	0m0.051s
+sys	0m0.042s
+ATESPACE            NAME      TEMPLATE                          STATE                   WORKER POD   WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_SUSPENDED   <none>                    5         20s
+== GCS objects for this actor
+TOTAL: 6 objects, 21709909 bytes (20.70MiB)
+== resume
+ATESPACE            NAME      TEMPLATE                          STATE                 WORKER POD                                        WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_RUNNING   ate-check-microvm/check-microvm-f744d9575-242nm   10.0.1.8     7         22s
+
+real	0m1.339s
+user	0m0.065s
+sys	0m0.045s
+== call 3 (after suspend/resume)
+count=3 kernel=6.18.56 sys_vendor=n/a product=n/a boot_id=a1bffdb7-d9cc-4bd7-8f76-771d78819b1f
+

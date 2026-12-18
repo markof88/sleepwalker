@@ -1,0 +1,14 @@
+sent 20:26:08
+{"name":"projects/agent-stack-lab-qhkld/locations/global/quotaPreferences/lab-cpus-all-regions","quotaId":"CPUS-ALL-REGIONS-per-project","preferred":"128","granted":"12","reconciling":true,"state":null,"error":null}
+{"name":"projects/agent-stack-lab-qhkld/locations/global/quotaPreferences/lab-c3-cpus-ew3","quotaId":"C3-CPUS-per-project-region","preferred":"96","granted":"8","reconciling":true,"state":null,"error":null}
+{"name":"projects/agent-stack-lab-qhkld/locations/global/quotaPreferences/lab-instances-ew3","quotaId":"INSTANCES-per-project-region","preferred":"48","granted":"24","reconciling":true,"state":null,"error":null}
+status 20:26:31
+{"quotaId":"CPUS-ALL-REGIONS-per-project","preferred":"128","granted":"12","reconciling":null,"detail":"Quota request denied"}
+{"quotaId":"C3-CPUS-per-project-region","preferred":"96","granted":"8","reconciling":null,"detail":"Quota request denied"}
+{"quotaId":"INSTANCES-per-project-region","preferred":"48","granted":"48","reconciling":null,"detail":"Quota request approved to 48"}
+smaller step sent 20:28:02
+{"quotaId":"CPUS-ALL-REGIONS-per-project","preferred":"32","granted":"12","reconciling":true,"error":null}
+{"quotaId":"C3-CPUS-per-project-region","preferred":"24","granted":"8","reconciling":true,"error":null}
+status 20:28:34
+{"quotaId":"CPUS-ALL-REGIONS-per-project","preferred":"32","granted":"32","reconciling":null,"detail":"Quota request approved to 32"}
+{"quotaId":"C3-CPUS-per-project-region","preferred":"24","granted":"8","reconciling":null,"detail":"Quota request denied"}

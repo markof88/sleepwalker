@@ -1,0 +1,16 @@
+== rush 200 (concurrency 100) 12:34:54
+job drv-rush200-wake-123454 started 12:34:55: wake p4 p4r 1 200 100
+job drv-rush200-wake-123454 done 12:35:13 succeeded/failed=1/
+p4-rush200-wake-20261211.csv: n=200 ok=200 failed=0 p50=3.00s p95=4.55s p99=4.87s max=5.06s retries=0
+ 200 ACTOR_STATE_RUNNING
+ 800 ACTOR_STATE_SUSPENDED
+34/1000 8500/50000 4522Mi/27192Mi
+30/1000 7500/50000 3990Mi/27192Mi
+35/1000 8750/50000 4655Mi/27192Mi
+34/1000 8500/50000 4522Mi/27192Mi
+32/1000 8000/50000 4256Mi/27192Mi
+35/1000 8750/50000 4655Mi/27192Mi
+   7 Ready
+job drv-rush200-suspend-123517 started 12:35:18: suspend p4 p4r 1 200 100
+job drv-rush200-suspend-123517 done 12:35:45 succeeded/failed=1/
+p4-rush200-suspend-20261211.csv: n=200 ok=200 failed=0 p50=7.92s p95=11.65s p99=11.93s max=13.94s retries=0

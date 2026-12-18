@@ -1,0 +1,15 @@
+restore lines for the 10 runs: 20 ['latest']
+manifest_fetch: median=0.065s min=0.000 max=0.098
+download: median=0.416s min=0.026 max=0.582
+worker_restore: median=0.184s min=0.172 max=0.199
+total: median=0.686s min=0.205 max=0.861
+== first wake (template snapshot)
+  manifest_fetch: median=0.000s min=0.000 max=0.098 n=10
+  download: median=0.027s min=0.026 max=0.582 n=10
+  worker_restore: median=0.184s min=0.176 max=0.199 n=10
+  total: median=0.218s min=0.205 max=0.861 n=10
+== cross-node wake (actor snapshot from GCS)
+  manifest_fetch: median=0.078s min=0.064 max=0.089 n=10
+  download: median=0.536s min=0.405 max=0.569 n=10
+  worker_restore: median=0.184s min=0.172 max=0.195 n=10
+  total: median=0.792s min=0.680 max=0.842 n=10

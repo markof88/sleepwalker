@@ -1,0 +1,11 @@
+pool=agents-substrate-microvm-n4hm node=gke-agents-substrate-agents-substrate-38d3cc3b-f0fg allocatable=30564284Ki daemonset_requests=1157Mi -> worker memory 27256Mi x 1 per node
+slots per worker at 128 MiB actor (+4 MiB +1 MiB overhead, 64 MiB reserved): 204
+workerpool.ate.dev/p4 created
+slots per worker at 128 MiB actor (+4 MiB +1 MiB overhead, 64 MiB reserved): 204
+workerpool.ate.dev/p4 created
+pool=agents-substrate-microvm-n4hm node=gke-agents-substrate-agents-substrate-38d3cc3b-6ghz allocatable=30564272Ki daemonset_requests=1157Mi -> worker memory 27256Mi x 1 per node
+slots per worker at 128 MiB actor (+4 MiB +1 MiB overhead, 64 MiB reserved): 204
+workerpool.ate.dev/p4 configured
+pool=agents-substrate-microvm-n4hm node=gke-agents-substrate-agents-substrate-38d3cc3b-4wmf allocatable=30564284Ki daemonset_requests=1165Mi -> worker memory 9082Mi x 3 per node
+slots per worker at 128 MiB actor (+4 MiB +1 MiB overhead, 64 MiB reserved): 67
+workerpool.ate.dev/p4 configured

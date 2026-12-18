@@ -1,0 +1,9 @@
+== test-fix 08:45:36
+SET
+actors|1
+db_bytes|9852607
+actors_table_bytes|65536
+outbox_rows|583
+/dev/sdb             527295578112  69894144 527208906752   0% /var/lib/postgresql/data
+-- bucket (gcloud storage du, can be slow at 1M)
+3346218      gs://asl-qhkld-snap/snapshots/

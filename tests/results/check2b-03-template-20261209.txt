@@ -1,0 +1,10 @@
+NAME                AGE
+ate-check-microvm   0s
+Warning: no --token-file given; acting as the shared identity system:serviceaccount:ate-system:ate-client rather than as yourself. Pass --token-file to act as yourself.
+Error: failed to create actor template: rpc error: code = InvalidArgument desc = actor_template.containers[0].image: Invalid value: "python:3.13-alpine": must be pinned by digest (changing the image invalidates snapshots)
+Warning: no --token-file given; acting as the shared identity system:serviceaccount:ate-system:ate-client rather than as yourself. Pass --token-file to act as yourself.
+Error: failed to get actor template "check-microvm": rpc error: code = NotFound desc = ActorTemplate ate-check-microvm/check-microvm not found
+ATESPACE            NAME            GOLDEN TAG   ERROR   AGE
+ate-check-microvm   check-microvm                        0s
+ATESPACE            NAME            GOLDEN TAG                             ERROR   AGE
+ate-check-microvm   check-microvm   3b5ac8b2-1d7f-462e-84b0-2c51830ecfcc           7m

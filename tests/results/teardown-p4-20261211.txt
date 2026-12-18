@@ -1,0 +1,32 @@
+P4/P6 teardown: cluster removal pushed 13:17:14
+13:30:32 gke=gone xr=0
+agents-substrate gone (GKE + XR) 13:30:32, 797 s after watch start
+gke-mgmt-system-cff8f809-k554	50	pd-balanced	1	
+gke-mgmt-system-ba33dbf3-pvgs	50	pd-balanced	1	
+pvc-c3530430-328d-40b0-9bf2-c63220f33727	500	pd-standard	0	{"kubernetes.io/created-for/pv/name":"pvc-c3530430-328d-40b0-9bf2-c63220f33727","kubernetes.io/created-for/pvc/name":"data-postgres-0","kuber
+gke-mgmt-system-b811f421-bj66	50	pd-balanced	1	
+21860016091  gs://asl-qhkld-snap
+Deleted [https://www.googleapis.com/compute/v1/projects/agent-stack-lab-qhkld/zones/europe-west3-a/disks/pvc-c3530430-328d-40b0-9bf2-c63220f33727].
+bucket asl-qhkld-snap delete exit 0 13:36:42
+bucket asl-qhkld-snap-assets delete exit 0 13:36:47
+deleted service account [ate-snapshot-transfer@agent-stack-lab-qhkld.iam.gserviceaccount.com]
+== leftover check 13:39:54
+container clusters: ERROR: (gcloud) Invalid choice: 'container clusters'. Maybe you meant:   gcloud container clusters  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+compute instances: ERROR: (gcloud) Invalid choice: 'compute instances'. Maybe you meant:   gcloud compute disks list   gcloud compute accelerator-types list   gcloud compute addresses list   gcloud compute backend-buckets list   gcloud compute backend-services list   gcloud compute commitments list   gcloud compute disk-types list   gcloud compute external-vpn-gateways list   gcloud compute firewall-policies list   gcloud compute firewall-rules list  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+compute disks: ERROR: (gcloud) Invalid choice: 'compute disks'. Maybe you meant:   gcloud compute disks list   gcloud compute accelerator-types list   gcloud compute addresses list   gcloud compute backend-buckets list   gcloud compute backend-services list   gcloud compute commitments list   gcloud compute disk-types list   gcloud compute external-vpn-gateways list   gcloud compute firewall-policies list   gcloud compute firewall-rules list  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+compute addresses: ERROR: (gcloud) Invalid choice: 'compute addresses'. Maybe you meant:   gcloud compute disks list   gcloud compute accelerator-types list   gcloud compute addresses list   gcloud compute backend-buckets list   gcloud compute backend-services list   gcloud compute commitments list   gcloud compute disk-types list   gcloud compute external-vpn-gateways list   gcloud compute firewall-policies list   gcloud compute firewall-rules list  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+compute routers: ERROR: (gcloud) Invalid choice: 'compute routers'. Maybe you meant:   gcloud compute disks list   gcloud compute accelerator-types list   gcloud compute addresses list   gcloud compute backend-buckets list   gcloud compute backend-services list   gcloud compute commitments list   gcloud compute disk-types list   gcloud compute external-vpn-gateways list   gcloud compute firewall-policies list   gcloud compute firewall-rules list  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+compute forwarding-rules: ERROR: (gcloud) Invalid choice: 'compute forwarding-rules'. Maybe you meant:   gcloud compute routers nats rules list   gcloud compute disks list   gcloud compute accelerator-types list   gcloud compute addresses list   gcloud compute backend-buckets list   gcloud compute backend-services list   gcloud compute commitments list   gcloud compute disk-types list   gcloud compute external-vpn-gateways list   gcloud compute firewall-policies list  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+compute snapshots: ERROR: (gcloud) Invalid choice: 'compute snapshots'. Maybe you meant:   gcloud compute disks list   gcloud compute accelerator-types list   gcloud compute addresses list   gcloud compute backend-buckets list   gcloud compute backend-services list   gcloud compute commitments list   gcloud compute disk-types list   gcloud compute external-vpn-gateways list   gcloud compute firewall-policies list   gcloud compute firewall-rules list  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+compute networks: ERROR: (gcloud) Invalid choice: 'compute networks'. Maybe you meant:   gcloud compute disks list   gcloud compute accelerator-types list   gcloud compute addresses list   gcloud compute backend-buckets list   gcloud compute backend-services list   gcloud compute commitments list   gcloud compute disk-types list   gcloud compute external-vpn-gateways list   gcloud compute firewall-policies list   gcloud compute firewall-rules list  To search the help text of gcloud commands, run:   gcloud help -- SEARCH_TERMS 
+buckets: agent-stack-lab-qhkld-tfstate 
+service accounts: 998550972772-compute@developer.gserviceaccount.com 
+== leftover check (fixed) 13:40:06
+clusters: 
+instances: 
+disks: 
+addresses: 
+routers: 
+forwarding rules: 
+snapshots: 
+networks: default 

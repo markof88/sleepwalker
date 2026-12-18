@@ -1,0 +1,12 @@
+daemonset.apps/stealwatch created
+workerpool.ate.dev/p1-n4 created
+waiting for N4 workers (autoscaler from 0) 09:30:59
+workers running: 0 at 09:41:14
+p1-n4-5d5bdcc7c7-j47x9 Pending <none>
+p1-n4-5d5bdcc7c7-wpwcj Pending <none>
+NODE   KVM   CPU
+ate-p1   0s
+ATESPACE   NAME    GOLDEN TAG   ERROR   AGE
+ate-p1     p1-n4                        0s
+ATESPACE   NAME    GOLDEN TAG   ERROR   AGE
+ate-p1     p1-n4                        7m7s

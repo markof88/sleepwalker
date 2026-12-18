@@ -1,0 +1,25 @@
+# P1: microVM workers pinned to the c4 pool (Substrate v1.0.1 WorkerPool, nodeSelector per workerpool_types.go).
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: p1-c4
+  namespace: ate-p1
+  labels:
+    workload: p1-c4
+spec:
+  replicas: 2
+  sandboxClasses:
+  - name: microvm
+    configRef:
+      name: microvm
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-microvm:v1.0.1
+  template:
+    nodeSelector:
+      cloud.google.com/gke-nodepool: agents-substrate-microvm-c4
+    resources:
+      limits:
+        cpu: "1"
+        memory: 1Gi
+      requests:
+        cpu: 250m
+        memory: 1Gi

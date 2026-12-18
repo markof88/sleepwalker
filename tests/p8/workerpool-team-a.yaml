@@ -1,0 +1,26 @@
+# P8: workers for team-a, in their own namespace, on the N4 microVM pool.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-a
+---
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: team-a
+  namespace: team-a
+  labels:
+    workload: team-a
+spec:
+  replicas: 1
+  sandboxClasses:
+  - name: microvm
+    configRef:
+      name: microvm
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-microvm:v1.0.1
+  template:
+    nodeSelector:
+      cloud.google.com/gke-nodepool: agents-substrate-microvm-n4
+    resources:
+      limits: {cpu: "1", memory: 1Gi}
+      requests: {cpu: 250m, memory: 1Gi}

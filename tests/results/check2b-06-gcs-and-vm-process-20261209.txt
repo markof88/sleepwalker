@@ -1,0 +1,14 @@
+== all snapshot objects
+ 76 2026-12-09T14:41:10Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/tags/58e2d098-41e7-42b6-9460-054e41a665ff/base-id.zstd
+ 963 2026-12-09T14:41:10Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/tags/58e2d098-41e7-42b6-9460-054e41a665ff/config.json.zstd
+ 1219 2026-12-09T14:41:10Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/tags/58e2d098-41e7-42b6-9460-054e41a665ff/manifest.json
+ 21007901 2026-12-09T14:41:10Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/tags/58e2d098-41e7-42b6-9460-054e41a665ff/memory-ranges.zstd
+ 690138 2026-12-09T14:41:10Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/tags/58e2d098-41e7-42b6-9460-054e41a665ff/rootfs-upper-probe.tar.zstd
+ 9612 2026-12-09T14:41:10Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/tags/58e2d098-41e7-42b6-9460-054e41a665ff/state.json.zstd
+TOTAL: 6 objects, 21709909 bytes (20.70MiB)
+== VM processes on node/gke-check-01-kvm-731d1b29-q8n9
+15351 virtiofsd        /var/lib/ate/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/sandbox-assets/virtiofsd --socket-path=/run/vc/vm/75b9c358-628d-4c2f-a252-71a5f5c94c52/virtiofsd.sock --shared-dir=/run/
+15353 virtiofsd        /var/lib/ate/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/sandbox-assets/virtiofsd --socket-path=/run/vc/vm/75b9c358-628d-4c2f-a252-71a5f5c94c52/virtiofsd.sock --shared-dir=/run/
+15354 cloud-hyperviso  /var/lib/ate/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/sandbox-assets/cloud-hypervisor --api-socket /run/vc/vm/75b9c358-628d-4c2f-a252-71a5f5c94c52/clh-api-restore.sock
+crw-rw-rw-    1 root     409        10, 232 Dec  9 14:48 /host/dev/kvm
+pod "node-debugger-gke-check-01-kvm-731d1b29-q8n9-rlhr2" deleted from default namespace

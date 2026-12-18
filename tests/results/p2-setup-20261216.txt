@@ -1,0 +1,5 @@
+pool=agents-substrate-gvisor-n4hm node=gke-agents-substrate-agents-substrate-8ce3e04f-4b9x allocatable=30564244Ki daemonset_requests=1157Mi -> worker memory 27256Mi x 1 per node
+workerpool.ate.dev/p2 created
+p2     0s
+p2         p2g                         0s
+template: p2         p2g                 ERROR   5m46s

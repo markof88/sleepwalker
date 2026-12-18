@@ -1,0 +1,5 @@
+== sweep-after-prep 09:40:13
+p2g n=10 mean_mb=3.3 min_mb=3.3 max_mb=3.3 objects/actor=8.0
+p2m50 n=10 mean_mb=55.9 min_mb=55.9 max_mb=55.9 objects/actor=8.0
+p2m200 n=10 mean_mb=213.2 min_mb=213.2 max_mb=213.2 objects/actor=8.0
+p2m500 n=10 mean_mb=528.1 min_mb=527.8 max_mb=528.3 objects/actor=8.0

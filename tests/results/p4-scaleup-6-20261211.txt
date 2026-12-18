@@ -1,0 +1,6 @@
+# retry after namespace fix (p4w)
+12:09:11 nodes=2 workers_ready=2
+12:09:54 nodes=4 workers_ready=2
+12:10:04 nodes=6 workers_ready=2
+12:10:15 nodes=6 workers_ready=4
+12:10:25 nodes=6 workers_ready=6

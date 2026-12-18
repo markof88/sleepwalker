@@ -1,0 +1,26 @@
+== app: Synced/Healthy op=Succeeded
+== pods and images
+access-manager-59d667859d-qb2s4           Running   access-manager           docker.io/projectsveltos/access-manager:v1.18.0
+addon-controller-869c9fb7d5-tgxs8         Running   addon-controller         docker.io/projectsveltos/addon-controller:v1.18.0
+classifier-manager-598c6c8b5-qwc6s        Running   classifier-manager       docker.io/projectsveltos/classifier:v1.18.1
+event-manager-7cf567ddc4-2mncv            Running   event-manager            docker.io/projectsveltos/event-manager:v1.18.0
+hc-manager-7f764dcff7-5jpd2               Running   hc-manager               docker.io/projectsveltos/healthcheck-manager:v1.18.0
+mcp-server-8465d59c59-2hb4c               Running   mcp-server               docker.io/projectsveltos/mcp-server:v1.18.0
+sc-manager-566854bb99-4jvw9               Running   sc-manager               docker.io/projectsveltos/sveltoscluster-manager:v1.18.0
+shard-controller-cb876c695-fbtl6          Running   shard-controller         docker.io/projectsveltos/shard-controller:v1.18.0
+sveltos-agent-manager-5b4d966f9f-286jg    Running   sveltos-agent-manager    docker.io/projectsveltos/sveltos-agent
+techsupport-controller-86b468c6ff-ghwc9   Running   techsupport-controller   docker.io/projectsveltos/techsupport:v1.18.0
+== WI annotation per SA
+access-manager           sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+addon-controller         sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+event-manager            sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+hc-manager               sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+sc-manager               sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+techsupport-controller   sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+mcp-server               sveltos@agent-stack-lab-qhkld.iam.gserviceaccount.com
+classifier-manager       
+== registered clusters
+NAMESPACE   NAME   READY   VERSION               AGE   SHARD
+mgmt        mgmt   true    v1.37.3-gke.1094000   32s   
+op: Succeeded|2026-12-10T10:30:15Z
+labels: {"projectsveltos.io/k8s-version":"v1.37.3","sveltos-agent":"present","type":"mgmt"}

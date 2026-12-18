@@ -1,0 +1,10 @@
+# Lab only (P5): let the read-only size listing pod reach RustFS. Deleted at teardown with the cluster.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: p5-sizes-to-rustfs, namespace: ate-system}
+spec:
+  podSelector: {matchLabels: {app: rustfs}}
+  policyTypes: [Ingress]
+  ingress:
+  - from: [{podSelector: {matchLabels: {app: p5-sizes}}}]
+    ports: [{port: api, protocol: TCP}]

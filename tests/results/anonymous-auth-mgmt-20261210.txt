@@ -1,0 +1,16 @@
+19:22:11
+LIMITED
+/api      403
+/version  403
+/apis     403
+/healthz  404
+/readyz   403
+/livez    403
+--- in-cluster via kubernetes.default.svc, no token, openssl s_client, 19:25:12
+token: none mounted
+/api      HTTP/1.1 401 Unauthorized | {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"Unauthorized","reason":"Unautho
+/version  HTTP/1.1 401 Unauthorized | {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"Unauthorized","reason":"Unautho
+/apis     HTTP/1.1 401 Unauthorized | {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"Unauthorized","reason":"Unautho
+/healthz  HTTP/1.1 200 OK | ok
+/readyz   HTTP/1.1 200 OK | ok
+/livez    HTTP/1.1 200 OK | ok

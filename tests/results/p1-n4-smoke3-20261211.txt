@@ -1,0 +1,2 @@
+Error from server (NotFound): pods "<none>" not found
+run=p1-n4-100552-1 ERROR no node for worker <none>

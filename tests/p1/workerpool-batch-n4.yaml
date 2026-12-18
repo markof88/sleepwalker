@@ -1,0 +1,21 @@
+# P1 batch: one big worker per N4 node (8 GiB request forces one per node), room for ~50 small actors each.
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: p1b-n4
+  namespace: ate-p1
+  labels:
+    workload: p1b-n4
+spec:
+  replicas: 2
+  sandboxClasses:
+  - name: microvm
+    configRef:
+      name: microvm
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-microvm:v1.0.1
+  template:
+    nodeSelector:
+      cloud.google.com/gke-nodepool: agents-substrate-microvm-n4
+    resources:
+      limits: {cpu: 3500m, memory: 10Gi}
+      requests: {cpu: "1", memory: 8Gi}

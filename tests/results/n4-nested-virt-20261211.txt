@@ -1,0 +1,14 @@
+# N4 nested virtualization check 11.12.2026
+VM kvm-check-n4, n4-standard-4, europe-west3-a, debian-12, hyperdisk-balanced 10 GB boot, --enable-nested-virtualization, no external IP, max-run-duration 1h DELETE
+created 08:33:01-08:33:09, deleted 08:33:33-08:33:49 (local); describe: enableNestedVirtualization True, cpuPlatform Intel Emerald Rapids
+KVMCHECK start 07:33:22
+KVMCHECK cpu: model name#011: INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.10GHz
+KVMCHECK vmx flags: 8 of 4 cpus
+KVMCHECK kernel: 6.1.0-57-cloud-amd64
+KVMCHECK modules: kvm_intel kvm 
+KVMCHECK dev: crw-rw---- 1 root kvm 10, 232 Dec 11 07:33 /dev/kvm
+KVMCHECK ioctl: KVM_GET_API_VERSION = 12
+KVMCHECK ioctl: KVM_CREATE_VM fd = 4
+KVMCHECK ioctl: KVM_CREATE_VCPU fd = 5
+KVMCHECK done 07:33:23
+after delete: instances none, disks none

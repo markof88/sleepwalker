@@ -1,0 +1,11 @@
+# Quota requests 11.12.2026 (Cloud Quotas API v1, contact redacted as <contact>)
+before: CPUS-ALL-REGIONS 32, C3-CPUS europe-west3 8, SSD-TOTAL-GB europe-west3 250, DISKS-TOTAL-GB 2048, N2-CPUS 200, IN-USE-ADDRESSES 8
+note: doc compute/resource-usage: SSD-TOTAL-GB covers zonal+regional SSD and Balanced PD -> our pd-balanced 50 GB node disks count (250 GB = 5 nodes)
+sent 08:17:23 SSD-TOTAL-GB-per-project-region 1000 (new preference lab-ssd-ew3)
+sent 08:17:38 CPUS-ALL-REGIONS-per-project 64, C3-CPUS-per-project-region 48 (PATCH needs service+quotaId+dimensions in body)
+08:17:52 CPUS-ALL-REGIONS-per-project preferred 64 granted 64 | Quota request approved to 64
+08:17:52 SSD-TOTAL-GB-per-project-region preferred 1000 granted 1000 | Quota request approved to 1000
+08:18:02 C3-CPUS-per-project-region preferred 48 granted 8 | Quota request denied (third denial: 96, 24, 48)
+08:32:47 HDB-TOTAL-GB-per-project-region europe-west3 1000 requested (lab-hdb-ew3) -> approved to 1000 (was 500)
+08:42:38 CPUS-PER-VM-FAMILY C4 europe-west3 48 requested (lab-c4-cpus-ew3, was 24) -> 08:42:54 denied
+08:42:59 C4 32 requested -> 08:43:15 denied (stays 24)

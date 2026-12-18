@@ -1,0 +1,73 @@
+request 19:40:44
+request_namespace -> False {'pr': 'https://github.com/markof88/sleepwalker/pull/12', 'namespace': 'payments-demo', 'cluster_environment': 'dev'}
+merged 19:41:28 
+configmap 19:42:06 
+profile 19:42:07 
+xr-ready 19:42:08 
+ns-on-sandbox 19:42:09 
+xr-on-mgmt 19:42:16 
+all-objects-on-sandbox 19:42:19 (5 objects)
+watch end 19:42:20
+--- objects on agents-sandbox 19:42:32
+{"kubernetes.io/metadata.name":"payments-demo","platform.sleepwalker.dev/team":"payments","pod-security.kubernetes.io/enforce":"restricted","pod-security.kubernetes.io/enforce-version":"latest","projectsveltos.io/reason":"Resources"}
+team-quota: {"limits.cpu":"4","limits.memory":"8Gi","pods":"20","requests.cpu":"2","requests.memory":"4Gi"}
+team-defaults: [{"default":{"cpu":"500m","memory":"512Mi"},"defaultRequest":{"cpu":"100m","memory":"128Mi"},"type":"Container"}]
+team-edit: ClusterRole/edit -> [{"apiGroup":"rbac.authorization.k8s.io","kind":"Group","name":"payments-devs"}]
+allow-dns: {"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{},"policyTypes":["Egress"]}
+default-deny: {"podSelector":{},"policyTypes":["Ingress","Egress"]}
+--- network policy test in payments-demo 19:43:17
+resolv: nameserver 10.22.0.10
+dns kubernetes.default.svc.cluster.local: FAIL
+dns www.google.com: FAIL
+egress 1.1.1.1:443: BLOCKED
+egress kubernetes.default.svc:443: BLOCKED
+--- DNS root cause 19:43:27
+kube-dns pod: kube-dns-6b88d8dbff-9cx4h 2/2 Running 10.21.0.14
+kube-dns-6b88d8dbff-9cx4h k8s-app=kube-dns,networking.gke.io/cluster-dns-engine=coredns,pod-template-hash=6b88d8dbff,topology.kubernetes.io/region=europe-west3,topology.kubernetes.io/zone=europe-west3-a
+kube-dns-autoscaler-fc5974d4d-nn4hn k8s-app=kube-dns-autoscaler,pod-template-hash=fc5974d4d,topology.kubernetes.io/region=europe-west3,topology.kubernetes.io/zone=europe-west3-a
+node-local-dns-sg9jf controller-revision-hash=5c89d575f,k8s-app=node-local-dns,pod-template-generation=1,topology.kubernetes.io/region=europe-west3,topology.kubernetes.io/zone=europe-west3-a
+svc kube-dns 10.22.0.10 selector={"k8s-app":"kube-dns"} ports=[{"name":"dns","port":53,"protocol":"UDP","targetPort":53},{"name":"dns-tcp","port":53,"protocol":"TCP","targetPort":53}]
+daemonset.apps/node-local-dns
+True	ADVANCED_DATAPATH	
+--- control test in default (no network policies)
+resolv: nameserver 10.22.0.10
+dns kubernetes.default.svc.cluster.local: OK 10.22.0.1       kubernetes.default.svc.cluster.local
+dns www.google.com: OK 142.251.150.119 www.google.com
+142.251.152.119 www.google.com
+142.251.156.119 www.google.com
+142.251.153.119 www.google.com
+142.251.154.119 www.google.com
+142.251.157.119 www.google.com
+142.251.155.119 www.google.com
+142.251.151.119 www.google.com
+egress 1.1.1.1:443: OPEN
+egress kubernetes.default.svc:443: OPEN
+--- np-lab variant a: kube-dns only (current rule) (19:45:14)
+dns kubernetes.default.svc.cluster.local: FAIL
+dns www.google.com: FAIL
+egress 1.1.1.1:443: BLOCKED
+egress kubernetes.default.svc:443: BLOCKED
+--- np-lab variant b: kube-dns + node-local-dns (19:45:35)
+dns kubernetes.default.svc.cluster.local: OK 10.22.0.1       kubernetes.default.
+dns www.google.com: OK 142.251.156.119 www.google.com
+egress 1.1.1.1:443: BLOCKED
+egress kubernetes.default.svc:443: BLOCKED
+pushed 19:46:05
+policy on sandbox updated 19:46:12: ["kube-dns","node-local-dns"]
+--- payments-demo after fix 19:46:31
+dns kubernetes.default.svc.cluster.local: OK 10.22.0.1       kubernetes.default.
+dns www.google.com: OK 142.251.155.119 www.google.com
+egress 1.1.1.1:443: BLOCKED
+egress kubernetes.default.svc:443: BLOCKED
+--- PSS + RBAC 19:46:38
+root pod, no securityContext (server dry-run):
+Error from server (Forbidden): pods "pss-test" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "pss-test" must set securityContext.allowPrivilegeEscalation=false), unr
+payments-devs create deployments in payments-demo: yes
+payments-devs create deployments in default: no
+payments-devs create deployments in kube-system: no
+payments-devs edit resourcequota in payments-demo: no
+payments-devs delete networkpolicy in payments-demo: yes
+--- drift test: deleted default-deny 19:46:48
+default-deny back after 15 s (19:47:03)
+--- deprovision: pushed removal 19:47:17
+namespace gone from agents-sandbox after 27 s; left on mgmt: 0

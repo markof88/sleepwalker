@@ -1,0 +1,15 @@
+snapshot kind 'local' = restored from the node's local snapshot, no GCS download
+rush 200: restores=200 errors=0 kinds=['local']
+  atelet worker_restore: p50=0.45s p95=0.59s max=0.66s
+  atelet total: p50=0.45s p95=0.59s max=0.69s
+rush 500: restores=500 errors=0 kinds=['local']
+  atelet worker_restore: p50=0.46s p95=0.69s max=0.80s
+  atelet total: p50=0.46s p95=0.70s max=0.81s
+rush 1000: restores=1000 errors=0 kinds=['local']
+  atelet worker_restore: p50=0.48s p95=0.78s max=1.23s
+  atelet total: p50=0.48s p95=0.80s max=1.31s
+sample elapsed-time: 493.207493ms
+ate-api-server ResumeActor elapsed (server side, from request in to response out):
+  rush 200: n=200 p50=0.48s p95=0.63s max=0.71s errors=0
+  rush 500: n=500 p50=0.50s p95=0.76s max=0.86s errors=0
+  rush 1000: n=1000 p50=0.51s p95=0.86s max=1.35s errors=0

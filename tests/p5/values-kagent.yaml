@@ -1,0 +1,16 @@
+# P5 run (a): stock kagent v1.0.2. Only capacity is set: 5 workers, one per gVisor n4-highmem-4 node, sized like P3
+# (memory = node allocatable minus DaemonSets, 1 worker per node; CPU limit 50 = Substrate books limits, 12.5x).
+substrateWorkerPool:
+  replicas: 5
+  template:
+    nodeSelector:
+      cloud.google.com/gke-nodepool: agents-kagent-gvisor-n4hm
+    resources:
+      limits: {cpu: "50", memory: 27000Mi}
+      requests: {cpu: 3000m, memory: 27000Mi}
+# Default model for the Anthropic provider (chart default is claude-haiku-4-5). The test agent uses its own
+# ModelConfig "sonnet" (agent.yaml) with the same model.
+providers:
+  default: anthropic
+  anthropic:
+    model: claude-sonnet-5-5

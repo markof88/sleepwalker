@@ -1,0 +1,6 @@
+team-a     probe-insecure                        0s
+actor "probe-a" deleted
+team-a     probe-a2   1       1         0s
+team-a     probe-a2   team-a/probe-insecure   ACTOR_STATE_RUNNING   team-a/team-a-bd6cfd75b-d78xc   10.31.4.18   3         3s
+team-a (TLS check off) -> example.com (allowed): REACHED 200 b'<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content="width=dev'
+team-a (TLS check off) -> www.google.com (not allowed): BLOCKED URLError: <urlopen error [Errno -2] Name does not resolve>

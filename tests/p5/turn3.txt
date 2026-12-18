@@ -1,0 +1,1 @@
+Add a README.md in /data/workspace that explains how to use wordstat.py, and list the files in /data/workspace with their sizes. Use at most 3 tool calls. Answer in one sentence.

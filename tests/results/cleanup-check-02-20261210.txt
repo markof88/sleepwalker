@@ -1,0 +1,9 @@
+== clusters: 
+== instances: 
+== disks: 
+== networks: default 
+== addresses: 
+== routers: 
+== SAs: 998550972772-compute@developer.gserviceaccount.com 
+== custom roles: projects/agent-stack-lab-qhkld/roles/sveltosAddonManager
+== buckets: agent-stack-lab-qhkld-tfstate

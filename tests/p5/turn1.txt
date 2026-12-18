@@ -1,0 +1,1 @@
+In /data/workspace create a small Python package "wordstat": a function top_words(text, n) that returns the n most common words (lowercase, letters only) and a CLI wordstat.py that reads a file and prints them. Add tests in test_wordstat.py using unittest. Do not run anything yet. Use at most 4 tool calls. Answer in one sentence.

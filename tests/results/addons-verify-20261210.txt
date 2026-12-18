@@ -1,0 +1,37 @@
+ctx: gke_agent-stack-lab-qhkld_europe-west3-a_agents-sandbox
+cert-manager-bc8ddc9f6-vqff9               Running   quay.io/jetstack/cert-manager-controller:v1.21.3
+cert-manager-cainjector-557444dc8d-22sk5   Running   quay.io/jetstack/cert-manager-cainjector:v1.21.3
+cert-manager-webhook-bf7f8b575-wszvp       Running   quay.io/jetstack/cert-manager-webhook:v1.21.3
+kyverno-admission-controller-b5f755d76-hq92n    Running   reg.kyverno.io/kyverno/kyverno:v1.20.0
+kyverno-background-controller-fbf6dc4b9-hnv9d   Running   reg.kyverno.io/kyverno/background-controller:v1.20.0
+kyverno-cleanup-controller-c9cc448b4-hrnks      Running   reg.kyverno.io/kyverno/cleanup-controller:v1.20.0
+kyverno-reports-controller-758c89b484-b5qhv     Running   reg.kyverno.io/kyverno/reports-controller:v1.20.0
+kyverno-svc 443 -> targetPort https
+DeletingPolicy deletingpolicies
+GeneratingPolicy generatingpolicies
+ImageValidatingPolicy imagevalidatingpolicies
+MutatingPolicy mutatingpolicies
+NamespacedDeletingPolicy namespaceddeletingpolicies
+NamespacedGeneratingPolicy namespacedgeneratingpolicies
+NamespacedImageValidatingPolicy namespacedimagevalidatingpolicies
+NamespacedMutatingPolicy namespacedmutatingpolicies
+NamespacedValidatingPolicy namespacedvalidatingpolicies
+PolicyException policyexceptions
+CleanupPolicy ClusterCleanupPolicy ClusterPolicy GlobalContextEntry Policy PolicyException UpdateRequest validatingpolicy.policies.kyverno.io/test-disallow-latest created
+policy ready=true after ~5s
+== T1 Kyverno 9443: :latest pod (expect DENIED by policy)
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-finegrained-test-disallow-latest" denied the request: Policy test-disallow-latest failed: image tag :latest is not allowed
+
+real	0m0.416s
+user	0m0.055s
+sys	0m0.060s
+== T2 control: pinned tag (expect created)
+pod/t2 created (server dry run)
+== T3 cert-manager 10250: empty Issuer (expect rejected by webhook)
+Error from server (Forbidden): error when creating "STDIN": admission webhook "webhook.cert-manager.io" denied the request: spec: Required value: at least one issuer must be configured
+NAME                             SOURCE_RANGES  ALLOW
+gke-agents-sandbox-e9408dc4-all  10.21.0.0/17   ah,sctp,tcp,udp,icmp,esp
+gke-agents-sandbox-e9408dc4-vms  10.20.0.0/24   udp:1-65535,icmp,tcp:1-65535
+privateEndpoint,peeringName: 	
+validatingpolicy.policies.kyverno.io "test-disallow-latest" deleted
+namespace "webhook-test" deleted

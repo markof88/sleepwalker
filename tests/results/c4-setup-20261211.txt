@@ -1,0 +1,10 @@
+c4 nodes with ate.dev/kvm: 2 10:32:33
+gke-agents-substrate-agents-substrate-8ae54dbb-0fm2   c4-standard-4
+gke-agents-substrate-agents-substrate-8ae54dbb-tm7m   c4-standard-4
+workerpool.ate.dev/p1-c4 created
+workerpool.ate.dev/p1b-c4 created
+c4 workers ready: 4
+ate-p1     p1-c4                        0s
+ate-p1     p1b-c4                        0s
+ate-p1     p1-c4   1be9da7f-f01e-4687-a1c1-f10bb5d32f30           13s
+ate-p1     p1b-c4   a95bdefd-4179-4678-b888-722400816753           31s

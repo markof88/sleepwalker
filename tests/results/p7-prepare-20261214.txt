@@ -1,0 +1,27 @@
+Error: failed to create atespace: rpc error: code = AlreadyExists desc = Atespace p4 already exists
+Error: failed to create actor template: rpc error: code = AlreadyExists desc = ActorTemplate p4/p7a already exists
+Error: failed to create actor template: rpc error: code = AlreadyExists desc = ActorTemplate p4/p7b already exists
+ATESPACE   NAME   GOLDEN TAG   ERROR   AGE
+p4         pp4         p7a                         25s
+p4         p7b                 job drv-p7a-create-092942 done 09:30:10 succeeded/failed=1/
+p4-p7a-create-20261214.csv: n=500 ok=500 failed=0 p50=2.84s p95=3.78s p99=4.04s max=4.50s retries=0
+job drv-p7a-prep-093011 started 09:30:12: prep p4 p7a 1 500 100 300
+job drv-p7a-prep-093011 done 09:31:20 succeeded/failed=1/
+p4-p7a-prep-20261214.csv: n=500 ok=500 failed=0 p50=11.12s p95=18.38s p99=19.00s max=19.21s retries=500
+job drv-p7b-create-093121 done 09:31:46 succeeded/failed=1/
+p4-p7b-create-20261214.csv: n=500 ok=500 failed=0 p50=2.94s p95=4.44s p99=4.82s max=4.92s retries=0
+job drv-p7b-prep-093147 started 09:31:48: prep p4 p7b 1 500 100 300
+job drv-p7b-prep-093147 done 09:32:53 succeeded/failed=1/
+p4-p7b-prep-20261214.csv: n=500 ok=500 failed=0 p50=10.77s p95=14.29s p99=14.79s max=15.14s retries=500
+job drv-p7a-wake-093254 started 09:32:55: wake p4 p7a 1 500 100 300
+job drv-p7a-wake-093254 done 09:33:22 succeeded/failed=1/
+p4-p7a-wake-20261214.csv: n=500 ok=500 failed=0 p50=3.37s p95=4.47s p99=4.79s max=5.17s retries=0
+job drv-p7b-wake-093323 started 09:33:24: wake p4 p7b 1 500 100 300
+job drv-p7b-wake-093323 done 09:33:48 succeeded/failed=1/
+p4-p7b-wake-20261214.csv: n=500 ok=500 failed=0 p50=2.92s p95=3.66s p99=3.81s max=4.03s retries=0
+ 164 ACTOR_STATE_RUNNING,gke-agents-substrate-agents-substrate-cc4a2fc4-7s5c
+ 164 ACTOR_STATE_RUNNING,gke-agents-substrate-agents-substrate-cc4a2fc4-gjr8
+ 167 ACTOR_STATE_RUNNING,gke-agents-substrate-agents-substrate-cc4a2fc4-gkc6
+ 164 ACTOR_STATE_RUNNING,gke-agents-substrate-agents-substrate-cc4a2fc4-hb96
+ 164 ACTOR_STATE_RUNNING,gke-agents-substrate-agents-substrate-cc4a2fc4-n7sh
+ 177 ACTOR_STATE_RUNNING,gke-agents-substrate-agents-substrate-cc4a2fc4-zg41

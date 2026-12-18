@@ -1,0 +1,39 @@
+== MR conditions
+Cluster agents-sandbox: [Synced=False ReconcileError: update failed: async update failed: refuse to update the external resource because the following update requires replacing it: cannot change the value of the argument "node_config.0.metadata.%" from "" to ""] [Ready=True Available: ] [LastAsyncOperation=False AsyncUpdateFailure: async update failed: refuse to update the external resource because the following update requires replacing it: cannot change the value of the argument "node_config.0
+NodePool agents-sandbox-system: [Synced=True ReconcileSuccess: ] [Ready=False Creating: ] 
+== SveltosCluster
+labels={"cluster":"agents-sandbox","crossplane.io/composite":"agents-sandbox","projectsveltos.io/k8s-version":"v1.37.1","runtime":"agent-sandbox","type":"workload"}
+spec={"consecutiveFailureThreshold":3,"pullMode":false,"workloadIdentity":{"endpoint":"https://gke-94ffa7f354634dd4b3dfb729827f2de7b894-998550972772.europe-west3-a.gke.goog","gcp":{"clusterName":"agents-sandbox","location":"europe-west3-a","projectID":"agent-stack-lab-qhkld"},"provider":"GCP"}}
+status={"connectionFailures":0,"connectionStatus":"Healthy","ready":true,"version":"v1.37.1-gke.2097002"}
+== secrets in clusters ns
+No resources found in clusters namespace.
+== GKE
+RECONCILING	1.37.1-gke.2097002	gke-94ffa7f354634dd4b3dfb729827f2de7b894-998550972772.europe-west3-a.gke.goog
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    for f in m["metadata"]["managedFields"]: print("mf",f["manager"],f["operation"],f.get("time"),"initProvider" in json.dumps(f.get("fieldsV1",{})))
+             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'managedFields'
+cond Synced False 2026-12-10T10:47:04Z ReconcileError
+cond Ready True 2026-12-10T10:45:28Z Available
+cond LastAsyncOperation False 2026-12-10T10:47:04Z AsyncUpdateFailure
+== gcloud operations on the cluster
+TYPE              STATUS  START_TIME  END_TIME
+CREATE_CLUSTER    DONE    10:38:10    10:42:22
+DELETE_NODE_POOL  DONE    10:42:31    10:45:13
+CREATE_NODE_POOL  DONE    10:45:39    10:46:48
+UPDATE_CLUSTER    DONE    10:46:53    10:46:54
+10:55:04
+cluster: Synced=True@2026-12-10T10:50:23Z Ready=True@2026-12-10T10:45:28Z LastAsyncOperation=True@2026-12-10T10:50:23Z 
+NAME             SYNCED   READY   RESPONSIVE   COMPOSITION           AGE
+agents-sandbox   True     True    False        workloadcluster-gke   17m
+NAME             READY   VERSION               AGE     SHARD
+agents-sandbox   true    v1.37.1-gke.2097002   9m37s   
+TYPE              STATUS  START_TIME
+CREATE_CLUSTER    DONE    10:38:10
+DELETE_NODE_POOL  DONE    10:42:31
+CREATE_NODE_POOL  DONE    10:45:39
+UPDATE_CLUSTER    DONE    10:46:53
+NAME                   MACHINE_TYPE   STATUS
+agents-sandbox-system  e2-standard-4  RUNNING
+provider-gcp-container-637729231f98: 

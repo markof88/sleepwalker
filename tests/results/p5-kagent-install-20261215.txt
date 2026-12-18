@@ -1,0 +1,9 @@
+start 12:25:49
+kagent installed successfully
+
+Next steps:
+  Open the UI:       kagent dashboard
+  Create an agent:   in the UI, or with kagent apply -f agent.yaml
+  The kagent-default, codex-default and claude-default Harnesses are ready
+  to use in the kagent namespace.
+end 12:28:40 exit 0

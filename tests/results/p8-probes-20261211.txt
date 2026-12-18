@@ -1,0 +1,17 @@
+== services in ate-system
+api None 443/TCP,8445/TCP
+ate-controller 10.32.3.58 8080/TCP
+atenet-egress 10.32.2.114 443/TCP
+atenet-router 10.32.0.214 443/TCP,8444/TCP
+idp 10.32.1.11 443/TCP
+k8s-credential-provider 10.32.2.182 50051/TCP
+postgres None 5432/TCP
+team-a -> team-b worker, actor port (http://10.31.4.19:80/): BLOCKED ConnectionResetError: [Errno 104] Connection reset by peer
+team-a -> team-b worker, worker port (http://10.31.4.19:8080/readyz): BLOCKED ConnectionResetError: [Errno 104] Connection reset by peer
+team-a -> atenet-router (http://10.32.0.214:443/): BLOCKED ConnectionResetError: [Errno 104] Connection reset by peer
+team-a -> GCE metadata server (http://169.254.169.254/computeMetadata/v1/instance/name): BLOCKED URLError: <urlopen error [Errno 113] Host is unreachable>
+team-a -> metadata by name (http://metadata.google.internal/computeMetadata/v1/project/project-id): BLOCKED URLError: <urlopen error [Errno -2] Name does not resolve>
+team-a -> Kubernetes API (https://10.32.0.1:443/version): BLOCKED URLError: <urlopen error [Errno 104] Connection reset by peer>
+team-a -> internet (https://example.com/): BLOCKED URLError: <urlopen error [Errno -2] Name does not resolve>
+team-a -> own worker (http://10.31.4.18:8080/readyz): BLOCKED ConnectionResetError: [Errno 104] Connection reset by peer
+team-b -> team-a worker, actor port (http://10.31.4.18:80/): BLOCKED ConnectionResetError: [Errno 104] Connection reset by peer

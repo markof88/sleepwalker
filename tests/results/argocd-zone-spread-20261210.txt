@@ -1,0 +1,3 @@
+europe-west3-a: applicationset-controller redis 
+europe-west3-b: application repo-server server 
+europe-west3-c: applicationset-controller repo-server server 

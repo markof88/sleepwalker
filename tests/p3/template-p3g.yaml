@@ -1,0 +1,40 @@
+# P3 ActorTemplate p3g: the P4 counter (template-p4m128c250) unchanged, run on the gVisor WorkerPool (CLASS=gvisor setup.sh).
+metadata:
+  atespace: p4
+  name: p3g
+workerSelector:
+  matchLabels:
+    workload: p4
+containers:
+- name: probe
+  image: python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+  command: ["python3", "-c"]
+  args:
+  - |
+    import http.server, os, platform
+    n = 0
+    def read(p):
+        try: return open(p).read().strip()
+        except Exception as e: return "n/a"
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            global n
+            if self.path == "/readyz":
+                body = "ok"
+            else:
+                n += 1
+                body = f"count={n} kernel={platform.release()} sys_vendor={read('/sys/class/dmi/id/sys_vendor')} product={read('/sys/class/dmi/id/product_name')} boot_id={read('/proc/sys/kernel/random/boot_id')}\n"
+            self.send_response(200); self.end_headers(); self.wfile.write(body.encode())
+        def log_message(self, *a): pass
+    http.server.HTTPServer(("", 80), H).serve_forever()
+  wakeupProbe:
+    httpGet:
+      path: /readyz
+      port: 80
+    timeoutSeconds: 120
+resources:
+  limits:
+    cpuMillicores: 250
+    memoryBytes: 134217728
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY

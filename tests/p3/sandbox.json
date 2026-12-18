@@ -1,0 +1,52 @@
+{
+ "podTemplate": {
+  "metadata": {
+   "labels": {
+    "p3-agent": "counter"
+   }
+  },
+  "spec": {
+   "runtimeClassName": "gvisor",
+   "serviceAccountName": "agent",
+   "nodeSelector": {
+    "cloud.google.com/gke-nodepool": "agents-sandbox-gvisor-n4hm"
+   },
+   "containers": [
+    {
+     "name": "probe",
+     "image": "python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+     "command": [
+      "python3",
+      "-c"
+     ],
+     "args": [
+      "import http.server, os, platform\nn = 0\ndef read(p):\n    try: return open(p).read().strip()\n    except Exception as e: return \"n/a\"\nclass H(http.server.BaseHTTPRequestHandler):\n    def do_GET(self):\n        global n\n        if self.path == \"/readyz\":\n            body = \"ok\"\n        else:\n            n += 1\n            body = f\"count={n} kernel={platform.release()} sys_vendor={read('/sys/class/dmi/id/sys_vendor')} product={read('/sys/class/dmi/id/product_name')} boot_id={read('/proc/sys/kernel/random/boot_id')}\\n\"\n        self.send_response(200); self.end_headers(); self.wfile.write(body.encode())\n    def log_message(self, *a): pass\nhttp.server.HTTPServer((\"\", 80), H).serve_forever()\n"
+     ],
+     "ports": [
+      {
+       "containerPort": 80
+      }
+     ],
+     "readinessProbe": {
+      "httpGet": {
+       "path": "/readyz",
+       "port": 80
+      },
+      "periodSeconds": 1,
+      "failureThreshold": 120
+     },
+     "resources": {
+      "requests": {
+       "cpu": "20m",
+       "memory": "128Mi"
+      },
+      "limits": {
+       "cpu": "250m",
+       "memory": "128Mi"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

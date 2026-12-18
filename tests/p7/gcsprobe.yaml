@@ -1,0 +1,34 @@
+# GCS download speed from one microVM node, without Substrate: 1 GB (Range) of a public 3.2 GB object, 1 stream, then
+# 8 streams of 128 MB. Same path atelet uses (node -> storage.googleapis.com). Open item from P6a (~90 MB/s per node).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gcsprobe
+  namespace: p4
+spec:
+  restartPolicy: Never
+  nodeSelector: {cloud.google.com/gke-nodepool: NODEPOOL}
+  tolerations: [{operator: Exists}]
+  securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+  containers:
+  - name: probe
+    image: python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+    securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+    resources: {requests: {cpu: "1", memory: 512Mi}, limits: {cpu: "2", memory: 1Gi}}
+    command: [python3, -c]
+    args:
+    - |
+      import urllib.request, time, concurrent.futures as cf, os
+      U = "https://storage.googleapis.com/gcp-public-data--broad-references/hg38/v0/Homo_sapiens_assembly38.fasta"
+      def get(a, b):
+          r = urllib.request.urlopen(urllib.request.Request(U, headers={"Range": f"bytes={a}-{b}"}), timeout=300); n = 0
+          while (c := r.read(1 << 20)): n += len(c)
+          return n
+      print("node", os.environ.get("NODE"), flush=True)
+      for run in range(2):
+          t = time.time(); n = get(0, (1 << 30) - 1); d = time.time() - t
+          print(f"1 stream: {n/1e6:.0f} MB in {d:.1f} s = {n/1e6/d:.0f} MB/s", flush=True)
+          t = time.time()
+          with cf.ThreadPoolExecutor(8) as ex: n = sum(ex.map(lambda i: get(i << 27, ((i + 1) << 27) - 1), range(8)))
+          d = time.time() - t; print(f"8 streams: {n/1e6:.0f} MB in {d:.1f} s = {n/1e6/d:.0f} MB/s", flush=True)
+    env: [{name: NODE, valueFrom: {fieldRef: {fieldPath: spec.nodeName}}}]

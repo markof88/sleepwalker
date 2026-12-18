@@ -1,0 +1,12 @@
+created 100 10:40:49
+wake-all 100 in 40s
+running after wake: 100
+p1b-c4-6bc9fb54b7-kjqvv=gke-agents-substrate-agents-substrate-8ae54dbb-tm7m
+p1b-c4-6bc9fb54b7-sz8wx=gke-agents-substrate-agents-substrate-8ae54dbb-0fm2
+count=1 after first wake: 100 of 100
+suspend-all in 33s
+actors on node A (gke-agents-substrate-agents-substrate-8ae54dbb-tm7m):       50
+cross-node wake of       50 in 24s
+memory kept (count=2) on moved actors: ok=50 bad=0
+  51 <none>
+  49 ate-p1/p1b-c4-6bc9fb54b7-sz8wx

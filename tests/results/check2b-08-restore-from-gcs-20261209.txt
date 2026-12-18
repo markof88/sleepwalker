@@ -1,0 +1,41 @@
+== detached at 15:38:10
+  - actorTemplateUid: 3b5ac8b2-1d7f-462e-84b0-2c51830ecfcc
+    durableSnapshot:
+      object:
+        snapshotUri: gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e
+      state: SNAPSHOT_STORAGE_STATE_COMPLETED
+== resume from object storage 15:38:10
+ATESPACE            NAME      TEMPLATE                          STATE                 WORKER POD                                        WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_RUNNING   ate-check-microvm/check-microvm-f744d9575-242nm   10.0.1.8     13        49m
+
+real	0m1.930s
+user	0m0.070s
+sys	0m0.057s
+== call 5
+count=5 kernel=6.18.56 sys_vendor=n/a product=n/a boot_id=a1bffdb7-d9cc-4bd7-8f76-771d78819b1f
+
+== atelet log lines about this restore
+{"time":"2026-12-09T15:38:12.793769397Z","level":"INFO","msg":"Restore timing breakdown","ate.atespace":"ate-check-microvm","ate.actor.name":"probe-1","ate.actor.uid":"75b9c358-628d-4c2f-a252-71a5f5c94c52","ate.template.atespace":"ate-check-microvm","ate.template.name":"check-microvm","ate.snapshot.
+{"time":"2026-12-09T15:38:12.794113665Z","level":"INFO","msg":"Handle RPC","method":"/atelet.Atelet/Restore","req":{"worker_pod_uid":"0b2b813c-17ba-4655-a5eb-ed0cf17f0a8b","atespace":"ate-check-microvm","actor_name":"probe-1","actor_uid":"75b9c358-628d-4c2f-a252-71a5f5c94c52","actor_template_atespac
+{
+ "time": "2026-12-09T15:38:12.793769397Z",
+ "level": "INFO",
+ "msg": "Restore timing breakdown",
+ "ate.atespace": "ate-check-microvm",
+ "ate.actor.name": "probe-1",
+ "ate.actor.uid": "75b9c358-628d-4c2f-a252-71a5f5c94c52",
+ "ate.template.name": "check-microvm",
+ "ate.snapshot.fidelity": "memory",
+ "ate.snapshot.kind": "latest",
+ "ate.sandbox.class": "microvm",
+ "ate.actor.restore.duration.volume_mount": 6.53e-07,
+ "ate.actor.restore.duration.manifest_fetch": 0.303844187,
+ "ate.actor.restore.duration.sandbox_assets": 0.000190659,
+ "ate.actor.restore.duration.download": 0.685268849,
+ "ate.actor.restore.duration.oci_unpack": 0.000370006,
+ "ate.actor.restore.duration.worker_restore": 0.163956483,
+ "ate.actor.restore.duration.total": 1.153590908,
+ "trace_id": "83a1f6fe98e73f8d030f3bef895531ef",
+ "span_id": "291b534d4379699c",
+ "trace_flags": "01"
+}

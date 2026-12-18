@@ -31,3 +31,6 @@ terraform.rc
 # Python
 .venv/
 __pycache__/
+
+# Test settings (tests/settings.example.env is the template)
+tests/settings.env

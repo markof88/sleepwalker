@@ -1,0 +1,2 @@
+== gate 09:33:32
+p2m500 n=5 mean_mb=527.8 min_mb=527.8 max_mb=527.8 objects/actor=8.0

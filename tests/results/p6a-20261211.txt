@@ -1,0 +1,18 @@
+== P6a: 2 workers, wake 500, no retry 12:44:12
+workerpool.ate.dev/p4 scaled
+WORKER_STATE_ACTIVE 0/1000 0/50000 0/27192Mi
+WORKER_STATE_ACTIVE 0/1000 0/50000 0/27192Mi
+  FAIL p4r-00402 Error: failed to resume actor: rpc error: code = ResourceExhausted desc = no worker has room for the actor
+  FAIL p4r-00403 Error: failed to resume actor: rpc error: code = ResourceExhausted desc = no worker has room for the actor
+  FAIL p4r-00404 Error: failed to resume actor: rpc error: code = ResourceExhausted desc = no worker has room for the actor
+  FAIL p4r-00405 Error: failed to resume actor: rpc error: code = ResourceExhausted desc = no worker has room for the actor
+ 100 Error: failed to resume actor: rpc error: code = ResourceExhausted desc = no worker has room for the actor
+ 400 ACTOR_STATE_RUNNING
+ 600 ACTOR_STATE_SUSPENDED
+P6a server: restores 400 Counter({'latest': 245, 'local': 155}) errors 0
+  local download: p50=0.00s p95=0.00s max=0.00s
+  local worker_restore: p50=0.58s p95=1.24s max=2.31s
+  local total: p50=0.67s p95=1.36s max=2.34s
+  latest download: p50=16.98s p95=27.90s max=32.50s
+  latest worker_restore: p50=0.56s p95=1.09s max=2.09s
+  latest total: p50=17.67s p95=29.24s max=33.59s

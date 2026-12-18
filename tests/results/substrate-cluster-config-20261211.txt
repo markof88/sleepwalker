@@ -1,0 +1,12 @@
+version 1.37.1-gke.2097002 channel {'channel': 'RAPID'} datapath ADVANCED_DATAPATH
+betaApis {'enabledApis': ['certificates.k8s.io/v1beta1/clustertrustbundles', 'certificates.k8s.io/v1beta1/podcertificaterequests']}
+maintenance {"dailyMaintenanceWindow": {"duration": "PT4H0M0S", "startTime": "03:00"}, "maintenanceExclusions": {"substrate-no-node-upgrades": {"endTime": "2027-12-22T00:00:00Z", "maintenanceExclusionOptions": {"endTimeBehavior": "UNTIL_END_OF_SUPPORT", "scope": "NO_MINOR_OR_NODE_UPGRADES"}, "startTime": "2026-12-11T08:09:34Z"}}}
+pool agents-substrate-microvm-c4: c4-standard-4 disk=hyperdisk-balanced 50GB nested=True threads=2 taints=['ate.dev/sandboxClass=microvm:NO_SCHEDULE'] labels={} autoscale=None-3 count=None sysctls=5 autoUpgrade=True
+pool agents-substrate-microvm-n4: n4-standard-4 disk=hyperdisk-balanced 50GB nested=True threads=2 taints=['ate.dev/sandboxClass=microvm:NO_SCHEDULE'] labels={} autoscale=None-8 count=None sysctls=5 autoUpgrade=True
+pool agents-substrate-system: e2-standard-4 disk=pd-balanced 50GB nested=None threads=None taints=[] labels={} autoscale=None-None count=1 sysctls=0 autoUpgrade=True
+pool agents-substrate-ate-postgres: e2-standard-4 disk=pd-balanced 50GB nested=None threads=None taints=['ate.dev/workloadType=ate-postgres:NO_SCHEDULE'] labels={'ate.dev/workloadType': 'ate-postgres'} autoscale=None-None count=1 sysctls=0 autoUpgrade=True
+pool agents-substrate-ate-system-infra: e2-standard-4 disk=pd-balanced 50GB nested=None threads=None taints=['ate.dev/workloadType=ate-system-infra:NO_SCHEDULE'] labels={'ate.dev/workloadType': 'ate-system-infra'} autoscale=None-None count=1 sysctls=0 autoUpgrade=True
+kubeconfig entry generated for agents-substrate.
+gke-agents-substrate-agents-substrate-22367084-31bj Ready agents-substrate-system
+gke-agents-substrate-agents-substrate-c549388a-s5nb Ready agents-substrate-ate-postgres
+gke-agents-substrate-agents-substrate-e88c340f-cj8s Ready agents-substrate-ate-system-infra

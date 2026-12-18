@@ -1,0 +1,10 @@
+actor "probe-a2" deleted
+actor "probe-b" deleted
+workerpool.ate.dev "team-a" deleted from team-a namespace
+workerpool.ate.dev "team-b" deleted from team-b namespace
+workerpool.ate.dev "p1-n4" deleted from ate-p1 namespace
+workerpool.ate.dev/p1b-n4 created
+p1b-n4-79fb9b5fc9-lkmb5 1/1 Running gke-agents-substrate-agents-substrate-076308b7-0wtd
+p1b-n4-79fb9b5fc9-nzkqq 1/1 Running gke-agents-substrate-agents-substrate-076308b7-zw6p
+ate-p1     p1b-n4                        0s
+ate-p1     p1b-n4   98268be8-b60f-4029-b7a4-ddbb3b957cc7           48s

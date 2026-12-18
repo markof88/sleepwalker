@@ -1,0 +1,14 @@
+argocd   Synced   Healthy   [10.20.7 a6b457901ca499524b156f371fb86cbdf7103da4]
+root     Synced   Healthy   <none>
+== images
+argocd-application-controller-0                    quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-3d24a2b8-hz71
+argocd-applicationset-controller-778dcb77d8-6fm97  quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-c14b726c-732p
+argocd-applicationset-controller-778dcb77d8-bpnbx  quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-3d24a2b8-hz71
+argocd-redis-864694766-rz69m                       ecr-public.aws.com/docker/library/redis:8.6.4-alpine  gke-mgmt-system-3d24a2b8-hz71
+argocd-redis-secret-init-gzmtf                     quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-c14b726c-732p
+argocd-repo-server-8499497d54-2xwjc                quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-c14b726c-732p
+argocd-repo-server-8499497d54-5j5rd                quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-3d24a2b8-hz71
+argocd-server-6559bc75c8-8jbrr                     quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-c14b726c-732p
+argocd-server-6559bc75c8-hgzsq                     quay.io/argoproj/argocd:v3.6.6                        gke-mgmt-system-3d24a2b8-hz71
+== tracking annotation on a Deployment
+argocd:apps/Deployment:argocd/argocd-server

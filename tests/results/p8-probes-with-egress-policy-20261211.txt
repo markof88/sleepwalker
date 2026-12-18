@@ -1,0 +1,11 @@
+k8s-credential-provider 10.32.2.182 50051/TCP
+team-a -> team-b worker, actor port (http://10.31.4.19:80/): BLOCKED HTTPError: HTTP Error 403: Forbidden
+team-a -> team-b worker, worker port (http://10.31.4.19:8080/readyz): BLOCKED HTTPError: HTTP Error 403: Forbidden
+team-a -> atenet-router (http://10.32.0.214:443/): BLOCKED HTTPError: HTTP Error 403: Forbidden
+team-a -> GCE metadata server (http://169.254.169.254/computeMetadata/v1/instance/name): BLOCKED URLError: <urlopen error [Errno 113] Host is unreachable>
+team-a -> metadata by name (http://metadata.google.internal/computeMetadata/v1/project/project-id): BLOCKED URLError: <urlopen error [Errno -2] Name does not resolve>
+team-a -> Kubernetes API (https://10.32.0.1:443/version): BLOCKED URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)>
+team-a -> internet (https://example.com/): BLOCKED URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)>
+team-a -> other internet host (https://www.google.com/): BLOCKED URLError: <urlopen error [Errno -2] Name does not resolve>
+team-b -> team-b to example.com (no policy) (https://example.com/): BLOCKED URLError: <urlopen error [Errno -2] Name does not resolve>
+team-b -> team-b -> team-a worker, actor port (http://10.31.4.18:80/): BLOCKED ConnectionResetError: [Errno 104] Connection reset by peer

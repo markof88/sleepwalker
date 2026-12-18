@@ -1,0 +1,16 @@
+== rush 1000 (concurrency 100) 12:37:14
+job drv-rush1000-wake-123714 started 12:37:15: wake p4 p4r 1 1000 100
+job drv-rush1000-wake-123714 done 12:37:54 succeeded/failed=1/
+p4-rush1000-wake-20261211.csv: n=1000 ok=1000 failed=0 p50=2.87s p95=3.72s p99=4.15s max=4.83s retries=0
+1000 ACTOR_STATE_RUNNING
+162/1000 40500/50000 21546Mi/27192Mi
+159/1000 39750/50000 21147Mi/27192Mi
+173/1000 43250/50000 23009Mi/27192Mi
+172/1000 43000/50000 22876Mi/27192Mi
+166/1000 41500/50000 22078Mi/27192Mi
+168/1000 42000/50000 22344Mi/27192Mi
+   7 Ready
+job drv-rush1000-suspend-123757 started 12:37:58: suspend p4 p4r 1 1000 100
+job drv-rush1000-suspend-123757 done 12:39:32 succeeded/failed=1/
+p4-rush1000-suspend-20261211.csv: n=1000 ok=1000 failed=0 p50=8.44s p95=11.72s p99=12.29s max=12.62s retries=0
+# NOTE: per-actor CSVs p4-rush1000-{wake,suspend} were overwritten by the after-restart run (label bug in rush.sh). Summary above stays valid; server-side data in p4-rush-200-500-1000-*.jsonl.

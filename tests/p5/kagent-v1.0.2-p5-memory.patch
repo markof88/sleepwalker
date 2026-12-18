@@ -1,0 +1,64 @@
+diff --git a/go/core/internal/service/session/workflow.go b/go/core/internal/service/session/workflow.go
+index 14e3c61..7e3e09e 100644
+--- a/go/core/internal/service/session/workflow.go
++++ b/go/core/internal/service/session/workflow.go
+@@ -82,7 +82,7 @@ func (w *ActorWorkflow) Quiesce(ctx context.Context, session *apiv1.Session) (*d
+ 		return nil, fmt.Errorf("suspend Actor %s/%s returned no snapshot", atespace, name)
+ 	}
+ 	fidelity := snapshot.GetFidelity()
+-	if fidelity != ateapipb.SnapshotFidelity_SNAPSHOT_FIDELITY_VOLUMES {
++	if !substrate.AcceptedFidelity(fidelity) {
+ 		return nil, fmt.Errorf("actor %s/%s returned invalid snapshot fidelity %s", atespace, name, fidelity)
+ 	}
+ 	return &database.SessionTaskSnapshot{
+diff --git a/go/core/internal/substrate/actor_template.go b/go/core/internal/substrate/actor_template.go
+index f0893c9..6154d2d 100644
+--- a/go/core/internal/substrate/actor_template.go
++++ b/go/core/internal/substrate/actor_template.go
+@@ -128,7 +128,7 @@ func ActorTemplateForRevision(spec *translator.Revision, revisionID translator.R
+ 		WorkerSelector: workerSelectorForPool(workerKey),
+ 		SnapshotConfig: &ateapipb.SnapshotConfig{
+ 			StorageLocation:   spec.SnapshotLocation,
+-			PreferredFidelity: ateapipb.SnapshotFidelity_SNAPSHOT_FIDELITY_VOLUMES,
++			PreferredFidelity: PreferredFidelity(),
+ 			// Pin the server default so immutable comparison survives creation.
+ 			GoldenSnapshotConfig: &ateapipb.GoldenSnapshotConfig{Mode: ateapipb.GoldenSnapshotMode_GOLDEN_SNAPSHOT_MODE_ENABLED},
+ 		},
+diff --git a/go/core/internal/substrate/lifecycle.go b/go/core/internal/substrate/lifecycle.go
+index 40c040d..1962be8 100644
+--- a/go/core/internal/substrate/lifecycle.go
++++ b/go/core/internal/substrate/lifecycle.go
+@@ -197,7 +197,7 @@ func ApplyActorTransition(ctx context.Context, actors LifecycleClient, transitio
+ 		}
+ 		if err == nil {
+ 			snapshot := LatestActorSnapshot(actor)
+-			if SnapshotURI(snapshot) == "" || snapshot.GetFidelity() != ateapipb.SnapshotFidelity_SNAPSHOT_FIDELITY_VOLUMES {
++			if SnapshotURI(snapshot) == "" || !AcceptedFidelity(snapshot.GetFidelity()) {
+ 				err = fmt.Errorf("suspended Actor requires a durable VOLUMES snapshot")
+ 			}
+ 		}
+diff --git a/go/core/internal/substrate/p5_fidelity.go b/go/core/internal/substrate/p5_fidelity.go
+new file mode 100644
+index 0000000..e0ea25e
+--- /dev/null
++++ b/go/core/internal/substrate/p5_fidelity.go
+@@ -0,0 +1,19 @@
++package substrate
++
++import (
++	"os"
++
++	ateapipb "go.ate.dev/substrate/api/ateapi/v1"
++)
++
++// P5 lab patch (sleepwalker Part 2): KAGENT_P5_SNAPSHOT_FIDELITY=MEMORY makes kagent's actors snapshot memory
++// instead of volumes only. Unset = stock kagent v1.0.2 behavior.
++func PreferredFidelity() ateapipb.SnapshotFidelity {
++	if os.Getenv("KAGENT_P5_SNAPSHOT_FIDELITY") == "MEMORY" {
++		return ateapipb.SnapshotFidelity_SNAPSHOT_FIDELITY_MEMORY
++	}
++	return ateapipb.SnapshotFidelity_SNAPSHOT_FIDELITY_VOLUMES
++}
++
++// AcceptedFidelity: the suspend path accepts what the template asked for.
++func AcceptedFidelity(f ateapipb.SnapshotFidelity) bool { return f == PreferredFidelity() }

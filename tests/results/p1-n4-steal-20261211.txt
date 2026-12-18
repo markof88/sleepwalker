@@ -1,0 +1,3 @@
+P1 N4 run window 10:09:22-10:13:38 local = 09:09:22-09:13:38 UTC; /proc/stat cpu line: user nice system idle iowait irq softirq steal
+0wtd 09:09:24-09:13:34 UTC samples=26 steal_jiffies=0 steal=0.000% busy=5.0%
+zw6p 09:09:27-09:13:37 UTC samples=26 steal_jiffies=0 steal=0.000% busy=5.1%

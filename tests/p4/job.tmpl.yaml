@@ -1,0 +1,53 @@
+# One driver run. run.sh fills JOBNAME and ARGS. Runs on the system pool, not on the microVM nodes it measures.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: JOBNAME
+  namespace: p4
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      serviceAccountName: driver
+      restartPolicy: Never
+      nodeSelector:
+        cloud.google.com/gke-nodepool: agents-substrate-system
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+      - name: fetch-kubectl-ate
+        image: python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+        command: [python3, -c]
+        args:
+        - |
+          import urllib.request, hashlib, os
+          u = "https://github.com/agent-substrate/substrate/releases/download/v1.0.1/kubectl-ate-linux-amd64"
+          b = urllib.request.urlopen(u, timeout=120).read()
+          h = hashlib.sha256(b).hexdigest()
+          assert h == "4e0ae7354d34a58bc094b7d9eb640f759d34300cbc23ee5cdbe3f9e7e06ab35b", h
+          open("/tools/kubectl-ate", "wb").write(b); os.chmod("/tools/kubectl-ate", 0o755); print("kubectl-ate ok", h)
+        securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+        volumeMounts: [{name: tools, mountPath: /tools}]
+      containers:
+      - name: driver
+        image: python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+        command: [python3, /driver/driver.py]
+        args: ARGS
+        resources:
+          requests: {cpu: "1", memory: 3Gi}
+          limits: {cpu: "3", memory: 8Gi}
+        securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: tools, mountPath: /tools}
+        - {name: driver, mountPath: /driver}
+        - {name: token, mountPath: /var/run/ate}
+      volumes:
+      - {name: tools, emptyDir: {}}
+      - {name: driver, configMap: {name: driver}}
+      - name: token
+        projected:
+          sources:
+          - serviceAccountToken: {path: token, audience: api.ate-system.svc, expirationSeconds: 3600}

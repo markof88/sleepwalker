@@ -1,0 +1,19 @@
+# Logs CPU steal (and total) jiffies from /proc/stat every 10 s on each worker node. /proc/stat is host-wide.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: stealwatch, namespace: default}
+spec:
+  selector: {matchLabels: {app: stealwatch}}
+  template:
+    metadata: {labels: {app: stealwatch}}
+    spec:
+      affinity: {nodeAffinity: {requiredDuringSchedulingIgnoredDuringExecution: {nodeSelectorTerms: [{matchExpressions: [{key: cloud.google.com/gke-nodepool, operator: In, values: [agents-substrate-microvm-n4hm]}]}]}}}
+      tolerations: [{key: ate.dev/sandboxClass, operator: Exists, effect: NoSchedule}]
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: c
+        image: busybox:1.37.0
+        command: ["sh","-c","while true; do echo \"$(date -u +%H:%M:%S) $NODE $(head -1 /proc/stat)\"; sleep 10; done"]
+        env: [{name: NODE, valueFrom: {fieldRef: {fieldPath: spec.nodeName}}}]
+        resources: {requests: {cpu: 5m, memory: 8Mi}, limits: {cpu: 50m, memory: 16Mi}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}

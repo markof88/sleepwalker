@@ -1,0 +1,6 @@
+C4 window 10:35:04-10:45:53 local = 09:35:04-09:45:53 UTC; N4 nodes same window for comparison
+076308b7-s9x2 samples=65 steal=0.000% busy=3.1%
+076308b7-zw6p samples=65 steal=0.000% busy=3.2%
+8ae54dbb-0fm2 samples=65 steal=0.000% busy=5.2%
+8ae54dbb-2q4z samples=6 steal=0.000% busy=7.1%
+8ae54dbb-tm7m samples=65 steal=0.000% busy=3.9%

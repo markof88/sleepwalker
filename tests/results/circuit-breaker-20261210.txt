@@ -1,0 +1,42 @@
+11:34:31
+True WatchCircuitClosed @2026-12-10T11:33:13Z msg=[]
+events in 120s after close: 0
+11:36:47
+workloadcluster.platform.sleepwalker.dev/agents-sandbox patched
+events in 100s after one spec patch: 58
+ rv 655019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 5)
+ rv 727019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 535019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 119019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 687019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 527019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 711019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 927019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 095019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 575019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 127019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 335019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 055019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 703019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 031019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 271019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 967019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 975019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 383019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 799019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 319019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 783019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 343019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 199019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 903019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 383019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 375019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 063019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+ rv 759019 gen 6 Synced ('True', 6) Ready ('True', 6) Resp ('True', 6)
+ rv 847019 gen 6 Synced ('True', 5) Ready ('True', 5) Resp ('True', 6)
+before: circuit_breaker_opens_total{controller="composite/workloadclusters.platform.sleepwalker.dev"} 2
+after  circuit_breaker_closes_total{controller="composite/workloadclusters.platform.sleepwalker.dev"} 2
+after  circuit_breaker_events_total{controller="composite/workloadclusters.platform.sleepwalker.dev",result="Allowed"} 446
+after  circuit_breaker_events_total{controller="composite/workloadclusters.platform.sleepwalker.dev",result="Dropped"} 66
+after  circuit_breaker_events_total{controller="composite/workloadclusters.platform.sleepwalker.dev",result="HalfOpenAllowed"} 8
+after  circuit_breaker_opens_total{controller="composite/workloadclusters.platform.sleepwalker.dev"} 3

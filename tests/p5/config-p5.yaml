@@ -1,0 +1,11 @@
+# kagent v1.0.2 install for P5 (GKE agents-kagent). Local charts (Helm 4 trap, Part 1 K5), digests in PLAN.md.
+install:
+  defaultModelProvider: Anthropic
+  kagent:
+    repository: <path to the kagent source tree>/helm/kagent
+    version: 1.0.2
+    valuesFiles: [<repo>/tests/p5/values-kagent.yaml]
+  substrate:
+    repository: <path to the kagent source tree>/helm/substrate
+    version: 1.0.0
+    valuesFiles: [<repo>/tests/p5/values-substrate.yaml]

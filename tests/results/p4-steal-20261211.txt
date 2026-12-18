@@ -1,0 +1,24 @@
+== rush1000 wake 12:37:15-12:37:55 (log times UTC)
+  6ghz samples=5 steal=0.000% busy=27.1%
+  f0fg samples=5 steal=0.000% busy=25.5%
+  jbw8 samples=5 steal=0.000% busy=25.9%
+  nqkr samples=5 steal=0.000% busy=26.3%
+  sstz samples=5 steal=0.000% busy=27.2%
+  sw7f samples=5 steal=0.000% busy=25.5%
+  th6n samples=5 steal=0.000% busy=2.9%
+== rush1000 after restart 12:40:58-12:41:46 (log times UTC)
+  6ghz samples=5 steal=0.000% busy=35.1%
+  f0fg samples=5 steal=0.000% busy=3.3%
+  jbw8 samples=5 steal=0.000% busy=38.2%
+  nqkr samples=5 steal=0.000% busy=34.7%
+  sstz samples=5 steal=0.000% busy=37.5%
+  sw7f samples=5 steal=0.000% busy=36.2%
+  th6n samples=5 steal=0.000% busy=21.2%
+== all rush steps 12:34:50-12:43:40 (log times UTC)
+  6ghz samples=53 steal=0.000% busy=29.2%
+  f0fg samples=53 steal=0.000% busy=17.1%
+  jbw8 samples=53 steal=0.000% busy=28.3%
+  nqkr samples=53 steal=0.000% busy=28.5%
+  sstz samples=53 steal=0.000% busy=29.5%
+  sw7f samples=53 steal=0.000% busy=28.2%
+  th6n samples=53 steal=0.000% busy=6.6%

@@ -1,0 +1,13 @@
+ate-api-server-7b6d6bc588-lsrcx           Running  agents-substrate-ate-system-infra
+ate-api-server-7b6d6bc588-zjc6x           Running  agents-substrate-ate-system-infra
+ate-controller-5f47f79dbd-kbp6l           Running  agents-substrate-ate-system-infra
+ate-idp-server-6f4687b986-7xt7d           Running  agents-substrate-ate-system-infra
+ate-idp-server-6f4687b986-g9jb2           Running  agents-substrate-ate-system-infra
+atelet-w4vvb                              Running  agents-substrate-system
+atenet-egress-cf568854b-dzwpq             Running  agents-substrate-ate-system-infra
+atenet-router-6795467ffc-s6x5k            Running  agents-substrate-ate-system-infra
+k8s-credential-provider-5ff69987d5-f22fz  Running  agents-substrate-ate-system-infra
+postgres-0                                Running  agents-substrate-ate-postgres
+NAME             CLASS     DEFAULT   AGE
+gvisor-default   gvisor    v7        116s
+microvm          microvm   v2        29s

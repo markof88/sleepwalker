@@ -1,0 +1,13 @@
+namespace/team-a created
+workerpool.ate.dev/team-a created
+namespace/team-b created
+workerpool.ate.dev/team-b created
+workers a=1 b=1 10:14:36
+team-a   0s
+team-a     probe                        0s
+team-b   0s
+team-b     probe                        0s
+template team-a: team-a     probe   711ea3b5-09d1-446b-904b-290e6f685390           20s
+template team-b: team-b     probe   c84ca65c-1c96-4988-a41a-3d120188e60f           19s
+team-a     probe-a   team-a/probe   ACTOR_STATE_RUNNING   team-a/team-a-bd6cfd75b-d78xc   10.31.4.18   3         1s
+team-b     probe-b   team-b/probe   ACTOR_STATE_RUNNING   team-b/team-b-76684f67f5-r8rl8   10.31.4.19   3         1s

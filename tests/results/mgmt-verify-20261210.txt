@@ -1,0 +1,23 @@
+kubeconfig entry generated for mgmt.
+== server: https://gke-26faad5d153849b898bef738eaacc8f2f428-998550972772.europe-west3.gke.goog
+NAME                            ZONE             VERSION               INTERNAL    EXTERNAL
+gke-mgmt-system-3d24a2b8-hz71   europe-west3-b   v1.37.3-gke.1094000   10.10.0.4   <none>
+gke-mgmt-system-3d2b3c59-vtz0   europe-west3-c   v1.37.3-gke.1094000   10.10.0.3   <none>
+gke-mgmt-system-c14b726c-732p   europe-west3-a   v1.37.3-gke.1094000   10.10.0.5   <none>
+controlPlaneEndpointsConfig:
+  dnsEndpointConfig:
+    allowExternalTraffic: true
+  ipEndpointsConfig:
+    enabled: false
+currentMasterVersion: 1.37.3-gke.1094000
+location: europe-west3
+locations:
+- europe-west3-a
+- europe-west3-b
+- europe-west3-c
+networkConfig:
+  datapathProvider: ADVANCED_DATAPATH
+releaseChannel:
+  channel: RAPID
+workloadIdentityConfig:
+  workloadPool: agent-stack-lab-qhkld.svc.id.goog

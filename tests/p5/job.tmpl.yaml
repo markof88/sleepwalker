@@ -1,0 +1,52 @@
+# One P5 driver run in namespace kagent (talks to kagent-controller:8083, no port-forward). run.sh fills JOBNAME, ARGS.
+# Runs on the default pool, not on the gVisor worker nodes it measures.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: JOBNAME
+  namespace: kagent
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector:
+        cloud.google.com/gke-nodepool: agents-kagent-system
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+      - name: fetch-kagent
+        image: python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+        command: [python3, -c]
+        args:
+        - |
+          import urllib.request, hashlib, os
+          u = "https://github.com/kagent-dev/kagent/releases/download/v1.0.2/kagent-linux-amd64"
+          b = urllib.request.urlopen(u, timeout=300).read()
+          h = hashlib.sha256(b).hexdigest()
+          assert h == "48f647fbb50fe478a8eebf8ad3fb8d16af3f432480e08906144e013c24ae8c2b", h
+          open("/tools/kagent", "wb").write(b); os.chmod("/tools/kagent", 0o755); print("kagent ok", h)
+        securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+        volumeMounts: [{name: tools, mountPath: /tools}]
+      containers:
+      - name: driver
+        image: python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+        command: [python3, /driver/driver.py]
+        args: ARGS
+        env: [{name: HOME, value: /tmp}]
+        resources:
+          requests: {cpu: "1", memory: 2Gi}
+          limits: {cpu: "3", memory: 6Gi}
+        securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: tools, mountPath: /tools}
+        - {name: driver, mountPath: /driver}
+        - {name: tmp, mountPath: /tmp}
+      volumes:
+      - {name: tools, emptyDir: {}}
+      - {name: tmp, emptyDir: {}}
+      - {name: driver, configMap: {name: p5-driver}}

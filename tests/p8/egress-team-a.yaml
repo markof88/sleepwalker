@@ -1,0 +1,4 @@
+# P8 positive control: team-a may reach only example.com over HTTPS (rule format from api-guide goldenEgressPolicy).
+rules:
+  - https:
+      hostnames: [example.com]

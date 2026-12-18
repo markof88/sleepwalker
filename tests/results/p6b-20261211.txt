@@ -1,0 +1,17 @@
+pool at 2 nodes 12:55:38
+t0 12:55:38: scale WorkerPool to 6 + wake 500 with retry 300 s
+t+2s nodes=2 workers_ready=2 actors_running=0
+t+17s nodes=2 workers_ready=2 actors_running=95
+t+23s nodes=2 workers_ready=2 actors_running=182
+t+31s nodes=2 workers_ready=2 actors_running=303
+t+43s nodes=3 workers_ready=2 actors_running=400
+t+52s nodes=5 workers_ready=2 actors_running=400
+t+62s nodes=6 workers_ready=2 actors_running=400
+t+77s nodes=7 workers_ready=5 actors_running=408
+t+84s nodes=7 workers_ready=6 actors_running=440
+t+90s nodes=7 workers_ready=6 actors_running=443
+t+97s nodes=7 workers_ready=6 actors_running=464
+t+104s nodes=7 workers_ready=6 actors_running=500
+job drv-p6b-wake500-retry-125539 started 12:55:40: wake p4 p4r 1 500 100 300
+job drv-p6b-wake500-retry-125539 done 12:57:22 succeeded/failed=1/
+p4-p6b-wake500-retry-20261211.csv: n=500 ok=500 failed=0 p50=6.30s p95=65.82s p99=69.53s max=70.27s retries=970

@@ -1,0 +1,32 @@
+== call 4 before sync suspend
+count=4 kernel=6.18.56 sys_vendor=n/a product=n/a boot_id=a1bffdb7-d9cc-4bd7-8f76-771d78819b1f
+
+== sync suspend 15:07:30
+ATESPACE            NAME      TEMPLATE                          STATE                   WORKER POD   WORKER IPS   VERSION   AGE
+ate-check-microvm   probe-1   ate-check-microvm/check-microvm   ACTOR_STATE_SUSPENDED   <none>                    10        19m
+
+real	0m1.852s
+user	0m0.086s
+sys	0m0.078s
+  snapshots:
+  - actorTemplateUid: 3b5ac8b2-1d7f-462e-84b0-2c51830ecfcc
+    durableSnapshot:
+      object:
+        snapshotUri: gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e
+      state: SNAPSHOT_STORAGE_STATE_COMPLETED
+    fidelity: SNAPSHOT_FIDELITY_MEMORY
+    generation: 3
+    locality: gke-check-01-kvm-731d1b29-q8n9
+    owner: SNAPSHOT_OWNER_ACTOR
+    sandboxRuntime:
+      sandboxClass: microvm
+      version:
+        attributes:
+== GCS objects not under tags/
+ 76 2026-12-09T15:07:31Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e/base-id.zstd
+ 963 2026-12-09T15:07:31Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e/config.json.zstd
+ 1190 2026-12-09T15:07:32Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e/manifest.json
+ 21027388 2026-12-09T15:07:32Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e/memory-ranges.zstd
+ 690138 2026-12-09T15:07:32Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e/rootfs-upper-probe.tar.zstd
+ 9618 2026-12-09T15:07:31Z gs://asl-qhkld-snap/snapshots/atespaces/ate-check-microvm/actors/75b9c358-628d-4c2f-a252-71a5f5c94c52/snapshots/3cfd38c1-b56f-4b1f-a319-c7931d95251e/state.json.zstd
+TOTAL: 12 objects, 43439282 bytes (41.43MiB)

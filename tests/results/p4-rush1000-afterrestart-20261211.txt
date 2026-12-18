@@ -1,0 +1,25 @@
+== restart all workers 12:40:38
+       6
+workers ready=6 12:40:56
+1 1 1 1 1 1 (workers per node)
+== rush 1000 (concurrency 100) 12:40:56
+job drv-rush1000-afterrestart-wake-124057 started 12:40:58: wake p4 p4r 1 1000 100
+job drv-rush1000-afterrestart-wake-124057 done 12:41:45 succeeded/failed=1/
+p4-rush1000-afterrestart-wake-20261211.csv: n=1000 ok=1000 failed=0 p50=3.44s p95=5.40s p99=6.16s max=8.04s retries=0
+1000 ACTOR_STATE_RUNNING
+188/1000 47000/50000 25004Mi/27192Mi
+51/1000 12750/50000 6783Mi/27192Mi
+190/1000 47500/50000 25270Mi/27192Mi
+191/1000 47750/50000 25403Mi/27192Mi
+189/1000 47250/50000 25137Mi/27192Mi
+191/1000 47750/50000 25403Mi/27192Mi
+   7 Ready
+job drv-rush1000-afterrestart-suspend-124148 started 12:41:49: suspend p4 p4r 1 1000 100
+job drv-rush1000-afterrestart-suspend-124148 done 12:43:39 succeeded/failed=1/
+p4-rush1000-afterrestart-suspend-20261211.csv: n=1000 ok=1000 failed=0 p50=9.29s p95=15.56s p99=17.47s max=18.55s retries=0
+after restart, restores: 1000 kinds: Counter({'local': 832, 'latest': 168}) errors: 0
+  atelet manifest_fetch: p50=0.00s p95=0.10s max=0.63s
+  atelet download: p50=0.00s p95=1.33s max=2.77s
+  atelet worker_restore: p50=0.53s p95=1.02s max=1.50s
+  atelet total: p50=0.59s p95=1.98s max=3.42s
+  ateapi ResumeActor: n=718 p50=0.69s p95=2.08s max=3.50s

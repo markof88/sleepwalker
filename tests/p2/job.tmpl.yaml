@@ -1,0 +1,37 @@
+# One P2 driver run (p2driver, Go, one gRPC connection). run.sh fills JOBNAME and ARGS. Runs on the system pool,
+# not on the gVisor workers it measures. Token file is re-read per call (ateclient fileBearerTokenCreds), and the
+# kubelet refreshes the projected token, so multi-hour jobs keep working.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: JOBNAME
+  namespace: p2
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      serviceAccountName: driver
+      restartPolicy: Never
+      nodeSelector:
+        cloud.google.com/gke-nodepool: agents-substrate-system
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: driver
+        image: P2DRIVER_IMAGE
+        command: [/app/p2driver]
+        args: ARGS
+        resources:
+          requests: {cpu: "1", memory: 1Gi}
+          limits: {cpu: "3", memory: 4Gi}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: token, mountPath: /var/run/ate}
+      volumes:
+      - name: token
+        projected:
+          sources:
+          - serviceAccountToken: {path: token, audience: api.ate-system.svc, expirationSeconds: 3600}

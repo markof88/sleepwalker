@@ -1,0 +1,24 @@
+== r1m-end 21:03:36
+SET
+actors|1000000
+db_bytes|976271039
+actors_table_bytes|958660608
+outbox_rows|8140
+/dev/sdb             527295578112 1654272000 525624528896   0% /var/lib/postgresql/data
+-- bucket sample (full du took 44 min at 10k, 16.12): 20 random actors x actor count
+sample n=20 bytes/actor=3425003 objects/actor=8.0 actors=1000000 est_total_bytes=3425003000000 est_objects=8000000
+sample took 20 s
+-- top
+ate-api-server-5d98c77b49-gl2mr            355m   720Mi    
+ate-api-server-5d98c77b49-hzxxd            276m   687Mi    
+ate-controller-57cddc9c5d-jncb9            2m     18Mi     
+postgres-0                                 287m   1177Mi   
+gke-agents-substrate-agents-substrate-04932eed-15bt   1217m   31%   8663Mi   29%   
+gke-agents-substrate-agents-substrate-04932eed-1871   1414m   36%   8663Mi   29%   
+gke-agents-substrate-agents-substrate-04932eed-7z0r   1097m   27%   8571Mi   28%   
+gke-agents-substrate-agents-substrate-04932eed-blzm   1232m   31%   9200Mi   30%   
+gke-agents-substrate-agents-substrate-04932eed-mr5d   1426m   36%   8435Mi   28%   
+gke-agents-substrate-agents-substrate-04932eed-rmj4   1221m   31%   8929Mi   29%   
+gke-agents-substrate-agents-substrate-121af008-3fvf   948m    24%   2898Mi   21%   
+gke-agents-substrate-agents-substrate-2f242a57-44hx   609m    15%   2480Mi   18%   
+gke-agents-substrate-agents-substrate-45df8be0-74n2   666m    16%   2239Mi   16%   

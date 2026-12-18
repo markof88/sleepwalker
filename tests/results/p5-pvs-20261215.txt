@@ -1,0 +1,3 @@
+PV                                         CLAIM               NS           SIZE    HANDLE                                                                                               RECLAIM
+pvc-5dbf3668-5a83-46cf-bcd1-7dfd07e4ed65   kagent-postgresql   kagent       1Gi     projects/agent-stack-lab-qhkld/zones/europe-west3-a/disks/pvc-5dbf3668-5a83-46cf-bcd1-7dfd07e4ed65   Delete
+pvc-73db7e5a-0434-4cc7-911f-dbf9a8133682   rustfs-data         ate-system   200Gi   projects/agent-stack-lab-qhkld/zones/europe-west3-a/disks/pvc-73db7e5a-0434-4cc7-911f-dbf9a8133682   Delete

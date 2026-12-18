@@ -1,0 +1,15 @@
+19:38:16
+(eval):2: no matches found: custom-columns=NAME:.metadata.name,EST:.status.conditions[?(@.type=="Established")].status,OFFERED:.status.conditions[?(@.type=="Offered")].status
+NAMESPACE   NAME             READY   VERSION               AGE     SHARD   LABELS
+clusters    agents-sandbox   true    v1.37.1-gke.2097002   2m14s           cluster=agents-sandbox,crossplane.io/composite=agents-sandbox,environment=dev,projectsveltos.io/k8s-version=v1.37.1,runtime=agent-sandbox,type=workload
+mgmt        mgmt             true    v1.37.3-gke.1094000   10m             projectsveltos.io/k8s-version=v1.37.3,sveltos-agent=present,type=mgmt
+cert-manager-sveltos-agents-sandbox: Helm=Provisioning 
+kyverno-sveltos-agents-sandbox: Helm=Provisioning 
+cert-manager=Managing 
+kyverno=Managing 
+--- 19:39:59
+cert-manager-sveltos-agents-sandbox: Helm=Provisioned 
+kyverno-sveltos-agents-sandbox: Helm=Provisioned 
+NAME                                        ESTABLISHED   OFFERED
+teamnamespaces.platform.sleepwalker.dev     True          <none>
+workloadclusters.platform.sleepwalker.dev   True          <none>

@@ -1,0 +1,19 @@
+substrate-gke 0de8201 2026-11-12
+2026/12/11 09:23:49 INFO Resolved GCP project number project_id=agent-stack-lab-qhkld project_number=998550972772
+2026/12/11 09:23:49 INFO Checking if Bucket exists bucket=asl-qhkld-snap
+2026/12/11 09:23:49 INFO Bucket does not exist. Creating... bucket=asl-qhkld-snap
+2026/12/11 09:23:50 INFO Checking if Bucket exists bucket=asl-qhkld-snap-assets
+2026/12/11 09:23:51 INFO Bucket does not exist. Creating... bucket=asl-qhkld-snap-assets
+2026/12/11 09:23:53 INFO Resolved GCP project number project_id=agent-stack-lab-qhkld project_number=998550972772
+2026/12/11 09:23:54 INFO Creating service account... gsa=ate-snapshot-transfer@agent-stack-lab-qhkld.iam.gserviceaccount.com
+2026/12/11 09:23:56 INFO Granting token creator on service account gsa=ate-snapshot-transfer@agent-stack-lab-qhkld.iam.gserviceaccount.com member=principal://iam.googleapis.com/projects/998550972772/locations/global/workloadIdentityPools/agent-stack-lab-qhkld.svc.id.goog/subject/ns/ate-system/sa/ate-api-server
+2026/12/11 09:23:57 INFO Adding role to member bucket=asl-qhkld-snap role=roles/storage.objectAdmin member=principal://iam.googleapis.com/projects/998550972772/locations/global/workloadIdentityPools/agent-stack-lab-qhkld.svc.id.goog/subject/ns/ate-system/sa/ate-api-server
+2026/12/11 09:23:57 INFO Adding role to member bucket=asl-qhkld-snap role=roles/storage.bucketViewer member=principal://iam.googleapis.com/projects/998550972772/locations/global/workloadIdentityPools/agent-stack-lab-qhkld.svc.id.goog/subject/ns/ate-system/sa/ate-api-server
+2026/12/11 09:23:57 INFO Adding role to member bucket=asl-qhkld-snap role=roles/storage.objectAdmin member=serviceAccount:ate-snapshot-transfer@agent-stack-lab-qhkld.iam.gserviceaccount.com
+2026/12/11 09:23:57 INFO Adding role to member bucket=asl-qhkld-snap role=roles/storage.bucketViewer member=serviceAccount:ate-snapshot-transfer@agent-stack-lab-qhkld.iam.gserviceaccount.com
+2026/12/11 09:23:57 INFO Setting IAM policy for bucket bucket=asl-qhkld-snap
+2026/12/11 09:23:57 INFO Adding role to member bucket=asl-qhkld-snap-assets role=roles/storage.objectViewer member=principal://iam.googleapis.com/projects/998550972772/locations/global/workloadIdentityPools/agent-stack-lab-qhkld.svc.id.goog/subject/ns/ate-system/sa/atelet
+2026/12/11 09:23:57 INFO Setting IAM policy for bucket bucket=asl-qhkld-snap-assets
+agent-stack-lab-qhkld-tfstate	EUROPE-WEST3
+asl-qhkld-snap	EUROPE-WEST3
+asl-qhkld-snap-assets	EUROPE-WEST3

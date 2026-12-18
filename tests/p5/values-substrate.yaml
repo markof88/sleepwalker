@@ -1,0 +1,3 @@
+# P5: RustFS as shipped (in-cluster object store), only bigger: 100 memory snapshots do not fit in the 1Gi default.
+rustfs:
+  storageSize: 200Gi

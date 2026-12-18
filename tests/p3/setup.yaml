@@ -1,0 +1,72 @@
+# P3 agent-sandbox side. Namespace p3: agents (KSA agent, no API rights) and the driver (KSA driver).
+# SNAPSHOT_BUCKET is filled by setup.sh. Snapshot objects follow the upstream example
+# examples/openclaw-fleet-gke/60-snapshots (agent-sandbox v1.0.14): manual trigger, resume after checkpoint,
+# one snapshot group per Sandbox (agents.x-k8s.io/sandbox-name-hash), keep the last 2.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: p3
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: agent, namespace: p3}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: driver, namespace: p3}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: driver, namespace: p3}
+rules:
+  - apiGroups: [agents.x-k8s.io]
+    resources: [sandboxes]
+    verbs: [get, list, watch, create, patch, delete]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+  - apiGroups: [podsnapshot.gke.io]
+    resources: [podsnapshotmanualtriggers]
+    verbs: [get, list, watch, create, delete]
+  - apiGroups: [podsnapshot.gke.io]
+    resources: [podsnapshots]
+    verbs: [get, list, watch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: driver, namespace: p3}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: driver}
+subjects: [{kind: ServiceAccount, name: driver, namespace: p3}]
+---
+apiVersion: podsnapshot.gke.io/v1
+kind: PodSnapshotStorageConfig
+metadata:
+  name: p3
+spec:
+  snapshotStorageConfig:
+    gcs:
+      bucket: SNAPSHOT_BUCKET
+      path: p3
+      tokenSource: podKSA
+---
+apiVersion: podsnapshot.gke.io/v1
+kind: PodSnapshotPolicy
+metadata:
+  name: p3
+  namespace: p3
+spec:
+  storageConfigName: p3
+  selector:
+    matchLabels:
+      p3-agent: counter
+  snapshotScope: whole-pod
+  triggerConfig:
+    type: manual
+    postCheckpoint: resume
+  snapshotGroupingRules:
+    groupByLabelValue:
+      labels:
+        - agents.x-k8s.io/sandbox-name-hash
+      groupRetentionPolicy:
+        maxSnapshotCountPerGroup: 2

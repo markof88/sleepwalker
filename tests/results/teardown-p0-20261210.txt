@@ -1,0 +1,2 @@
+cluster removal pushed 19:47:57
+agents-sandbox gone (GKE + XR) 19:57:19, 558 s after watch start

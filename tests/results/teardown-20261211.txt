@@ -1,0 +1,20 @@
+cluster removal pushed 10:48:14
+10:59:05 gke=STOPPING xr=1
+10:59:26 gke=gone xr=0
+agents-substrate gone (GKE + XR) 10:59:26, 672 s after watch start
+bucket asl-qhkld-snap delete exit 0 11:01:11
+bucket asl-qhkld-snap-assets delete exit 0 11:01:14
+deleted service account [ate-snapshot-transfer@agent-stack-lab-qhkld.iam.gserviceaccount.com]
+agent-stack-lab-qhkld-tfstate
+== leftover check 11:09:16
+clusters: 
+instances: 
+disks: pvc-548a5b90-f275-4e03-9b39-8a2131951d45	500 
+addresses: 
+routers/NAT: 
+forwarding rules: 
+snapshots: 
+networks: default 
+buckets: agent-stack-lab-qhkld-tfstate 
+disks after: 0 11:09:38
+deleted leftover Substrate postgres PVC disk pvc-548a5b90 (500 GB pd-standard), cluster delete does not remove PVC disks

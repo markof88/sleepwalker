@@ -1,0 +1,11 @@
+09:03:55 cluster=none pools=
+09:08:14 cluster=PROVISIONING pools=default-pool:PROVISIONING 
+09:10:01 cluster=PROVISIONING pools=default-pool:RUNNING 
+09:12:54 cluster=RUNNING pools=default-pool:RUNNING 
+09:13:16 cluster=RECONCILING pools=default-pool:STOPPING 
+09:17:35 cluster=RECONCILING pools=
+09:17:56 cluster=RUNNING pools=
+09:18:18 cluster=RECONCILING pools=agents-substrate-ate-postgres:PROVISIONING agents-substrate-ate-system-infra:PROVISIONING agents-substrate-microvm-n4hm:PROVISIONING agents-substrate-system:PROVISIONING 
+09:19:01 cluster=RECONCILING pools=agents-substrate-ate-postgres:PROVISIONING agents-substrate-ate-system-infra:RUNNING agents-substrate-microvm-n4hm:RUNNING agents-substrate-system:PROVISIONING 
+09:19:23 cluster=RUNNING pools=agents-substrate-ate-postgres:RUNNING agents-substrate-ate-system-infra:RUNNING agents-substrate-microvm-n4hm:RUNNING agents-substrate-system:RUNNING 
+ready after 930 s

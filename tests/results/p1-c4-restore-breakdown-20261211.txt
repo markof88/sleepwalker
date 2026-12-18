@@ -1,0 +1,13 @@
+C4 single runs first wake download n 10 median 0.021 max 0.37
+C4 single runs first wake worker_restore n 10 median 0.148 max 0.171
+C4 single runs first wake total n 10 median 0.173 max 0.665
+C4 single runs cross-node wake download n 10 median 0.332 max 0.464
+C4 single runs cross-node wake worker_restore n 10 median 0.152 max 0.16
+C4 single runs cross-node wake total n 10 median 0.553 max 0.687
+# batch lines below: filtered by the C4 batch name list (first version mixed in N4 batch actors)
+C4 batch 100 (fixed filter) first wake download n 100 median 0.021 max 0.458
+C4 batch 100 (fixed filter) first wake worker_restore n 100 median 1.72 max 4.259
+C4 batch 100 (fixed filter) first wake total n 100 median 1.796 max 4.776
+C4 batch 100 (fixed filter) cross-node wake download n 50 median 1.132 max 3.622
+C4 batch 100 (fixed filter) cross-node wake worker_restore n 50 median 1.603 max 4.022
+C4 batch 100 (fixed filter) cross-node wake total n 50 median 3.087 max 6.953
