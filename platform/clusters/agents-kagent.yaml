@@ -1,0 +1,27 @@
+apiVersion: platform.sleepwalker.dev/v1alpha1
+kind: WorkloadCluster
+metadata:
+  name: agents-kagent
+  namespace: clusters
+spec:
+  zone: europe-west3-a
+  # kagent, its Postgres and its Substrate fork (RustFS, ate-system) run on this default pool.
+  machineType: e2-standard-4
+  nodeCount: 2
+  # substrate: pod certificate beta APIs + no node upgrades; kagent installs its own Substrate fork.
+  substrate: true
+  network:
+    nodes: 10.40.0.0/24
+    pods: 10.41.0.0/17
+    services: 10.42.0.0/22
+  workerPools:
+    # P5: real kagent agents. Same machine type and gVisor class as P3; 5 fixed nodes for 100 awake agents
+    # at kagent's default 1 CPU / 1 GiB per agent runtime.
+    - name: gvisor-n4hm
+      machineType: n4-highmem-4
+      minNodes: 5
+      maxNodes: 5
+      sandboxClass: gvisor
+  labels:
+    runtime: kagent
+  environment: dev
