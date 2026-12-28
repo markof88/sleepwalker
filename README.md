@@ -1,6 +1,6 @@
 # sleepwalker
 
-The tests ran from 10.12. to 18.12.2026. Part 2 of the article is being written.
+The tests ran from 10.12. to 24.12.2026. Part 2 of the article is being written.
 
 AI agents that sleep most of the time, on a platform you can rebuild from git.
 
@@ -40,6 +40,16 @@ Then the same platform runs 10k, 100k and 1M sleeping agents, and we measure wha
 
 [What does it cost to let an AI agent sleep?](https://itnext.io/what-does-it-cost-to-let-an-ai-agent-sleep-f50117d156c1) (Part 1, ITNEXT)
 
+
+## More traps from Part 2
+
+These did not fit in the article. Each one cost me time.
+
+1. Crossplane late initialization copied about 30 Google defaults into the cluster spec, and the next update tried to change the default node pool, which no longer existed. Moving those fields to `initProvider` and setting the management policies fixed it. The upstream issue from 2024 was closed as stale, never fixed.
+2. Crossplane's watch circuit breaker opened on every cluster create and made the composite resource report Ready late. In the v2.5.0 source the breaker counts the composite's own status writes. I reproduced crossplane#7062: one spec change, 58 rewrites in 100 seconds. The fix, PR #8080, was still open on 18.12.2026.
+3. On GitHub, a failed merge-gate check from the `pull_request` event keeps blocking a pull request after a human approves it. A new run from the approval event does not clear it. A small workflow that re-runs the failed job on approval does.
+
+Two checks passed. Anonymous access to the API server is set to `LIMITED`: from inside the cluster without a token, `/api` and `/version` answer 401 and only the health endpoints answer 200. And a README change I pushed myself merged without review. That was not a hole: I am the code owner. The same change from the bot was blocked and asked for a code owner review.
 
 ## License
 
