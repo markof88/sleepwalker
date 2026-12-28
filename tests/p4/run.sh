@@ -2,8 +2,8 @@
 # usage: run.sh <label> <phase> <atespace> <template> <first> <last> <concurrency> [retry_seconds]
 # Starts one driver Job and waits; CSV goes to results/raw/p4-<label>-<date>.csv
 set -uo pipefail
-L=$1; shift; D=$(cd "$(dirname "$0")" && pwd); R=$SW_RESULTS; OUT=$R/p4-$L-$(date +%Y%m%d).csv
 source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; export PATH="$SW_BIN:$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
+L=$1; shift; D=$(cd "$(dirname "$0")" && pwd); R=$SW_RESULTS; OUT=$R/p4-$L-$(date +%Y%m%d).csv
 J=drv-$(echo "$L" | tr -c 'a-z0-9\n' '-')-$(date +%H%M%S)
 # NAMES=<file> ships an actor name list for first=-1 (driver.py)
 kubectl -n p4 create configmap driver --from-file="$D/driver.py" ${NAMES:+--from-file=names.txt="$NAMES"} --dry-run=client -o yaml | kubectl apply -f - >/dev/null

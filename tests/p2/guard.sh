@@ -3,9 +3,9 @@
 # Every 30 s: worker node disk (from disklog CSV, nodes > 100 GB only = 200 GB worker disks), Postgres restarts,
 # prep failure rate. Stops prep (driver loop + Jobs) on: disk >= 85 %, any Postgres restart, failures > 1 % (after 5000 rows).
 # Logs Postgres CPU/memory every 60 s to results/raw/p2-pg-<label>-<date>.csv (time,cpu_m,mem_mi,restarts).
+source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; [ -n "${KUBECONFIG:-}" ] || { echo "set KUBECONFIG in tests/settings.env"; exit 1; }
 L=$1; R=$SW_RESULTS; DT=$(date +%Y%m%d)
 DISK=$R/p2-disk-$L-$DT.csv; PG=$R/p2-pg-$L-$DT.csv; PREP=$R/p2-$L-prep-$DT.csv
-source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; [ -n "${KUBECONFIG:-}" ] || { echo "set KUBECONFIG in tests/settings.env"; exit 1; }
 export PATH="$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
 stop() { echo "$(date +%H:%M:%S) GUARD STOP: $1"; pkill -f "run.sh $L-prep"; pkill -f "r1m.sh"; pkill -f "r1m-pace.sh"; pkill -f "p2m/sweep.sh"
   kubectl -n p2 get jobs -o name | grep -- "-$(echo "$L-prep" | tr -c 'a-z0-9\n' '-')" | xargs -r kubectl -n p2 delete --wait=false; exit 1; }

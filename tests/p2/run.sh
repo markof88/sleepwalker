@@ -4,8 +4,8 @@
 # CSV (same columns as P3/P4): results/raw/p2-<label>-<date>.csv
 set -uo pipefail
 L=$1; PH=$2; F=$3; LA=$4; C=$5; RT=${6:-0s}; CHUNK=${CHUNK:-50000}
-D=$(cd "$(dirname "$0")" && pwd); R=$SW_RESULTS; OUT=$R/p2-$L-$(date +%Y%m%d).csv; : > "$OUT"
 source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; export PATH="$SW_BIN:$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
+D=$(cd "$(dirname "$0")" && pwd); R=$SW_RESULTS; OUT=$R/p2-$L-$(date +%Y%m%d).csv; : > "$OUT"
 T0=$(date +%s); echo "== $L $PH $F-$LA conc=$C retry=$RT start $(date +%H:%M:%S)"
 for ((s=F; s<=LA; s+=CHUNK)); do
   e=$(( s+CHUNK-1 < LA ? s+CHUNK-1 : LA ))

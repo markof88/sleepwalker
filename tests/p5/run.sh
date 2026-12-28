@@ -2,8 +2,8 @@
 # usage: run.sh <label> <driver args...>   (ConfigMap p5-driver holds driver.py, turn*.txt, sessions.txt)
 # Output: results/raw/p5-<label>-<date>.jsonl
 set -uo pipefail
-L=$1; shift; D=$(cd "$(dirname "$0")" && pwd); R=$SW_RESULTS; OUT=$R/p5-$L-$(date +%Y%m%d).jsonl
 source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; export PATH="$SW_BIN:$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
+L=$1; shift; D=$(cd "$(dirname "$0")" && pwd); R=$SW_RESULTS; OUT=$R/p5-$L-$(date +%Y%m%d).jsonl
 J=p5-$(echo "$L" | tr -c 'a-z0-9\n' '-')-$(date +%H%M%S)
 S=$D/sessions.txt; [ -f "$S" ] || : > "$S"
 kubectl -n kagent create configmap p5-driver --from-file=$D/driver.py --from-file=$D/turn1.txt --from-file=$D/turn2.txt \

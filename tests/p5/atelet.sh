@@ -2,8 +2,8 @@
 # Collect "Restore/Checkpoint timing breakdown" records from EVERY atelet pod (kubectl logs ds/ picks only one pod).
 # usage: atelet.sh <label> <since RFC3339>
 set -uo pipefail
-L=$1; SINCE=$2; R=$SW_RESULTS; OUT=$R/p5-atelet-$L-$(date +%Y%m%d).jsonl
 source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; export PATH="$SW_BIN:$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
+L=$1; SINCE=$2; R=$SW_RESULTS; OUT=$R/p5-atelet-$L-$(date +%Y%m%d).jsonl
 : > "$OUT"
 for p in $(kubectl -n ate-system get pods -o name | grep atelet); do
   kubectl -n ate-system logs "$p" -c atelet --since-time="$SINCE" 2>/dev/null | grep "timing breakdown" >> "$OUT"

@@ -2,8 +2,8 @@
 # Snapshot size per template (18.12 memory sweep): 10 random actors of each template, bytes + objects in GCS.
 # usage: size.sh <label> [templates...]   -> results/raw/p2-size-<label>-<date>.txt
 set -uo pipefail
-L=$1; shift; TPLS=${*:-p2g p2m50 p2m200 p2m500}; OUT=$SW_RESULTS/p2-size-$L-$(date +%Y%m%d).txt
 source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; [ -n "${KUBECONFIG:-}" ] || { echo "set KUBECONFIG in tests/settings.env"; exit 1; }
+L=$1; shift; TPLS=${*:-p2g p2m50 p2m200 p2m500}; OUT=$SW_RESULTS/p2-size-$L-$(date +%Y%m%d).txt
 export PATH="$SW_BIN:$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
 {
 echo "== $L $(date +%H:%M:%S)"

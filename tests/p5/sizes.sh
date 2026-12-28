@@ -2,8 +2,8 @@
 # Snapshot sizes: list every object in kagent's RustFS bucket (key, size, time) with the aws-cli image the chart
 # already uses. Credentials come from the secret by reference, never printed. usage: sizes.sh <label>
 set -uo pipefail
-L=$1; R=$SW_RESULTS; OUT=$R/p5-objects-$L-$(date +%Y%m%d).json
 source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; export PATH="$SW_BIN:$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
+L=$1; R=$SW_RESULTS; OUT=$R/p5-objects-$L-$(date +%Y%m%d).json
 N=p5-sizes-$(date +%H%M%S); NS=ate-system
 SEC=$(kubectl -n $NS get secret kagent-rustfs-credentials -o jsonpath='{.data}' | python3 -c 'import json,sys;print(" ".join(sorted(json.load(sys.stdin))))')
 echo "secret keys: $SEC"

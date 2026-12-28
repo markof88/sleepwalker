@@ -2,6 +2,7 @@
 # One P5 run set for one agent: create N sessions, turn 1 (staggered), turn 2 (all at once = burst), turn 3
 # (staggered), then object sizes and timing records. usage: runset.sh <label> <agent> <N> [stagger_concurrency]
 set -uo pipefail
+source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1
 L=$1; AG=$2; N=$3; C=${4:-20}; D=$(cd "$(dirname "$0")" && pwd); R=$SW_RESULTS; DAY=$(date +%Y%m%d)
 SINCE=$(date -u +%Y-%m-%dT%H:%M:%SZ); echo "== $L agent=$AG N=$N start $(date +%H:%M:%S) since=$SINCE"
 : > $D/sessions.txt

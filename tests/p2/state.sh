@@ -2,8 +2,8 @@
 # State after a rung: actors per state and DB size (read-only SQL in postgres-0), bucket objects/bytes, pod CPU/mem.
 # usage: state.sh <label>   -> results/raw/p2-state-<label>-<date>.txt
 set -uo pipefail
-L=$1; OUT=$SW_RESULTS/p2-state-$L-$(date +%Y%m%d).txt
 source "$(git rev-parse --show-toplevel)/tests/settings.env" >/dev/null 2>&1; export PATH="$SW_BIN:$(gcloud info --format='value(installation.sdk_root)')/bin:$PATH"
+L=$1; OUT=$SW_RESULTS/p2-state-$L-$(date +%Y%m%d).txt
 {
 echo "== $L $(date +%H:%M:%S)"
 kubectl -n ate-system exec postgres-0 -c postgres -- psql -U postgres -d atepg -Atc \
