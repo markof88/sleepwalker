@@ -1,0 +1,56 @@
+== worker disks before the first wake (must be near base)
+== repeat 1 15:34:00
+p2-r-single-wake-1-20261221.csv: n=20 ok=20 failed=0 p50=0.34s p95=0.63s p99=0.63s max=0.63s retries=0 rate=2.8/s
+# count>=2: 20/20
+p2g-0000019,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=63adb220-cc15-48ac-a475-e2bd64fcd126
+p2-r-single-sleep-1-20261221.csv: n=20 ok=20 failed=0 p50=0.59s p95=0.77s p99=0.77s max=0.77s retries=0 rate=26.0/s
+p2-r-rush200-wake-1-20261221.csv: n=200 ok=200 failed=0 p50=1.14s p95=2.80s p99=2.97s max=2.97s retries=0 rate=62.5/s
+# count>=2: 200/200
+p2g-0000299,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=fea95329-0986-4d90-ae0f-faed1af739d7
+p2-r-rush200-sleep-1-20261221.csv: n=200 ok=200 failed=0 p50=1.21s p95=2.45s p99=2.58s max=2.60s retries=0 rate=64.8/s
+p2-r-rush500-wake-1-20261221.csv: n=500 ok=500 failed=0 p50=1.43s p95=3.49s p99=3.97s max=4.00s retries=0 rate=54.8/s
+# count>=2: 500/500
+p2g-0001499,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=b44c4caf-b328-4179-9f5a-b8eea635b229
+p2-r-rush500-sleep-1-20261221.csv: n=500 ok=500 failed=0 p50=1.32s p95=2.29s p99=2.84s max=3.15s retries=0 rate=71.0/s
+== repeat 2 15:37:41
+p2-r-single-wake-2-20261221.csv: n=20 ok=20 failed=0 p50=0.29s p95=0.33s p99=0.33s max=0.33s retries=0 rate=3.4/s
+# count>=2: 20/20
+p2g-0000039,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=0c3c45c3-01f6-4ade-8a39-8b7b2f5b173e
+p2-r-single-sleep-2-20261221.csv: n=20 ok=20 failed=0 p50=0.51s p95=0.63s p99=0.63s max=0.63s retries=0 rate=31.8/s
+p2-r-rush200-wake-2-20261221.csv: n=200 ok=200 failed=0 p50=1.40s p95=2.69s p99=2.80s max=2.81s retries=0 rate=52.6/s
+# count>=2: 200/200
+p2g-0000499,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=4beb2f6e-7925-475c-ae70-a28c95c71443
+p2-r-rush200-sleep-2-20261221.csv: n=200 ok=200 failed=0 p50=1.19s p95=2.59s p99=2.83s max=2.84s retries=0 rate=63.6/s
+p2-r-rush500-wake-2-20261221.csv: n=500 ok=500 failed=0 p50=1.38s p95=2.23s p99=2.68s max=2.88s retries=0 rate=63.8/s
+# count>=2: 500/500
+p2g-0001999,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=92989098-6d0c-4170-9da0-a0eacdb0bf90
+p2-r-rush500-sleep-2-20261221.csv: n=500 ok=500 failed=0 p50=1.30s p95=3.13s p99=3.65s max=3.85s retries=0 rate=65.3/s
+== repeat 3 15:41:27
+p2-r-single-wake-3-20261221.csv: n=20 ok=20 failed=0 p50=0.29s p95=0.39s p99=0.39s max=0.39s retries=0 rate=3.4/s
+# count>=2: 20/20
+p2g-0000059,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=ef65e8dc-6d93-4212-a2be-deeab937d334
+p2-r-single-sleep-3-20261221.csv: n=20 ok=20 failed=0 p50=1.57s p95=1.73s p99=1.73s max=1.73s retries=0 rate=11.6/s
+p2-r-rush200-wake-3-20261221.csv: n=200 ok=200 failed=0 p50=1.23s p95=2.25s p99=2.53s max=2.53s retries=0 rate=60.5/s
+# count>=2: 200/200
+p2g-0000699,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=4aa4874c-ed47-44de-b5b5-55f2fa56d565
+p2-r-rush200-sleep-3-20261221.csv: n=200 ok=200 failed=0 p50=1.23s p95=2.06s p99=2.75s max=2.77s retries=0 rate=67.0/s
+p2-r-rush500-wake-3-20261221.csv: n=500 ok=500 failed=0 p50=1.39s p95=3.38s p99=3.67s max=3.87s retries=0 rate=58.7/s
+# count>=2: 500/500
+p2g-0002499,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=fcaea235-7fef-42e1-a9a1-fbb427ddecee
+p2-r-rush500-sleep-3-20261221.csv: n=500 ok=500 failed=0 p50=1.13s p95=2.55s p99=2.64s max=2.73s retries=0 rate=70.2/s
+== rush 1000 15:45:08
+p2-r-rush1000-wake-20261221.csv: n=1000 ok=1000 failed=0 p50=1.49s p95=4.79s p99=6.76s max=7.82s retries=0 rate=53.7/s
+# count>=2: 1000/1000
+p2g-0003999,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=f90811e2-be8d-49d4-827d-a022d4ba3742
+p2-r-rush1000-sleep-20261221.csv: n=1000 ok=1000 failed=0 p50=1.27s p95=2.28s p99=3.04s max=3.11s retries=0 rate=74.2/s
+== CPU limit, one at a time 15:49:30
+  FAIL p2g-c20-9100004 9 AssignWorker prerequisite not met for Actor: p2/p2g-c20-9100004 (got: ACTOR_STATE_CRASHED; want ACTOR_STATE_SUSPENDED)
+# count>=2: 4/10
+p2g-c20-9100009,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=ffaa6cce-7c3b-494e-9d22-2c69be56b475
+p2-r-cpu-wake-c60-20261221.csv: n=10 ok=10 failed=0 p50=0.40s p95=1.44s p99=1.44s max=1.44s retries=0 rate=1.9/s
+# count>=2: 10/10
+p2g-c60-9100109,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=321877a2-c1d8-4d09-b03b-6d0f9058cc3d
+p2-r-cpu-wake-c250-20261221.csv: n=10 ok=10 failed=0 p50=0.32s p95=0.35s p99=0.35s max=0.35s retries=0 rate=3.2/s
+# count>=2: 10/10
+p2g-c250-9100209,2,count=2 kernel=4.19.0-gvisor sys_vendor=n/a product=Google Compute Engine boot_id=6565f041-0213-46db-9805-befe7de64d38
+== end 15:51:35

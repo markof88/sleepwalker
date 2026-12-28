@@ -1,0 +1,30 @@
+Fri 18 Dec 2026 15:26:24 CET
+c-01839-1797602336129   c-01839   Processing   27m
+c-01840-1797602336196   c-01840   Processing   27m
+c-01841-1797602336763   c-01841   Processing   27m
+c-01842-1797602337037   c-01842   Processing   27m
+c-01844-1797602338016   c-01844   Processing   27m
+c-01848-1797602341070   c-01848   Processing   27m
+c-01849-1797602341174   c-01849   Processing   27m
+c-01850-1797602341177   c-01850   Processing   27m
+c-01852-1797602341808   c-01852   Processing   27m
+c-01853-1797602342692   c-01853   Processing   27m
+c-01855-1797602342932   c-01855   Processing   27m
+c-01857-1797602343109   c-01857   Processing   27m
+c-01858-1797602343254   c-01858   Processing   27m
+c-01859-1797602343791   c-01859   Processing   27m
+c-01861-1797602344857   c-01861   Processing   27m
+c-01865-1797602347076   c-01865   Processing   27m
+
+1640 Complete
+1505 Failed
+  16 Processing
+
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-18T13:59:07Z"
+    message: Processing manual trigger
+    reason: Processing
+    status: "True"
+    type: Triggered
+  observedGeneration: 1

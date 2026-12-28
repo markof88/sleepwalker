@@ -1,0 +1,30 @@
+== workers per node: 1 15:52:00
+   6 Running
+p2-r-layout1-rush1000-wake-1-20261221.csv: n=1000 ok=1000 failed=0 p50=1.41s p95=2.45s p99=2.94s max=3.57s retries=0 rate=64.3/s
+p2-r-layout1-rush1000-sleep-1-20261221.csv: n=1000 ok=1000 failed=0 p50=1.33s p95=3.04s p99=3.67s max=4.27s retries=0 rate=68.8/s
+p2-r-layout1-rush1000-wake-2-20261221.csv: n=1000 ok=1000 failed=0 p50=1.42s p95=6.87s p99=10.02s max=10.59s retries=0 rate=45.4/s
+p2-r-layout1-rush1000-sleep-2-20261221.csv: n=1000 ok=1000 failed=0 p50=1.22s p95=2.69s p99=2.95s max=3.46s retries=0 rate=71.6/s
+p2-r-layout1-rush1000-wake-3-20261221.csv: n=1000 ok=1000 failed=0 p50=1.56s p95=7.51s p99=11.68s max=13.68s retries=0 rate=41.0/s
+p2-r-layout1-rush1000-sleep-3-20261221.csv: n=1000 ok=1000 failed=0 p50=1.36s p95=3.13s p99=3.88s max=4.15s retries=0 rate=66.7/s
+== switch to 3 workers per node 15:54:25
+pool=agents-substrate-gvisor-n4hm node=gke-agents-substrate-agents-substrate-80a511c4-2jhp allocatable=30564244Ki daemonset_requests=1157Mi -> worker memory 9085Mi x 3 per node
+workerpool.ate.dev/p2 configured
+Error: failed to create atespace: rpc error: code = AlreadyExists desc = Atespace p2 already exists
+workers ready: 0/18 16:05:05
+  12 <none>
+   1 gke-agents-substrate-agents-substrate-80a511c4-2jhp
+   1 gke-agents-substrate-agents-substrate-80a511c4-6m6x
+   1 gke-agents-substrate-agents-substrate-80a511c4-dmr8
+   1 gke-agents-substrate-agents-substrate-80a511c4-dt4b
+   1 gke-agents-substrate-agents-substrate-80a511c4-lp6g
+   1 gke-agents-substrate-agents-substrate-80a511c4-rqs6
+== workers per node: 3 16:05:06
+  12 Pending
+   6 Running
+p2-r-layout3-rush1000-wake-1-20261221.csv: n=1000 ok=1000 failed=0 p50=1.41s p95=2.54s p99=2.84s max=3.14s retries=0 rate=64.5/s
+p2-r-layout3-rush1000-sleep-1-20261221.csv: n=1000 ok=1000 failed=0 p50=1.26s p95=2.33s p99=2.86s max=3.14s retries=0 rate=73.0/s
+p2-r-layout3-rush1000-wake-2-20261221.csv: n=1000 ok=1000 failed=0 p50=1.64s p95=7.09s p99=8.83s max=11.73s retries=0 rate=43.1/s
+p2-r-layout3-rush1000-sleep-2-20261221.csv: n=1000 ok=1000 failed=0 p50=1.26s p95=2.67s p99=2.81s max=3.37s retries=0 rate=73.0/s
+p2-r-layout3-rush1000-wake-3-20261221.csv: n=1000 ok=1000 failed=0 p50=1.45s p95=6.97s p99=10.23s max=12.15s retries=0 rate=45.6/s
+p2-r-layout3-rush1000-sleep-3-20261221.csv: n=1000 ok=1000 failed=0 p50=1.17s p95=2.27s p99=2.56s max=2.97s retries=0 rate=73.4/s
+== end 16:07:25

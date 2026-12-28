@@ -1,0 +1,44 @@
+== start 11:42:27 postgres=deployment.apps/kagent-postgresql N=100
+job p5-rr-create-114227 done 11:42:44 succeeded/failed=1/
+p5-rr-create-20261224.jsonl: n=100 ok=100 wall p50=1.41s p95=2.27s agent p50=nans tokens in=0 out=0
+  sessions:      100
+job p5-rr-t1-114245 started 11:42:46: turn 1 20 /driver/turn1.txt
+job p5-rr-t1-114245 done 11:44:45 succeeded/failed=1/
+p5-rr-t1-20261224.jsonl: n=100 ok=100 wall p50=19.01s p95=32.21s agent p50=12.51s tokens in=572088 out=180732
+deployment "kagent-postgresql" successfully rolled out
+deployment "kagent-controller" successfully rolled out
+== burst 2 pg_cpu=500m 11:48:31
+job p5-rr-burst2-pg500m-114832 started 11:48:33: turn 2 100 /driver/turn2.txt
+job p5-rr-burst2-pg500m-114832 done 11:49:49 succeeded/failed=1/
+p5-rr-burst2-pg500m-20261224.jsonl: n=100 ok=100 wall p50=62.80s p95=66.33s agent p50=5.62s tokens in=1211865 out=36677
+deployment "kagent-postgresql" successfully rolled out
+deployment "kagent-controller" successfully rolled out
+== burst 3 pg_cpu=2 11:53:36
+job p5-rr-burst3-pg2-115336 started 11:53:38: turn 3 100 /driver/turn2.txt
+job p5-rr-burst3-pg2-115336 done 11:54:16 succeeded/failed=1/
+p5-rr-burst3-pg2-20261224.jsonl: n=100 ok=100 wall p50=25.62s p95=27.51s agent p50=3.99s tokens in=812450 out=26764
+deployment "kagent-postgresql" successfully rolled out
+deployment "kagent-controller" successfully rolled out
+== burst 4 pg_cpu=500m 11:57:47
+job p5-rr-burst4-pg500m-115748 done 11:59:01 succeeded/failed=1/
+p5-rr-burst4-pg500m-20261224.jsonl: n=100 ok=99 wall p50=57.62s p95=62.81s agent p50=3.85s tokens in=840280 out=24371
+  FAIL 01a2a7a5-5173-762c-936c-6ee41583cc88 TASK_STATE_INPUT_REQUIRED 
+deployment "kagent-postgresql" successfully rolled out
+deployment "kagent-controller" successfully rolled out
+== burst 5 pg_cpu=2 12:02:46
+  FAIL 01a2a7a5-477c-7377-b353-da21f5fa661a TASK_STATE_INPUT_REQUIRED 
+  FAIL 01a2a7a5-4f6c-7e45-b9ae-4a89ba98703a TASK_STATE_INPUT_REQUIRED 
+  FAIL 01a2a7a5-4264-7242-a30b-7e5e7e35922e TASK_STATE_INPUT_REQUIRED 
+deployment "kagent-postgresql" successfully rolled out
+deployment "kagent-controller" successfully rolled out
+== burst 6 pg_cpu=500m 12:07:13
+  FAIL 01a2a7a5-508b-7c3d-b4e3-0323ae5ba892 TASK_STATE_INPUT_REQUIRED 
+  FAIL 01a2a7a5-535f-7187-ad5f-60b9b5bdb607 TASK_STATE_INPUT_REQUIRED 
+  FAIL 01a2a7a5-5364-71c1-b434-699af3c574e8 TASK_STATE_INPUT_REQUIRED 
+deployment "kagent-postgresql" successfully rolled out
+deployment "kagent-controller" successfully rolled out
+== burst 7 pg_cpu=2 12:12:18
+  FAIL 01a2a7a5-49c9-7979-bb09-eb3b550fe045 TASK_STATE_INPUT_REQUIRED 
+  FAIL 01a2a7a5-50d7-713c-9042-b4a33f5a8f04 TASK_STATE_INPUT_REQUIRED 
+  FAIL 01a2a7a5-5340-7f2c-988c-0913071441ca TASK_STATE_INPUT_REQUIRED 
+== end 12:13:01

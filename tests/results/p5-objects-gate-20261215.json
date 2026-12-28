@@ -1,0 +1,76 @@
+{
+    "Contents": [
+        {
+            "Key": "kagent/atespaces/kagent/actors/9f1e3244-a30b-4359-bc77-7f222b2cf83b/snapshots/603743fa-15bc-42ea-b329-50ef242be3d0/fs/fscheckpoint.pb.zstd",
+            "LastModified": "2026-12-15T11:30:20.059000+00:00",
+            "ETag": "\"227bd87d7beb26f307626f6692d94482\"",
+            "Size": 105,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/actors/9f1e3244-a30b-4359-bc77-7f222b2cf83b/snapshots/603743fa-15bc-42ea-b329-50ef242be3d0/fs/multitar.img.zstd",
+            "LastModified": "2026-12-15T11:30:20.079000+00:00",
+            "ETag": "\"d7bdb8bf16ed5c3cdcd6d6fa7f4c2ced\"",
+            "Size": 421,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/actors/9f1e3244-a30b-4359-bc77-7f222b2cf83b/snapshots/603743fa-15bc-42ea-b329-50ef242be3d0/fs/pages.img.zstd",
+            "LastModified": "2026-12-15T11:30:20.063000+00:00",
+            "ETag": "\"4fb9739e8d66635518567622205cc396\"",
+            "Size": 6497,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/actors/9f1e3244-a30b-4359-bc77-7f222b2cf83b/snapshots/603743fa-15bc-42ea-b329-50ef242be3d0/fs/pages_meta.img.zstd",
+            "LastModified": "2026-12-15T11:30:20.059000+00:00",
+            "ETag": "\"7f8579287782f269f1a81f50beed7ac5\"",
+            "Size": 123,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/actors/9f1e3244-a30b-4359-bc77-7f222b2cf83b/snapshots/603743fa-15bc-42ea-b329-50ef242be3d0/manifest.json",
+            "LastModified": "2026-12-15T11:30:20.091000+00:00",
+            "ETag": "\"147c9cf59b446d5d0f40ee803e3ffc71\"",
+            "Size": 606,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/tags/8e7c526f-00fe-4950-917e-609aa7fb6113/fs/fscheckpoint.pb.zstd",
+            "LastModified": "2026-12-15T11:29:04.577000+00:00",
+            "ETag": "\"5822dc5d24821b3a6a6ebc192b15fd95\"",
+            "Size": 105,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/tags/8e7c526f-00fe-4950-917e-609aa7fb6113/fs/multitar.img.zstd",
+            "LastModified": "2026-12-15T11:29:04.574000+00:00",
+            "ETag": "\"1ad1efa34b0b92d0e581d95721a6bfac\"",
+            "Size": 269,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/tags/8e7c526f-00fe-4950-917e-609aa7fb6113/fs/pages.img.zstd",
+            "LastModified": "2026-12-15T11:29:04.575000+00:00",
+            "ETag": "\"0746be62dd357f51837a366caf342ecd\"",
+            "Size": 1552,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/tags/8e7c526f-00fe-4950-917e-609aa7fb6113/fs/pages_meta.img.zstd",
+            "LastModified": "2026-12-15T11:29:04.577000+00:00",
+            "ETag": "\"cd019c59a1b35fb461eda8b213245632\"",
+            "Size": 127,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "kagent/atespaces/kagent/tags/8e7c526f-00fe-4950-917e-609aa7fb6113/manifest.json",
+            "LastModified": "2026-12-15T11:29:04.577000+00:00",
+            "ETag": "\"091e709b3cf03ab64cc9959b14d1125b\"",
+            "Size": 598,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": ""
+}

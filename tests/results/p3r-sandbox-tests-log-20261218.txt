@@ -1,0 +1,36 @@
+waiting 2151 s for the 36 min rule
+== repeat 1 16:14:48
+p3-r-single-wake-1-20261218.csv: n=20 ok=20 failed=0 p50=1.82s p95=2.06s p99=2.06s max=2.06s retries=0
+  memory: restored=True 15/20, count>=2 20/20
+p3-r-single-sleep-1-20261218.csv: n=20 ok=20 failed=0 p50=3.55s p95=4.39s p99=4.39s max=4.39s retries=20
+p3-r-rush200-wake-1-20261218.csv: n=200 ok=200 failed=0 p50=7.23s p95=11.51s p99=12.34s max=12.70s retries=0
+  memory: restored=True 200/200, count>=2 200/200
+p3-r-rush200-sleep-1-20261218.csv: n=200 ok=200 failed=0 p50=8.18s p95=11.88s p99=12.36s max=12.49s retries=200
+p3-r-rush500-wake-1-20261218.csv: n=500 ok=500 failed=0 p50=7.91s p95=18.38s p99=20.85s max=36.59s retries=0
+  memory: restored=True 500/500, count>=2 500/500
+p3-r-rush500-sleep-1-20261218.csv: n=500 ok=500 failed=0 p50=8.91s p95=12.87s p99=16.25s max=17.25s retries=500
+== repeat 2 16:18:47
+p3-r-single-wake-2-20261218.csv: n=20 ok=20 failed=0 p50=1.87s p95=2.21s p99=2.21s max=2.21s retries=0
+  memory: restored=True 16/20, count>=2 20/20
+p3-r-single-sleep-2-20261218.csv: n=20 ok=20 failed=0 p50=3.64s p95=4.18s p99=4.18s max=4.18s retries=20
+p3-r-rush200-wake-2-20261218.csv: n=200 ok=200 failed=0 p50=7.43s p95=13.20s p99=14.45s max=14.76s retries=0
+  memory: restored=True 198/200, count>=2 200/200
+p3-r-rush200-sleep-2-20261218.csv: n=200 ok=200 failed=0 p50=8.64s p95=13.20s p99=14.88s max=15.36s retries=200
+p3-r-rush500-wake-2-20261218.csv: n=500 ok=500 failed=0 p50=8.97s p95=17.16s p99=19.33s max=30.51s retries=0
+  memory: restored=True 499/500, count>=2 500/500
+p3-r-rush500-sleep-2-20261218.csv: n=500 ok=500 failed=0 p50=9.31s p95=13.07s p99=14.25s max=15.31s retries=500
+== repeat 3 16:22:56
+p3-r-single-wake-3-20261218.csv: n=20 ok=20 failed=0 p50=1.88s p95=2.12s p99=2.12s max=2.12s retries=0
+  memory: restored=True 18/20, count>=2 20/20
+p3-r-single-sleep-3-20261218.csv: n=20 ok=20 failed=0 p50=3.85s p95=4.19s p99=4.19s max=4.19s retries=20
+p3-r-rush200-wake-3-20261218.csv: n=200 ok=200 failed=0 p50=7.29s p95=12.76s p99=13.94s max=14.42s retries=0
+  memory: restored=True 199/200, count>=2 200/200
+p3-r-rush200-sleep-3-20261218.csv: n=200 ok=200 failed=0 p50=8.27s p95=12.70s p99=13.00s max=13.05s retries=200
+p3-r-rush500-wake-3-20261218.csv: n=500 ok=500 failed=0 p50=8.60s p95=16.45s p99=18.53s max=22.07s retries=0
+  memory: restored=True 500/500, count>=2 500/500
+p3-r-rush500-sleep-3-20261218.csv: n=500 ok=500 failed=0 p50=9.96s p95=13.31s p99=15.16s max=16.28s retries=500
+== rush 1000 16:27:01
+  FAIL c-03616 not Ready
+  memory: restored=True 612/1000, count>=2 612/1000
+p3-r-rush1000-sleep-20261218.csv: n=1000 ok=1000 failed=0 p50=11.57s p95=32.24s p99=37.94s max=44.46s retries=1000
+== end 17:31:00

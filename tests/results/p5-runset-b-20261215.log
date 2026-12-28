@@ -1,0 +1,23 @@
+== b agent=coder-mem N=100 start 12:51:15 since=2026-12-15T11:51:15Z
+job p5-b-create-125116 done 12:51:32 succeeded/failed=1/
+p5-b-create-20261215.jsonl: n=100 ok=100 wall p50=1.28s p95=2.30s agent p50=nans tokens in=0 out=0
+  sessions:      100
+job p5-b-t1-125133 started 12:51:35: turn 1 20 /driver/turn1.txt
+job p5-b-t1-125133 done 12:53:35 succeeded/failed=1/
+p5-b-t1-20261215.jsonl: n=100 ok=100 wall p50=19.21s p95=30.04s agent p50=13.17s tokens in=590368 out=191229
+job p5-b-t2burst-125336 started 12:53:38: turn 2 100 /driver/turn2.txt
+job p5-b-t2burst-125336 done 12:54:54 succeeded/failed=1/
+p5-b-t2burst-20261215.jsonl: n=100 ok=100 wall p50=60.86s p95=64.44s agent p50=5.52s tokens in=1303701 out=40590
+job p5-b-t3-125455 started 12:54:57: turn 3 20 /driver/turn3.txt
+job p5-b-t3-125455 done 12:56:27 succeeded/failed=1/
+p5-b-t3-20261215.jsonl: n=100 ok=100 wall p50=14.32s p95=21.03s agent p50=5.74s tokens in=1256471 out=60509
+secret keys: AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+objects=1734 total=286.6 MiB (IsTruncated=None)
+       2.91 MiB kagent/atespaces/kagent/actors/878d23c2-9351-47e1-baaf-8471f351247c/snapshots/c18c1886-5227-4add-a127-d932309a2aaf/pages.img.zstd
+       2.88 MiB kagent/atespaces/kagent/actors/fd7330d8-9735-4560-91fc-ae5cc1718079/snapshots/6ac92094-c90f-410d-aeda-b9024bafdd5d/pages.img.zstd
+       2.88 MiB kagent/atespaces/kagent/actors/1dc30fc0-b19f-41cf-b7d8-8a16414fdcc2/snapshots/b319edea-14fc-46f4-b9e0-0085b5d1a945/pages.img.zstd
+       2.87 MiB kagent/atespaces/kagent/actors/1714ff09-603c-438a-993d-40a1c29cb86c/snapshots/be4d7625-ca45-40c3-9d7d-04046c94ba19/pages.img.zstd
+       2.85 MiB kagent/atespaces/kagent/actors/bd6f7571-68cd-45ab-83e5-6ab223921a55/snapshots/cd7ebf09-261c-4afe-b101-bcd8342cd38b/pages.img.zstd
+    382 Checkpoint timing breakdown fidelity=memory
+    355 Restore timing breakdown fidelity=memory
+== b end 12:56:46

@@ -1,0 +1,10 @@
+first 3-worker run invalid (old 6 workers, rollout deadlock), csv moved to results/raw/invalid; waiting 36 min after last sleep 16:07:25
+== workers per node: 3 16:43:34
+  18 Running
+p2-r-layout3-rush1000-wake-1-20261221.csv: n=1000 ok=1000 failed=0 p50=1.52s p95=2.56s p99=2.98s max=3.54s retries=0 rate=61.2/s
+p2-r-layout3-rush1000-sleep-1-20261221.csv: n=1000 ok=1000 failed=0 p50=1.42s p95=2.15s p99=2.42s max=2.76s retries=0 rate=71.0/s
+p2-r-layout3-rush1000-wake-2-20261221.csv: n=1000 ok=1000 failed=0 p50=1.50s p95=7.02s p99=10.06s max=11.90s retries=0 rate=45.2/s
+p2-r-layout3-rush1000-sleep-2-20261221.csv: n=1000 ok=1000 failed=0 p50=1.40s p95=2.19s p99=2.45s max=2.89s retries=0 rate=70.9/s
+p2-r-layout3-rush1000-wake-3-20261221.csv: n=1000 ok=1000 failed=0 p50=1.53s p95=7.44s p99=10.05s max=14.21s retries=0 rate=43.4/s
+p2-r-layout3-rush1000-sleep-3-20261221.csv: n=1000 ok=1000 failed=0 p50=1.31s p95=2.16s p99=2.46s max=2.60s retries=0 rate=72.3/s
+== end 16:45:55

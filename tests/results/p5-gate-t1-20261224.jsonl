@@ -1,0 +1,3 @@
+{"phase": "start", "mode": ["turn", "1", "1", "/driver/turn1.txt"], "t": 1798105631.4454336}
+{"phase": "turn", "session": "01a2a772-5fb0-73d2-9e9e-57f9e8fa1ddd", "turn": 1, "t_start": 1798105631.4662573, "t_end": 1798105635.2349782, "wall_s": 3.769, "rc": 1, "state": "TASK_STATE_FAILED", "t_created": 1798105634.603378, "t_done": 1798105635.155, "agent_s": 0.552, "input_tokens": null, "output_tokens": null, "usage": {}}
+{"phase": "end", "t": 1798105635.2355192}

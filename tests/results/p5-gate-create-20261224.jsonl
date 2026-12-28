@@ -1,0 +1,3 @@
+{"phase": "start", "mode": ["create", "coder", "1", "1"], "t": 1798105620.291211}
+{"phase": "create", "t_start": 1798105620.3074715, "t_end": 1798105620.5390067, "rc": 0, "session": "01a2a772-5fb0-73d2-9e9e-57f9e8fa1ddd", "wall_s": 0.232}
+{"phase": "end", "t": 1798105620.5393853}
