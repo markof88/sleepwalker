@@ -1,6 +1,6 @@
 # sleepwalker
 
-The tests ran from 10.12. to 24.12.2026. Part 2 of the article is being written.
+The tests ran from 10.12. to 24.12.2026. Part 2 of the article is out: [One million sleeping agents, six nodes, 0.42 seconds to wake one](https://medium.com/itnext/one-million-sleeping-agents-six-nodes-0-42-seconds-to-wake-one-eda87bee369a).
 
 AI agents that sleep most of the time, on a platform you can rebuild from git.
 
@@ -36,9 +36,10 @@ Then the same platform runs 10k, 100k and 1M sleeping agents, and we measure wha
 - Every number in the article comes from a run in `tests/`. The scripts and the result files are there.
   Only the large per-agent files are left out.
 
-## Part 1
+## The articles
 
-[What does it cost to let an AI agent sleep?](https://itnext.io/what-does-it-cost-to-let-an-ai-agent-sleep-f50117d156c1) (Part 1, ITNEXT)
+- [What does it cost to let an AI agent sleep?](https://itnext.io/what-does-it-cost-to-let-an-ai-agent-sleep-f50117d156c1) (Part 1, ITNEXT)
+- [One million sleeping agents, six nodes, 0.42 seconds to wake one](https://medium.com/itnext/one-million-sleeping-agents-six-nodes-0-42-seconds-to-wake-one-eda87bee369a) (Part 2, ITNEXT)
 
 
 ## More traps from Part 2
