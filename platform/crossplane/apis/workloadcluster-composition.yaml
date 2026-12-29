@@ -89,6 +89,12 @@ spec:
                 # GKE hardening guide: restrict anonymous access (health endpoints only).
                 anonymousAuthenticationConfig:
                   mode: LIMITED
+                {{- if $xr.spec.rbacSecurityGroup }}
+                # Google Groups for RBAC: the team groups in TeamNamespace RoleBindings match real
+                # Google groups only with this set. The groups must be members of this group.
+                authenticatorGroupsConfig:
+                  securityGroup: {{ $xr.spec.rbacSecurityGroup | quote }}
+                {{- end }}
                 loggingConfig:
                   enableComponents: ["SYSTEM_COMPONENTS"]
                 monitoringConfig:

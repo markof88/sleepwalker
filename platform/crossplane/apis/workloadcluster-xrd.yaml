@@ -45,6 +45,12 @@ spec:
                       type: string
                     services:
                       type: string
+                rbacSecurityGroup:
+                  type: string
+                  pattern: '^gke-security-groups@[a-z0-9.-]+$'
+                  description: >-
+                    Google Groups for RBAC (GKE docs google-groups-rbac). Needs a Google Workspace or Cloud
+                    Identity domain. Without it, the team groups in TeamNamespace RoleBindings match no one.
                 substrate:
                   type: boolean
                   default: false
