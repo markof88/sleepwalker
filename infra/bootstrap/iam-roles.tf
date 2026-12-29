@@ -24,12 +24,6 @@ locals {
   ])
 }
 
-# Moved here from infra/foundation on 10.12.2026 (import, no recreate).
-import {
-  id = "projects/${var.project_id}/roles/sveltosAddonManager"
-  to = google_project_iam_custom_role.sveltos
-}
-
 resource "google_project_iam_custom_role" "sveltos" {
   role_id     = "sveltosAddonManager"
   title       = "Sveltos add-on manager"
