@@ -45,6 +45,10 @@ resource "google_service_account_iam_member" "crossplane_wi" {
   service_account_id = google_service_account.crossplane.name
   role               = "roles/iam.workloadIdentityUser"
   member             = "serviceAccount:${var.project_id}.svc.id.goog[crossplane-system/${each.value}]"
+
+  # The pool <project>.svc.id.goog only exists after the first cluster with Workload
+  # Identity. In a new project the binding fails before that (rebuild test 29.12.2026).
+  depends_on = [google_container_cluster.mgmt]
 }
 
 output "crossplane_gsa" {

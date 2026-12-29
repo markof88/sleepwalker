@@ -39,6 +39,10 @@ resource "google_service_account_iam_member" "sveltos_wi" {
   service_account_id = google_service_account.sveltos.name
   role               = "roles/iam.workloadIdentityUser"
   member             = "serviceAccount:${var.project_id}.svc.id.goog[projectsveltos/${each.value}]"
+
+  # The pool <project>.svc.id.goog only exists after the first cluster with Workload
+  # Identity. In a new project the binding fails before that (rebuild test 29.12.2026).
+  depends_on = [google_container_cluster.mgmt]
 }
 
 output "sveltos_gsa" {

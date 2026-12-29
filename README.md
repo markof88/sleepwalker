@@ -138,7 +138,7 @@ spec:
     runtime: agent-sandbox
 ```
 
-Commit and push. Argo CD hands it to Crossplane, and Crossplane creates the GKE cluster, its subnet and node pool. The same composition writes a `SveltosCluster` that logs in with Workload Identity, and Sveltos installs cert-manager, Kyverno and the team role on every cluster with the label `type: workload`. The label `runtime: agent-sandbox` also gets you agent-sandbox. Give every cluster its own network ranges.
+Commit and push. Argo CD checks git about every 3 minutes, then hands the file to Crossplane, and Crossplane creates the GKE cluster, its subnet and node pool. The same composition writes a `SveltosCluster` that logs in with Workload Identity, and Sveltos installs cert-manager, Kyverno and the team role on every cluster with the label `type: workload`. The label `runtime: agent-sandbox` also gets you agent-sandbox. Give every cluster its own network ranges.
 
 ```bash
 kubectl -n clusters get workloadclusters
