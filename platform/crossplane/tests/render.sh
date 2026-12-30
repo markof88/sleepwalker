@@ -22,6 +22,10 @@ grep -q "^  name: agents-sandbox-gvisor-n4hm$" "$t/sbx.yaml" || { echo "missing 
 for s in "type: GVISOR" "maxPodsPerNode: 256" "podSnapshotConfig:" "machineType: n4-highmem-4" "workloadPool:"; do
   grep -q "$s" "$t/sbx.yaml" || { echo "missing '$s' in agent-sandbox render"; exit 1; }
 done
+grep -A40 "^  name: agents-substrate-gvisor-spot$" "$t/sub.yaml" | grep -q "spot: true" || { echo "missing spot: true on the Spot pool"; exit 1; }
+grep -A60 "^  name: agents-substrate-gvisor-spot$" "$t/sub.yaml" | grep -q "autoRepair: false" || { echo "missing autoRepair: false on the Spot pool"; exit 1; }
+grep -A60 "^  name: agents-substrate-microvm-n4$" "$t/sub.yaml" | grep -q "autoRepair: true" || { echo "autoRepair default is not true"; exit 1; }
+if grep -q "spot: true" "$t/wc.yaml" "$t/sbx.yaml"; then echo "spot set without workerPools[].spot"; exit 1; fi
 if grep -q -E "GVISOR|podSnapshotConfig" "$t/sub.yaml"; then echo "agent-sandbox settings leaked into Substrate render"; exit 1; fi
 if grep -q -E "GVISOR|podSnapshotConfig" "$t/wc.yaml"; then echo "agent-sandbox settings leaked into a plain cluster"; exit 1; fi
 grep -q "securityGroup: gke-security-groups@example.com" "$t/sbx.yaml" || { echo "missing Google Groups for RBAC in agent-sandbox render"; exit 1; }

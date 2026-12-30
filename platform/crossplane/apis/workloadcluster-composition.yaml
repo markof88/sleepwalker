@@ -235,6 +235,9 @@ spec:
                   sandboxConfig:
                     type: GVISOR
                   {{- end }}
+                  {{- if $wp.spot }}
+                  spot: true
+                  {{- end }}
                   {{- if $wp.sandboxClass }}
                   taint:
                     - key: ate.dev/sandboxClass
@@ -261,7 +264,7 @@ spec:
                 networkConfig:
                   enablePrivateNodes: true
                 management:
-                  autoRepair: true
+                  autoRepair: {{ if eq (toString $wp.autoRepair) "false" }}false{{ else }}true{{ end }}
                   autoUpgrade: true
             {{- end }}
             {{- $cluster := index (.observed.resources | default dict) "cluster" }}

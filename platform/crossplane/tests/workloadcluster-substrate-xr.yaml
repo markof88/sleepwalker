@@ -12,3 +12,4 @@ spec:
   workerPools:
     - {name: microvm-n4, machineType: n4-standard-4, minNodes: 0, maxNodes: 8, nestedVirtualization: true, sandboxClass: microvm}
     - {name: microvm-c4, machineType: c4-standard-4, minNodes: 0, maxNodes: 3, nestedVirtualization: true, sandboxClass: microvm}
+    - {name: gvisor-spot, machineType: n4-highmem-4, minNodes: 1, maxNodes: 1, sandboxClass: gvisor, spot: true, autoRepair: false}

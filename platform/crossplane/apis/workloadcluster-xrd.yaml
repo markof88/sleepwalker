@@ -119,6 +119,18 @@ spec:
                         type: string
                         pattern: '^[a-z][a-z0-9-]{0,30}$'
                         description: Taints the pool ate.dev/sandboxClass=<value>:NoSchedule (Substrate convention).
+                      spot:
+                        type: boolean
+                        default: false
+                        description: >-
+                          Spot VMs (nodeConfig.spot). GKE can reclaim them at any time with a 30 s notice
+                          (15 s for Pods). For failure tests and work that can restart.
+                      autoRepair:
+                        type: boolean
+                        default: true
+                        description: >-
+                          GKE node auto-repair. Turn off only for tests that remove a node on purpose, so GKE
+                          does not repair or recreate it.
                 labels:
                   type: object
                   description: Extra labels for the SveltosCluster (add-on selection).
